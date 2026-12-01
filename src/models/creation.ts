@@ -81,7 +81,7 @@ export type SheetView = { title: string; subtitle: string; sections: SheetSectio
 
 /**
  * How a character looks, drawn by the engine whatever the system: its portrait and its token, each a
- * picture's address (PlayTable's shared/constants/look.ts), and how it stands on the map: its token on a pawn, or a
+ * picture's address (PlayTable's constants/look.ts), and how it stands on the map: its token on a pawn, or a
  * 3D figure, a body and a skin of the game's art.
  */
 export type Look = {

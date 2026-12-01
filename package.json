@@ -1,6 +1,6 @@
 {
   "name": "@crit-fumble/core-engine",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "The rule-free engine behind Crit-Fumble's games: the game-system interface, the models it speaks, dice, and the world a table plays in.",
   "license": "AGPL-3.0-only",
@@ -30,6 +30,9 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.stage.json",
     "test": "node --test \"test/**/*.test.ts\"",
     "prepack": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "three": "^0.187.0"

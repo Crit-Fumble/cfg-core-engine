@@ -104,7 +104,7 @@ export type Placed = { tile: string; turn?: number } & Surface
  */
 export type Thing = {
   id?: string; tile: string; x: number; y: number; turn?: number; scale?: number; interactions?: Interaction[]; events?: GameEvent[]
-  /** The world's prop Actor it was placed from (PlayTable's shared/utils/props.ts), and its name as read through it. */
+  /** The world's prop Actor it was placed from (PlayTable's utils/props.ts), and its name as read through it. */
   actorId?: string; name?: string
   /**
    * What it is drawn as in place of its tile's art (owner, 2026-11-28): a picture or a 3D model, as a Tile may be
@@ -342,7 +342,7 @@ export type TokenFile = {
   delta?: { system: { attributes: { movement: Partial<Record<'walk' | 'climb' | 'swim' | 'fly' | 'burrow', number>> } } }
   /**
    * PlayTable's own: a creature's events, being for hire, the pack Actor it came from, and with no Actor to read its kind and stat
-   * block; a prop's tile, which says it is a prop's (PlayTable's shared/utils/props.ts), and what it has apart from its Actor.
+   * block; a prop's tile, which says it is a prop's (PlayTable's utils/props.ts), and what it has apart from its Actor.
    */
   flags?: {
     playtable: {

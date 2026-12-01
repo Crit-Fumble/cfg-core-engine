@@ -82,7 +82,7 @@ export function drawnAt(map: GameMap, at: Vec): boolean {
 /** The cell a point of the map lies in. */
 export const cellOf = (point: { x: number; y: number }): Vec => ({ x: Math.floor(point.x), y: Math.floor(point.y) })
 
-/** A thing's name: its prop Actor's, as read through it, or else its tile's (PlayTable's shared/utils/props.ts). */
+/** A thing's name: its prop Actor's, as read through it, or else its tile's (PlayTable's utils/props.ts). */
 export const thingName = (thing: Pick<Thing, 'name' | 'tile'>, tiles: Readonly<Record<string, { name: string }>>): string =>
   thing.name ?? tiles[thing.tile]?.name ?? thing.tile
 
