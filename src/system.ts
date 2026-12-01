@@ -49,7 +49,7 @@ export type Aimed<State> = {
   unseen?: boolean; blind?: boolean
   /**
    * How much of it is cut off from where the verb comes, the one taking it or an area's point of origin: the share of it what
-   * blocks sight cuts off, and the share other creatures' bodies do (shared/utils/cover.ts). The system says what cover that is.
+   * blocks sight cuts off, and the share other creatures' bodies do (utils/cover.ts). The system says what cover that is.
    */
   cover?: Cover
 }
@@ -247,7 +247,7 @@ export interface ActionRules<State> {
    * What the game log says, each by the id of the one it is said of.
    */
   settle(all: readonly { id: string; state: State }[]): { id: string; line: Logged }[]
-  /** The bars its token shows, as the system names them (shared/models/creation.ts). */
+  /** The bars its token shows, as the system names them (models/creation.ts). */
   bars(state: State): TokenBar[]
   /** What lasts on the character, for its player. */
   effects(state: State): EffectView[]
@@ -286,7 +286,7 @@ export interface ActionRules<State> {
    * makes a choice now; it may stop the run to ask (world/prompts.ts), which runs it again once answered.
    */
   deciding<T>(decide: (state: State, choice: string) => boolean, run: () => T): T
-  /** What the character carries, holds and wears, for whoever drives it (shared/models/gear.ts). */
+  /** What the character carries, holds and wears, for whoever drives it (models/gear.ts). */
   gear(state: State): GearView
   /**
    * Puts something the character carries in a place the system names (a hand, worn), or stows it
@@ -413,7 +413,7 @@ export interface GameSystem<State = unknown, Sheet = unknown> {
    */
   carry(played: State, fresh: State): State
   /**
-   * The system's own world settings (shared/models/settings.ts): its options, and what its rules leave
+   * The system's own world settings (models/settings.ts): its options, and what its rules leave
    * to the Game Master, which those who direct a world set in World Settings beside the engine's.
    */
   readonly settings: readonly SettingField[]
@@ -474,7 +474,7 @@ export interface EnvironmentRules<State = unknown> {
   harm(state: State, formula: string, type: string, rng: Rng): Logged
 }
 
-/** How a group travels by a game system's rules (shared/models/travel.ts): the paces it may keep, and what holds it to one. */
+/** How a group travels by a game system's rules (models/travel.ts): the paces it may keep, and what holds it to one. */
 export interface TravelRules<State = unknown> {
   /** The paces, slowest first, as Foundry's system of the same rules names them (5e: dnd5e's CONFIG.DND5E.travelPace). */
   readonly paces: readonly TravelPace[]
@@ -500,7 +500,7 @@ export interface TravelRules<State = unknown> {
   readonly hardRide: { factor: number; seconds: number; rest: number } | null
 }
 
-/** A game system's reading of a world's documents (shared/models/documents.ts). */
+/** A game system's reading of a world's documents (models/documents.ts). */
 export interface DocumentRules {
   /** A document of a collection as a sheet, or null for one the system does not read. */
   describe(collection: Collection, document: WorldDocument): SheetView | null

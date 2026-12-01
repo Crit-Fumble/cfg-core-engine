@@ -16,3 +16,6 @@ export const ROLE_LABEL: Readonly<Record<Role, string>> = {
   assistant: 'Assistant GM',
   gamemaster: 'Game Master',
 }
+
+/** The roles a member may hold in a party, a party's own and not a game server's. */
+export const PARTY_ROLES = ['game_master', 'assistant_gm', 'trusted_player', 'player'] as const

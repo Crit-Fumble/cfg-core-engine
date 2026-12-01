@@ -24,9 +24,9 @@ test('a space dragged lands centered under the pointer, and two spaces are as fa
 
 test('a space steps where each of its squares may, or squeezed where a space one square narrower may; entering costs its dearest square', async () => {
   const { terrainFor, spaceCost, fitsOn, standsOn } = await import('../src/utils/footprint.ts')
-  const { testMap } = await import('./maps.ts')
+  const { testMap } = await import('../src/testing/maps.ts')
   const { terrainOf } = await import('../src/utils/map.ts')
-  const { TEST_GRID } = await import('./rules.ts')
+  const { TEST_GRID } = await import('../src/testing/rules.ts')
   const map = testMap({ id: 'gap', legend: { '.': 'floor', '#': 'wall' }, rows: ['######', '#....#', '#.##.#', '#....#', '######'] })
   const terrain = terrainOf(map, TEST_GRID)
   assert.equal(terrainFor(terrain, map, 2, false).canStep({ x: 1, y: 1 }, { x: 2, y: 1 }), false, 'unsqueezed, the pillar blocks its south squares')

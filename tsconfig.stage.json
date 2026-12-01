@@ -1,0 +1,10 @@
+{
+  // The stage and dom/ run in a browser: the DOM and three.js, and none of Node, so it can import nothing of the engine that uses Node.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": []
+  },
+  "include": ["src/stage", "src/dom"],
+  "exclude": []
+}

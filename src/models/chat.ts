@@ -1,6 +1,6 @@
 /**
  * A chat message as Foundry's ChatMessage shows it to one member (owner, 2026-11-26): what is said out
- * of character, emoted, rolled with `/r` and its kin, or whispered (shared/utils/chat-commands.ts).
+ * of character, emoted, rolled with `/r` and its kin, or whispered (utils/chat-commands.ts).
  * Who sees what follows Foundry's rules: a whisper only its author and those it is to; a roll made
  * privately everyone sees was made, and only those it is whispered to, and its author unless it is
  * blind, see what it came to.

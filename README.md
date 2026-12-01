@@ -7,7 +7,15 @@ system speak to each other:
   documents), which the engine plays without knowing a rule;
 - `models/`: the shapes they exchange, from maps and creatures to the wire protocol, verbs and sheets;
 - `constants/` and `utils/`: plain data and functions over those shapes (grids, footprints, cover, scales, facing);
-- `utils/dice`, `utils/formula`: dice and a dice-formula roller in the grammar of FoundryVTT's `Roll` (these use Node).
+- `utils/dice`, `utils/formula`: dice and a dice-formula roller in the grammar of FoundryVTT's `Roll` (these use Node);
+- `world/`: the world a table plays in (Node): `world/world`'s `World` puts together seats, scenes, steps, heights, jumps,
+  mounts, travel, vision, creatures and their minds, things and loot, fights in real time and in turns, chat and events,
+  and `world/handle` does what a player asks of it. A game gives it its content, roles and documents
+  (`world/content`, `world/roles`, `world/documents`), and may extend `World` and `handle` with its own;
+- `stage/`: the map drawn in a browser with three.js (a peer dependency): levels, ground and walls, tiles and 3D models,
+  tokens on pawns, 2D actors and 3D figures, rings, fog and light, the camera, the minimap and picking. It asks for its art
+  under the page's address, as PlayTable serves it; `dom/` holds the small browser helpers it shares with a game's client;
+- `testing/`: a stand-in game system with no rule of any real one, test maps, and a test world, for a game's own tests.
 
 Games built on it include PlayTable (`cfg-server-playtable`); game systems built for it include Realms of the Fifth System
 (`cfg-system-rotfs`).
@@ -30,7 +38,8 @@ repo's `.npmrc`) and give npm a token, for example
 
 ## Develop
 
-Node 24 or later. `npm ci`, then `npm run typecheck`, `npm test` and `npm run build`. Tests run the TypeScript sources
+Node 24 or later. `npm ci`, then `npm run typecheck`, `npm test` and `npm run build`. `stage/` and `dom/` are checked and
+built for a browser, with no Node (`tsconfig.stage.json`); everything else for Node. Tests run the TypeScript sources
 directly with Node's test runner. A `v*` tag publishes a release (`.github/workflows/release.yml`).
 
 ## License

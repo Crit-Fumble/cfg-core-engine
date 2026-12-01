@@ -18,7 +18,7 @@ export const MOVEMENT_NAME: Readonly<Record<MovementAction, string>> = { walk: '
 
 /**
  * Foundry's `jump` movement action (owner, 2026-11-30): not a way that holds a creature anywhere, but leaps, chosen as a way is
- * and kept until another is (shared/utils/leap.ts). The actions a player chooses among are the ways and Jump.
+ * and kept until another is (utils/leap.ts). The actions a player chooses among are the ways and Jump.
  */
 export const JUMP = 'jump'
 export const CHOSEN_ACTIONS = [...MOVEMENT_ACTIONS, JUMP] as const

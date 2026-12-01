@@ -1,0 +1,12 @@
+{
+  // The published stage, built as tsconfig.build.json builds the rest, for a browser (tsconfig.stage.json).
+  "extends": "./tsconfig.stage.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "declarationMap": true,
+    "rewriteRelativeImportExtensions": true
+  }
+}

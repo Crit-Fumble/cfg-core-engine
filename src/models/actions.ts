@@ -42,7 +42,7 @@ export type Verb = {
   lasts?: 'turn'
   /**
    * What the one taking it chooses as it takes it (5e: the skill an Influence uses): it is taken as one of these, its id
-   * and the option's joined ("influence/persuasion", shared/utils/verbs.ts), never alone.
+   * and the option's joined ("influence/persuasion", utils/verbs.ts), never alone.
    */
   options?: VerbOption[]
   /** An area of effect: its shape, its size in feet, and whether it is laid from the one taking it toward the target, or round the target. */

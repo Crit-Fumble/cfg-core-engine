@@ -25,7 +25,7 @@ import type { Role } from './role.ts'
 
 /**
  * How a member comes into the game: as a Game Master on a scene of a world they direct, at a table of it
- * (shared/models/tables.ts; with none, the world's solo table), or as a Player as one of their
+ * (PlayTable's shared/models/tables.ts; with none, the world's solo table), or as a Player as one of their
  * characters, with the party of the table it is at, where play left it or on its Starting Scene. A
  * Player's world and scene say where they were last, for the address to keep.
  */
@@ -265,7 +265,7 @@ export type ClientMessage =
   /** Something said aloud to everyone on the map the player's character stands on. */
   | { t: 'say'; text: string }
   /**
-   * A line typed in chat, as Foundry's chat reads it (shared/utils/chat-commands.ts): a command and what follows, or words said in
+   * A line typed in chat, as Foundry's chat reads it (utils/chat-commands.ts): a command and what follows, or words said in
    * character; and the roll mode `/r` rolls in, the member's own, which they choose beside the line.
    */
   | { t: 'chat'; text: string; rollMode: RollMode }
@@ -446,7 +446,7 @@ export type ServerMessage =
    * To one who plays a character, as it changes: the squares of their level they see now and how well,
    * and those they have explored, one digit a square row by row: 0 unexplored, 1 explored but not seen
    * now, 2 seen dimly, 3 seen clearly. `parts`, of each square seen or explored only in part, its index and
-   * a digit a point, four by four row by row (shared/utils/sight.ts), "index:digits", comma-joined. One who
+   * a digit a point, four by four row by row (utils/sight.ts), "index:digits", comma-joined. One who
    * directs a scene is sent none, and sees everything.
    */
   | { t: 'sight'; width: number; height: number; cells: string; parts?: string }

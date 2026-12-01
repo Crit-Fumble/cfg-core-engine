@@ -19,7 +19,7 @@ import type { GameEvent } from './events.ts'
 import type { CreatureDef, CreatureKind } from './creature.ts'
 import type { Vec } from './grid.ts'
 import type { SceneGrid } from './scale.ts'
-import type { SceneAt } from './space.ts'
+import type { Hex, SceneAt } from './space.ts'
 import type { Options } from './system.ts'
 
 /**
@@ -104,7 +104,7 @@ export type Placed = { tile: string; turn?: number } & Surface
  */
 export type Thing = {
   id?: string; tile: string; x: number; y: number; turn?: number; scale?: number; interactions?: Interaction[]; events?: GameEvent[]
-  /** The world's prop Actor it was placed from (shared/utils/props.ts), and its name as read through it. */
+  /** The world's prop Actor it was placed from (PlayTable's shared/utils/props.ts), and its name as read through it. */
   actorId?: string; name?: string
   /**
    * What it is drawn as in place of its tile's art (owner, 2026-11-28): a picture or a 3D model, as a Tile may be
@@ -167,6 +167,9 @@ export type Destination = {
  * scene, and where on it one who walks out of the world comes out.
  */
 export type Within = Destination & { world: string; scene: string }
+
+/** A world: its id, name and the game system it is played in, its Provincial Tiles, and where it lies within another, if it does. */
+export type WorldInfo = { id: string; name: string; system: string; provincialTiles: Hex[]; within: Within | null }
 
 /** What a way is: one that is walked onto, one that is used, or the edge of a level's box. */
 export type WayKind = 'stairs' | 'teleporter' | 'elevator' | 'edge'
@@ -339,7 +342,7 @@ export type TokenFile = {
   delta?: { system: { attributes: { movement: Partial<Record<'walk' | 'climb' | 'swim' | 'fly' | 'burrow', number>> } } }
   /**
    * PlayTable's own: a creature's events, being for hire, the pack Actor it came from, and with no Actor to read its kind and stat
-   * block; a prop's tile, which says it is a prop's (shared/utils/props.ts), and what it has apart from its Actor.
+   * block; a prop's tile, which says it is a prop's (PlayTable's shared/utils/props.ts), and what it has apart from its Actor.
    */
   flags?: {
     playtable: {

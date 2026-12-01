@@ -1,5 +1,5 @@
 /** Ids as Foundry makes them: sixteen letters and digits. */
-import { createHash } from 'node:crypto'
+import { createHash, randomInt } from 'node:crypto'
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 
@@ -7,4 +7,9 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 export function stableId(seed: string): string {
   const bytes = createHash('sha256').update(seed).digest()
   return Array.from({ length: 16 }, (_, at) => LETTERS[bytes[at]! % LETTERS.length]).join('')
+}
+
+/** A new Foundry id, random. */
+export function newId(): string {
+  return Array.from({ length: 16 }, () => LETTERS[randomInt(LETTERS.length)]).join('')
 }
