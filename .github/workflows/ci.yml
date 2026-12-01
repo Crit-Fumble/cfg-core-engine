@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  # `main` is promoted by a fast-forward of a commit already tested here on `next`.
+  push:
+    branches: [next]
+  pull_request:
+    branches: [main, next]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    # A public repo: every run is on a fresh GitHub VM, never a self-hosted runner.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          check-latest: true
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # The only required context: `success` and `skipped` pass, every other result fails.
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs: [build-and-test]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          result='${{ needs.build-and-test.result }}'
+          [ "$result" = success ] || [ "$result" = skipped ] || { echo "build-and-test: $result"; exit 1; }
