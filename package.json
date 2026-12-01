@@ -1,6 +1,6 @@
 {
   "name": "@crit-fumble/core-engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "The rule-free engine behind Crit-Fumble's games: the game-system interface, dice and the models it speaks.",
   "license": "AGPL-3.0-only",
