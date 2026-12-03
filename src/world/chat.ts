@@ -26,7 +26,7 @@ import { directs } from '../utils/roles.ts'
 import { parseSafeHtml, textOf } from '../utils/safe-html.ts'
 import type { Rng } from '../utils/dice.ts'
 import { rollFormula, type RollData } from '../utils/formula.ts'
-import { cleanChat, cleanSaid } from '../utils/text.ts'
+import { cleanChat, cleanSaid, escapeHtml } from '../utils/text.ts'
 import type { ChatLog } from './chat-log.ts'
 import type { Creatures } from './creatures.ts'
 import type { KeptChat } from './kept.ts'
@@ -42,8 +42,6 @@ const STYLE = { roll: 0, ooc: 1, ic: 2, emote: 3 } as const
 const INLINE_ROLL = /\[\[(?!\/)([^\]]{1,200})\]\]/g
 /** The most inline rolls one message rolls; any after stay as they were typed. */
 const MOST_INLINE = 10
-
-const escapeHtml = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 type ChatHost = {
   now(): number

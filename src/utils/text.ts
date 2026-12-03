@@ -20,4 +20,5 @@ export const article = (label: string): string => `${/^[AEIOU]/.test(label) ? 'a
 const ESCAPES: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' }
 
 /** Words as HTML that shows them as they are: every character HTML reads as markup written as itself. */
+// scan-ok html-regex: escapes each character, and takes no HTML apart
 export const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, char => ESCAPES[char]!)

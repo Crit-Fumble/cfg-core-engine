@@ -34,8 +34,11 @@ export function playEffect(
   const ways: number[] = []
   const positions = new Float32Array(look.count * 3)
   for (let speck = 0; speck < look.count; speck++) {
+    // scan-ok math-random: where a speck of light flies, nothing secret
     const turn = Math.random() * Math.PI * 2
+    // scan-ok math-random: where a speck of light flies, nothing secret
     const out = Math.random() * look.spread
+    // scan-ok math-random: where a speck of light flies, nothing secret
     ways.push(Math.cos(turn) * out, look.rise * (0.5 + Math.random() / 2), Math.sin(turn) * out)
   }
   const shape = new BufferGeometry()

@@ -22,6 +22,7 @@ let packs: Promise<CatalogPack[]> | null = null
 
 /** A file's bytes, read no further than the most a model may be; why not, for one that is larger or does not load. */
 async function bytesOf(url: string): Promise<Uint8Array | string> {
+  // scan-ok fetch-url: the source is one of the two shapes isModelSource allows, both on this origin
   const response = await fetch(url).catch(() => null)
   if (!response?.ok || !response.body) return DID_NOT_LOAD
   const reader = response.body.getReader()
@@ -68,6 +69,7 @@ export function tileModel(src: string): Promise<TileModel> {
 
 /** The catalog's packs that hold models, with them; none in a copy of the game without the art. */
 export function catalogPacks(): Promise<CatalogPack[]> {
+  // scan-ok fetch-url: one fixed file of the client's own
   packs ??= fetch(appUrl('kenney/index.json').href)
     .then(response => (response.ok ? response.json() : []))
     .then((listed: (CatalogPack & { inGame: boolean })[]) =>
