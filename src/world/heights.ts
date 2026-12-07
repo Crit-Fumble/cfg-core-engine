@@ -20,7 +20,7 @@ import { floorAt, isOpenAir, reach, wayInto, waysFrom, type Paces, type Reached 
 import type { Logged } from '../types/system/actions.ts'
 import type { GameSystem } from '../types/system/system.ts'
 import { heightView, type Place, type Player } from './places.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 
 /** What going up and down needs of the world. */
 type HeightHost = {

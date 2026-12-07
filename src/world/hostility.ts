@@ -10,7 +10,7 @@ import { allies, foes, type Encounter, type Encounters } from './encounters.ts'
 import type { Place } from './places.ts'
 import type { Roster } from './roster.ts'
 import { seer } from './tactics.ts'
-import type { Turns } from './turns.ts'
+import type { Turns } from './turns/turns.ts'
 import type { Fighter, Verbs } from './verbs.ts'
 import { chosenVerb } from '../utils/verbs.ts'
 

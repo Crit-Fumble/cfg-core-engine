@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import type { Facing } from '../types/grid.ts'
 import type { GameMap } from '../types/map/map.ts'
 import { testMap } from '../testing/maps.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 import { ofType, type Inbox } from '../testing/system.ts'
 import { EAST, GM, WALK_MS, WEST, contentOf, makeWorld } from '../testing/world.ts'
 

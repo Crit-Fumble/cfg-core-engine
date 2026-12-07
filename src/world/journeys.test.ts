@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import type { WorldDocument } from '../types/documents.ts'
 import type { GroupDocument } from '../types/travel.ts'
 import { testMap } from '../testing/maps.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 import { ofType } from '../testing/system.ts'
 import { contentOf, EAST, makeWorld, ROOM } from '../testing/world.ts'
 

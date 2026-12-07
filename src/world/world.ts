@@ -331,7 +331,7 @@ export class World {
       levelBeside: (place, by) => placeAt(place.map.world, place.map.id, place.map.level + by),
       moveTo: (each, place, at, elevation) => this.travel.moveTo(each, place, at, elevation),
       selectedOf: each => this.fights.verbs.selectedOf(each),
-      turnLeft: (each, way) => (this.fights.turns.holds(each) ? this.fights.turns.left(each, way) ?? 0 : null),
+      turnLeft: (each, way) => (this.fights.turns.holds(each) ? this.fights.turns.movement.left(each, way) ?? 0 : null),
       journey: each => this.#journeys.journey(each),
       jumps: each => {
         const fighter = this.fights.fighterOf(each)

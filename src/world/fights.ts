@@ -42,7 +42,7 @@ import { Hostility } from './hostility.ts'
 import { Reactions } from './reactions.ts'
 import { Roster } from './roster.ts'
 import { Things } from './things.ts'
-import { Turns } from './turns.ts'
+import { Turns } from './turns/turns.ts'
 import { Verbs, type Fighter } from './verbs.ts'
 
 export type FightHost = {
@@ -370,7 +370,8 @@ export class Fights {
       return {
         world: map.world, scene: map.id, level: map.level, round: encounter.round, turn: encounter.turn,
         members: encounter.members.map(member => ({ ...member })), waiting: [...encounter.waiting].map(([id, surprised]) => ({ id, surprised })),
-        msLeft: this.encounters.msLeft(encounter), moved: fighter ? this.turns.moved(fighter) : 0, ...(encounter.byHand ? { byHand: true as const } : {}),
+        msLeft: this.encounters.msLeft(encounter), moved: fighter ? this.turns.movement.moved(fighter) : 0,
+        ...(encounter.byHand ? { byHand: true as const } : {}),
       }
     })
     return { fights, hidden: this.#hidden.keep() }
@@ -382,7 +383,7 @@ export class Fights {
       const place = placeAt(fight.world, fight.scene, fight.level)
       if (!place) continue
       const current = this.encounters.current(this.encounters.restore(place, fight))
-      if (current !== null) this.turns.restoreMoved(current, fight.moved)
+      if (current !== null) this.turns.movement.restoreMoved(current, fight.moved)
     }
     this.#hidden.restore(kept.hidden ?? {})
   }
@@ -422,7 +423,7 @@ export class Fights {
   turnStep(fighter: Fighter, way: MovementAction, to: Vec, onTheSpot: boolean): { ms: number } | { refused: string } | null {
     const where = this.#roster.where(fighter)
     if (!where) return null
-    return this.turns.gate(fighter, way, to, onTheSpot ? 1 : this.#roster.entryAt(where.place, to, fighter))
+    return this.turns.movement.gate(fighter, way, to, onTheSpot ? 1 : this.#roster.entryAt(where.place, to, fighter))
   }
 
   /** Ends a turn: the one the player drives, or as one who directs the scene whoever's it is on their map. */
@@ -559,7 +560,7 @@ export class Fights {
       })) : [],
       side: me?.side ?? 'neutral',
       closeFoe: Boolean(me && present.some(other => other.able && squaresApart(other, me) <= 1 && seesMe(other))),
-      moved: this.turns.isTurnOf(fighter) ? this.turns.moved(fighter) : null, time: where ? this.#host.time(where.place.map.world) : 0,
+      moved: this.turns.isTurnOf(fighter) ? this.turns.movement.moved(fighter) : null, time: where ? this.#host.time(where.place.map.world) : 0,
     }
   }
 

@@ -20,7 +20,7 @@ import { journeyMs } from './journeys.ts'
 import type { Mover } from './leaps.ts'
 import type { Creature } from './live-creature.ts'
 import { heightView, type Player } from './places.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 
 /** A step may arrive this much before the one before it has ended, for the time a message takes to travel. */
 export const EARLY_STEP_MS = 150

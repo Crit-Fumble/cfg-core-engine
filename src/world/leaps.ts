@@ -27,7 +27,8 @@ import type { GameSystem } from '../types/system/system.ts'
 import type { Rng } from '../types/dice.ts'
 import type { Leaping } from './behavior.ts'
 import type { Body, Place } from './places.ts'
-import { TURN_STEP_MS, type Turns } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
+import type { Turns } from './turns/turns.ts'
 import type { Fighter } from './verbs.ts'
 
 /** A step may arrive this much before the one before it has ended, for the time a message takes to travel (creatures.ts). */
@@ -125,7 +126,7 @@ export class Leaps {
     if (now < mover.stepEndsAt - EARLY_MS) return false
     const reach = movement.jumps(fighter.state)
     if (!reach) return refuse('You cannot jump now.')
-    const turn = this.#host.turns.leapTurn(fighter)
+    const turn = this.#host.turns.movement.leapTurn(fighter)
     if (turn && 'refused' in turn) return refuse(turn.refused)
     return same(body.at, to) ? this.#up(mover, reach, turn, refuse) : this.#across(mover, to, turn, refuse)
   }
@@ -154,7 +155,8 @@ export class Leaps {
     if (!over) return refuse('You cannot leap there.')
     // On its turn, others' spaces are passed as moving through them is.
     const crossed = [...over, ...cellsOf({ at: to, size })]
-    if (turn && crossed.some(cell => this.#host.turns.occupantsAt(place, cell, fighter).some(other => movement.passing(fighter.state, other) === 'closed'))) {
+    const { turns } = this.#host
+    if (turn && crossed.some(cell => turns.movement.occupantsAt(place, cell, fighter).some(other => movement.passing(fighter.state, other) === 'closed'))) {
       return refuse('Someone is in the way.')
     }
     const distance = cellsApart(place.map.grid, body.at, to) * cellFeet(place.map.grid)
@@ -187,7 +189,7 @@ export class Leaps {
   #land(mover: Mover, priced: { cost: number; spends?: string }, onTurns: boolean, arc: number, lines: readonly Logged[], squares = 1): void {
     const { fighter } = mover
     const { movement } = this.#host.system
-    if (onTurns) this.#host.turns.chargeLeap(fighter, priced.cost, priced.spends)
+    if (onTurns) this.#host.turns.movement.chargeLeap(fighter, priced.cost, priced.spends)
     // In real time a leap takes as long as walking as far as it costs, hurried as the one leaping is.
     const pace = movement.pace(fighter.state, this.#host.selectedOf(fighter), 'walk')
     const squareMs = ((pace.hurried ?? pace.walk) ?? 0) * 1000

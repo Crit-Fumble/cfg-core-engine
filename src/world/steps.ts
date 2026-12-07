@@ -23,7 +23,7 @@ import type { Leaps } from './leaps.ts'
 import type { Mounts } from './mounts.ts'
 import type { Riding } from './riding.ts'
 import type { Travel } from './travel.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 
 type StepHost = {
   system: GameSystem

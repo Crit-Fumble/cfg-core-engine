@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { CreatureDef } from '../types/creature.ts'
 import { testMap } from '../testing/maps.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 import { ofType } from '../testing/system.ts'
 import { EAST, GM, WALK_MS, WEST, contentOf, makeWorld, turnsUntil } from '../testing/world.ts'
 

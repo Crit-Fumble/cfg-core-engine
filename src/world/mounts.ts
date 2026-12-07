@@ -27,7 +27,8 @@ import type { Rng } from '../types/dice.ts'
 import type { Creatures } from './creatures.ts'
 import type { Creature } from './live-creature.ts'
 import { heightView, playerView, type Place, type Player } from './places.ts'
-import type { Riding, Turns } from './turns.ts'
+import type { Riding } from './turns/movement.ts'
+import type { Turns } from './turns/turns.ts'
 import type { Fighter } from './verbs.ts'
 
 type MountHost = {
@@ -119,7 +120,7 @@ export class Mounts implements Riding {
     this.#host.log(player, { text: `mounts ${creature.def.name}${this.controlled(creature) ? '.' : ', which goes where it likes.'}` })
     player.paceSent = ''
     this.#host.sendPace(player)
-    if (this.controlled(creature)) this.#host.turns.steered(player, creature.fighter)
+    if (this.controlled(creature)) this.#host.turns.movement.steered(player, creature.fighter)
     this.#host.ridden()
   }
 
@@ -300,7 +301,7 @@ export class Mounts implements Riding {
     player.mount = null
     if (creature) creature.rider = null
     if (creature) this.#host.creatures.reshow(creature.id)
-    if (steered) this.#host.turns.unsteered(player, creature.fighter)
+    if (steered) this.#host.turns.movement.unsteered(player, creature.fighter)
     if (creature?.leader && !creature.controller) creature.goal = { kind: 'follow', target: creature.leader }
     this.#host.ridden()
     if (!player.body) return
@@ -320,7 +321,7 @@ export class Mounts implements Riding {
     const now = this.#host.now()
     if (now < player.step.endsAt) return false
     const cost = movement.mountCost(player.state)
-    const turn = this.#host.turns.mounting(player, cost)
+    const turn = this.#host.turns.movement.mounting(player, cost)
     if (turn && 'refused' in turn) {
       this.#host.send(player.id, { t: 'notice', text: turn.refused })
       return false

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { ofType } from '../testing/system.ts'
 import { testMap } from '../testing/maps.ts'
 import { GM, GOBLIN, KEEPER, ROUND_MS, SOUTH, WEST, arena, contentOf, hallWithCreatures, makeWorld } from '../testing/world.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 
 const hits = (inbox: Parameters<typeof ofType>[0]) => ofType(inbox, 'log').filter(line => line.text === 'hits ada\'s character.').length
 

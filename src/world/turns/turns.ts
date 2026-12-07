@@ -25,51 +25,23 @@
  * the game system lets a controlled mount take its rider's to spend, with its own ledger, started afresh as its rider's turn
  * starts and as its rider mounts it (5e: "A controlled mount can move and act even on the turn that you mount it").
  */
-import { overlaps, terrainFor } from '../utils/footprint.ts'
-import { avoidingChasms } from '../utils/map.ts'
-import type { Verb } from '../types/actions.ts'
-import type { Vec } from '../types/grid.ts'
-import { JUMP, MOVEMENT_ACTIONS } from '../config/movement.ts'
-import type { Rng } from '../types/dice.ts'
-import { type MovementAction } from '../types/movement.ts'
-import type { ServerMessage } from '../types/protocol/server.ts'
-import type { TurnView } from '../types/protocol/protocol.ts'
-import type { Logged } from '../types/system/actions.ts'
-import type { GameSystem } from '../types/system/system.ts'
-import { arrived, nextMove, type Heading } from './behavior.ts'
-import type { Encounter, Encounters, Present } from './encounters.ts'
-import type { Leaps } from './leaps.ts'
-import type { Body, Place } from './places.ts'
-import { beat, moreMovement, type Notices } from './tactics.ts'
-import type { Fighter } from './verbs.ts'
-import { chosenVerb } from '../utils/verbs.ts'
+import type { Verb } from '../../types/actions.ts'
+import type { Rng } from '../../types/dice.ts'
+import type { Logged } from '../../types/system/actions.ts'
+import type { Encounter } from '../encounters.ts'
+import type { Leaps } from '../leaps.ts'
+import type { Place } from '../places.ts'
+import type { Fighter } from '../verbs.ts'
+import { chosenVerb } from '../../utils/verbs.ts'
+import { Beats, type BeatsHost } from './beats.ts'
+import { TurnMovement, type MovementHost, type Riding } from './movement.ts'
 
-/** How long a square of movement takes to show on a turn, in milliseconds: quick, since movement limits it, not time. */
-export const TURN_STEP_MS = 200
-/** How long apart a creature fighting by itself does each thing on its turn, so everyone sees it. */
-export const BEAT_MS = 400
 const WAIT_FOR_REACTIONS = 'Wait while the others react.'
 const HELD = 'The fight waits for everyone in it to come back, or for a Game Master to go on with it.'
 
-/** Who rides a controlled mount, and what controlled mount a rider rides, as the world's mounts say (mounts.ts). */
-export type Riding = { riderOf(fighter: Fighter): Fighter | null; steedOf(fighter: Fighter): Fighter | null }
-
-/** Another creature in a square, as one moving into it sees it: its state, and whether it is an ally. */
-type Occupant = { state: unknown; ally: boolean }
-
-type TurnHost = {
-  system: GameSystem
+type TurnHost = MovementHost & BeatsHost & {
   rng: Rng
   now(): number
-  send(playerId: string, message: ServerMessage): void
-  encounters: Encounters
-  present(place: Place): Present[]
-  /** Whether one on a map notices another, as the world's settings say how near. */
-  notices: Notices
-  fighter(id: string): Fighter | undefined
-  where(fighter: Fighter): { place: Place; body: Body } | null
-  /** Who drives a fighter now, by their player id; null for nobody. */
-  driverOf(fighter: Fighter): string | null
   /** Whether a player, by id, may end a fighter's turn: its driver, or one who directs the scene. */
   mayEnd(playerId: string, fighter: Fighter): boolean
   /** Whether a fighter plays its own turn: a creature nobody drives. */
@@ -77,17 +49,8 @@ type TurnHost = {
   /** A creature nobody drives whose turn the world's settings give to someone: they drive it for its turn. Returns how to give it back, or null. */
   lend(fighter: Fighter): (() => void) | null
   log(fighter: Fighter, line: Logged): void
-  /** What a fighter may do now, its game system's verbs and what it may do with things beside it. */
-  offered(fighter: Fighter): Verb[]
   /** Takes a verb at once, on the fighter's target when it needs one. Returns whether it was taken. */
   takeNow(fighter: Fighter, verb: Verb): boolean
-  aim(fighter: Fighter, id: string | null): void
-  /** The creatures and characters standing in a square of a map, but one. */
-  occupants(place: Place, at: Vec, except: Fighter): Occupant[]
-  /** The squares of movement entering a square costs by the map alone (its terrain and its things), as the system's grid prices it. */
-  entryAt(place: Place, at: Vec, fighter: Fighter): number
-  /** Moves a creature playing its own turn a square, its step taking so long. */
-  stepCreature(fighter: Fighter, to: Vec, ms: number): void
   /** The turn timer the world's settings give a map, in seconds, or null for none. */
   turnSeconds(place: Place): number | null
   sendPace(fighter: Fighter): void
@@ -98,24 +61,15 @@ type TurnHost = {
   finished(place: Place, ids: readonly string[]): void
   /** A fighter's turn has started, its game system's start of a turn done: what the world does then follows (areas.ts, creatures' events). */
   started(fighter: Fighter): void
-  /** Where a creature's events send it (creatures.ts), which its turn follows before it fights by its tactic; null for none. */
-  headingOf(fighter: Fighter): Heading | null
-  /** Whether a fighter waits on reactions its step drew (reactions.ts). */
-  waiting(fighter: Fighter): boolean
 }
 
 export class Turns {
   readonly #host: TurnHost
-  /** What each fighter on its turn has moved, in the game system's own measure, by its id. */
-  readonly #moved = new Map<string, number>()
-  /** When a creature fighting by itself does its next thing, by encounter. */
-  readonly #beatAt = new Map<Encounter, number>()
+  /** The movement each fighter spends on its turn. */
+  readonly movement: TurnMovement
+  readonly #beats: Beats
   /** Followers driven for their turn by their leader's player, with how to give each back. */
   readonly #lent = new Map<string, () => void>()
-  /** Creatures their events sent somewhere this turn: their turn is the events', and ends there, their tactic waiting. */
-  readonly #sent = new Set<string>()
-  /** Controlled mounts ridden on a turn, by their ids, with whose turn: what each spent holds to that turn's end, got down from or not. */
-  readonly #ridden = new Map<string, string>()
   /** How creatures fighting by themselves leap on their way, once the world has made it (leaps.ts). */
   leaps: Leaps | null = null
   /** Who rides what, once the world has made its mounts (mounts.ts). */
@@ -123,6 +77,14 @@ export class Turns {
 
   constructor(host: TurnHost) {
     this.#host = host
+    this.movement = new TurnMovement(host, {
+      holds: fighter => this.holds(fighter), isTurnOf: fighter => this.isTurnOf(fighter), mayMove: fighter => this.#mayMove(fighter),
+      riding: () => this.riding,
+    })
+    this.#beats = new Beats(host, {
+      take: (fighter, verb) => this.#takeOnTurn(fighter, verb), end: fighter => this.end(fighter, null), isTurnOf: fighter => this.isTurnOf(fighter),
+      gate: (fighter, way, to, entry) => this.movement.gate(fighter, way, to, entry), leaps: () => this.leaps,
+    })
   }
 
   /** An encounter has started: a controlled mount takes its rider's Initiative, and the first in its order takes its turn. */
@@ -160,116 +122,11 @@ export class Turns {
     return this.#host.encounters.of(this.#turnOf(fighter).id) ? 'Wait for your turn.' : 'You join the fight as the next round begins.'
   }
 
-  /**
-   * Judges a step a fighter on turns takes the way it moves, into a square of the map `entry` squares
-   * of movement dear, and charges it: null for one not on turns, who moves in real time; else the
-   * milliseconds it takes to show, or why it may not.
-   */
-  gate(fighter: Fighter, way: MovementAction, to: Vec, entry: number): { ms: number } | { refused: string } | null {
-    if (!this.holds(fighter)) return null
-    const refused = this.#mayMove(fighter)
-    if (refused) return { refused }
-    const where = this.#host.where(fighter)!
-    const { movement, grid } = this.#host.system
-    let dear = entry
-    for (const other of this.#host.occupants(where.place, to, fighter)) {
-      const passing = movement.passing(fighter.state, other)
-      if (passing === 'closed') return { refused: 'Someone is in the way.' }
-      if (passing === 'difficult') dear = Math.max(dear, grid.difficultCost)
-    }
-    const cost = movement.stepCost(fighter.state, way, dear)
-    const left = this.left(fighter, way)
-    if (left === null || cost > left) return { refused: 'You have no movement left this turn.' }
-    this.#moved.set(fighter.id, (this.#moved.get(fighter.id) ?? 0) + cost)
-    this.#sendTurn(fighter)
-    return { ms: dear * TURN_STEP_MS }
-  }
-
   /** Why a fighter on turns may not move now, or null: it is held, not its turn, or it waits on reactions. */
   #mayMove(fighter: Fighter): string | null {
     if (this.#held(fighter)) return HELD
     if (!this.isTurnOf(fighter)) return this.#notYet(fighter)
     return this.#host.waiting(fighter) ? WAIT_FOR_REACTIONS : null
-  }
-
-  /**
-   * A fighter on turns about to leap (leaps.ts): the movement it has left walking and the costs it has not spent this turn; null for
-   * one not on turns, who leaps in real time; or why it may not move now.
-   */
-  leapTurn(fighter: Fighter): { left: number; unspent: string[] } | { refused: string } | null {
-    if (!this.holds(fighter)) return null
-    const refused = this.#mayMove(fighter)
-    if (refused) return { refused }
-    const unspent = this.#host.system.actions.costs.flatMap(cost => (fighter.selected[cost.id] ? [] : [cost.id]))
-    return { left: this.left(fighter, 'walk') ?? 0, unspent }
-  }
-
-  /** The others standing in a square of a map, as a fighter moving into it sees them. */
-  occupantsAt(place: Place, at: Vec, fighter: Fighter): Occupant[] {
-    return this.#host.occupants(place, at, fighter)
-  }
-
-  /** Charges a fighter on its turn for a leap its game system priced: `cost` of its movement, and a cost it spends as well. */
-  chargeLeap(fighter: Fighter, cost: number, spends: string | undefined): void {
-    this.#moved.set(fighter.id, (this.#moved.get(fighter.id) ?? 0) + cost)
-    if (spends) fighter.selected[spends] = JUMP
-    this.#sendTurn(fighter)
-  }
-
-  /**
-   * A fighter on turns mounts or dismounts (mounts.ts), at `cost` of its movement walking: null for one not on turns, who does it
-   * in real time; else why it may not, or the milliseconds it takes to show, charged.
-   */
-  mounting(fighter: Fighter, cost: number): { ms: number } | { refused: string } | null {
-    if (!this.holds(fighter)) return null
-    const refused = this.#mayMove(fighter)
-    if (refused) return { refused }
-    const { movement } = this.#host.system
-    if (cost > (this.left(fighter, 'walk') ?? 0)) return { refused: 'You have not enough movement left this turn.' }
-    this.#moved.set(fighter.id, this.moved(fighter) + cost)
-    this.#sendTurn(fighter)
-    return { ms: (cost / movement.stepCost(fighter.state, 'walk', 1)) * TURN_STEP_MS }
-  }
-
-  /**
-   * A rider on turns has mounted a creature it controls: the mount moves and acts on its rider's turn from now, its Initiative its
-   * rider's; afresh, unless it was ridden already this turn, when it has what it had left.
-   */
-  steered(rider: Fighter, steed: Fighter): void {
-    if (!this.holds(rider)) return
-    if (this.#ridden.get(steed.id) !== rider.id) this.#ride(rider, steed)
-    const encounter = this.#host.encounters.of(rider.id)
-    if (encounter && this.#host.encounters.of(steed.id) === encounter) this.#host.encounters.match(encounter, steed.id, rider.id)
-    this.#sendTurn(rider)
-  }
-
-  /**
-   * A rider has got down from a creature it controlled: its turn is told it moves on its own feet again, and the creature goes
-   * back to the Initiative it rolled (owner, 2026-11-30).
-   */
-  unsteered(rider: Fighter, steed: Fighter): void {
-    const encounter = this.#host.encounters.of(steed.id)
-    if (encounter) this.#host.encounters.unmatch(encounter, steed.id)
-    this.#sendTurn(rider)
-  }
-
-  /** A controlled mount starts its part of its rider's turn: nothing taken, nothing moved. */
-  #ride(rider: Fighter, steed: Fighter): void {
-    steed.selected = {}
-    this.#moved.set(steed.id, 0)
-    this.#ridden.set(steed.id, rider.id)
-  }
-
-  /** The movement a fighter has spent on its turn, in its game system's unit. */
-  moved(fighter: Fighter): number {
-    return this.#moved.get(fighter.id) ?? 0
-  }
-
-  /** The movement a fighter has left on its turn moving a way; null when it is not its turn, or it cannot move so. */
-  left(fighter: Fighter, way: MovementAction): number | null {
-    if (!this.isTurnOf(fighter)) return null
-    const total = this.#host.system.movement.turnMovement(fighter.state, Object.values(fighter.selected), way)
-    return total === null ? null : total - (this.#moved.get(fighter.id) ?? 0)
   }
 
   /**
@@ -342,16 +199,13 @@ export class Turns {
         this.end(fighter, null)
         continue
       }
-      if (this.#host.free(fighter) && now >= (this.#beatAt.get(encounter) ?? 0)) {
-        this.#beatAt.set(encounter, now + BEAT_MS)
-        this.#beat(fighter)
-      }
+      if (this.#host.free(fighter)) this.#beats.play(encounter, fighter, now)
     }
   }
 
   /** Tells a fighter's driver its turn again, if it is its turn: as they come in or take it over. */
   resend(fighter: Fighter): void {
-    this.#sendTurn(fighter)
+    this.movement.send(fighter)
   }
 
   /**
@@ -368,18 +222,13 @@ export class Turns {
     const seconds = this.#host.turnSeconds(encounter.place)
     const now = this.#host.now()
     encounter.endsAt = seconds === null ? null : now + (msLeft ?? seconds * 1000)
-    this.#beatAt.set(encounter, now + BEAT_MS)
+    this.#beats.wait(encounter, now)
     const giveBack = this.#host.lend(fighter)
     if (giveBack) this.#lent.set(fighter.id, giveBack)
     this.#host.encounters.send(encounter.place)
-    this.#sendTurn(fighter)
+    this.movement.send(fighter)
     this.#host.sendVerbs(fighter)
     this.#host.sendPace(fighter)
-  }
-
-  /** What a fighter on its turn had moved, as its table kept it. */
-  restoreMoved(id: string, moved: number): void {
-    this.#moved.set(id, moved)
   }
 
   /** One who directs the scene, or the scene saved again, ends an encounter: everyone in it moves in real time again. */
@@ -395,12 +244,11 @@ export class Turns {
     if (!fighter) return this.#finish(encounter)
     if (this.riding?.riderOf(fighter)) return this.#next(encounter)
     const { actions } = this.#host.system
-    this.#sent.delete(fighter.id)
+    this.#beats.start(fighter)
     // A controlled mount's turn starts with its rider's.
     const steed = this.riding?.steedOf(fighter)
     fighter.selected = {}
-    this.#moved.set(fighter.id, 0)
-    if (steed) this.#ride(fighter, steed)
+    this.movement.start(fighter, steed)
     for (const each of steed ? [fighter, steed] : [fighter]) {
       for (const line of actions.startTurn(each.state, this.#host.rng, { id: each.id, others: this.#others(encounter.place, each) })) this.#host.log(each, line)
     }
@@ -408,7 +256,7 @@ export class Turns {
     const seconds = this.#host.turnSeconds(encounter.place)
     const now = this.#host.now()
     encounter.endsAt = seconds === null ? null : now + seconds * 1000
-    this.#beatAt.set(encounter, now + BEAT_MS)
+    this.#beats.wait(encounter, now)
     const giveBack = this.#host.lend(fighter)
     if (giveBack) this.#lent.set(fighter.id, giveBack)
     this.#host.settle()
@@ -417,7 +265,7 @@ export class Turns {
       this.#close(fighter)
       return this.#next(encounter)
     }
-    this.#sendTurn(fighter)
+    this.movement.send(fighter)
     this.#host.sendVerbs(fighter)
     this.#host.sendPace(fighter)
   }
@@ -441,7 +289,7 @@ export class Turns {
   /** The encounter is over: those in it are told, and go back to real time. */
   #finish(encounter: Encounter): void {
     const ids = [...encounter.members.map(member => member.id), ...encounter.waiting.keys()]
-    this.#beatAt.delete(encounter)
+    this.#beats.forget(encounter)
     this.#host.encounters.end(encounter.place)
     for (const id of ids) {
       const fighter = this.#host.fighter(id)
@@ -458,15 +306,7 @@ export class Turns {
 
   /** A fighter's turn is over: its leader's player gives a follower back, and its driver is told. */
   #close(fighter: Fighter): void {
-    this.#moved.delete(fighter.id)
-    // A mount ridden on the turn is done with it; one in no fight is done with what it took, too.
-    for (const [id, rider] of this.#ridden) {
-      if (rider !== fighter.id) continue
-      this.#ridden.delete(id)
-      this.#moved.delete(id)
-      const steed = this.#host.fighter(id)
-      if (steed && !this.holds(steed)) steed.selected = {}
-    }
+    this.movement.close(fighter)
     const driver = this.#host.driverOf(fighter)
     this.#lent.get(fighter.id)?.()
     this.#lent.delete(fighter.id)
@@ -478,7 +318,7 @@ export class Turns {
   #takeOnTurn(fighter: Fighter, verb: Verb): boolean {
     // A verb that costs movement (5e's Stand Up) wants that much left.
     const { movement } = this.#host.system
-    const moved = this.#moved.get(fighter.id) ?? 0
+    const moved = this.movement.moved(fighter)
     const after = movement.turnMovement(fighter.state, [...Object.values(fighter.selected), verb.id], 'walk')
     const before = movement.turnMovement(fighter.state, Object.values(fighter.selected), 'walk')
     if (after !== null && before !== null && after < before && after - moved < 0) {
@@ -490,7 +330,7 @@ export class Turns {
     this.#host.settle()
     this.#host.sendVerbs(fighter)
     this.#host.sendPace(fighter)
-    this.#sendTurn(fighter)
+    this.movement.send(fighter)
     const encounter = this.#host.encounters.of(fighter.id)
     if (encounter && !this.#host.encounters.goesOn(encounter)) this.#finish(encounter)
     return true
@@ -502,72 +342,6 @@ export class Turns {
     const verb = id === null ? undefined : this.#host.offered(fighter).find(each => each.id === id && !each.unavailable)
     const took = verb !== undefined && !fighter.selected[verb.cost] && this.#takeOnTurn(fighter, verb)
     this.#host.log(fighter, { text: took ? `runs out of time, and takes ${verb.label}.` : 'runs out of time.' })
-  }
-
-  /** One beat of a creature playing its own turn: it strikes, steps, Dashes, or ends its turn (tactics.ts). */
-  #beat(fighter: Fighter): void {
-    const where = this.#host.where(fighter)
-    if (!where || this.#host.waiting(fighter)) return
-    const present = this.#host.present(where.place)
-    const me = present.find(each => each.fighter.id === fighter.id)
-    const verbs = this.#host.offered(fighter)
-    const spent = new Set(Object.keys(fighter.selected))
-    // Lying down, it gets up first.
-    const rise = verbs.find(verb => verb.rises && !verb.unavailable && !spent.has(verb.cost))
-    if (rise && this.#takeOnTurn(fighter, rise)) return
-    // A square is free for its space where no one else's space shares a square with it there.
-    const size = this.#host.system.movement.space(fighter.state)
-    const free = (at: Vec): boolean => !present.some(each => each.fighter !== fighter && overlaps({ at, size }, each))
-    // Where its events send it (owner, 2026-11-27: creatures' events run in fights), it goes, in place of its tactic; there, its turn ends.
-    const sent = this.#host.headingOf(fighter)
-    if (sent) this.#sent.add(fighter.id)
-    else if (this.#sent.has(fighter.id)) return this.end(fighter, null)
-    const next = !sent && me ? beat(where.place, me, present, verbs, spent, this.#host.notices) : null
-    const heading: Heading | null = sent ?? (next && 'toward' in next ? { toward: next.around.at, within: next.within, around: next.around } : null)
-    if (next && 'take' in next) {
-      this.#host.aim(fighter, next.target)
-      if (this.#takeOnTurn(fighter, next.take)) return
-    } else if (heading && !arrived(where.body.at, heading, size)) {
-      const leaping = this.leaps?.plan(fighter, where.place) ?? null
-      const terrain = avoidingChasms(terrainFor(where.place.terrain, where.place.map, size, this.#host.system.grid.squeezes), where.place.map)
-      const move = nextMove(terrain, where.body.at, heading, free, size, leaping)
-      if (move && 'leap' in move && this.leaps?.leapFor(fighter.id, move.leap)) return
-      if (move && 'step' in move && this.#stepCreature(fighter, where, move.step)) return
-      const dash = moreMovement(verbs, spent)
-      if (dash && this.#takeOnTurn(fighter, dash)) return
-    }
-    if (this.isTurnOf(fighter)) this.end(fighter, null)
-  }
-
-  /** A creature playing its own turn steps a square, if its movement lets it. Returns whether it did. */
-  #stepCreature(fighter: Fighter, where: { place: Place; body: Body }, to: Vec): boolean {
-    const way = MOVEMENT_ACTIONS.includes(where.body.action) ? where.body.action : 'walk'
-    const judged = this.gate(fighter, way, to, this.#host.entryAt(where.place, to, fighter))
-    if (!judged || 'refused' in judged) return false
-    this.#host.stepCreature(fighter, to, judged.ms)
-    return true
-  }
-
-  /**
-   * Tells a fighter's driver, on its turn, the movement it has left each way it can move and what a square costs each way; a
-   * rider's, its controlled mount's, with the verbs the mount may take and what it took.
-   */
-  #sendTurn(fighter: Fighter): void {
-    const rider = this.riding?.riderOf(fighter)
-    if (rider) return this.#sendTurn(rider)
-    const driver = this.#host.driverOf(fighter)
-    if (!driver || !this.isTurnOf(fighter)) return
-    const { movement, actions } = this.#host.system
-    const steed = this.riding?.steedOf(fighter) ?? null
-    const mover = steed ?? fighter
-    const ways: TurnView['ways'] = {}
-    for (const way of movement.actions(mover.state)) {
-      const left = this.left(mover, way)
-      if (left !== null) ways[way] = { left, square: movement.stepCost(mover.state, way, 1) }
-    }
-    const verbs = steed ? this.#host.offered(steed).filter(verb => actions.mountActions.includes(verb.id)) : []
-    const ridden = steed ? { steed: { id: steed.id, verbs, selected: { ...steed.selected } } } : {}
-    this.#host.send(driver, { t: 'turn', turn: { actor: fighter.id, ways, unit: movement.unit, ...ridden } })
   }
 
   /** The others in a fight on a map, as a fighter's turn starting or ending names them. */

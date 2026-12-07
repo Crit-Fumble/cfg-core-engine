@@ -21,7 +21,7 @@ import type { Groups } from './groups.ts'
 import type { Heights } from './heights.ts'
 import type { Mounts } from './mounts.ts'
 import type { Player } from './places.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 import type { Fighter } from './verbs.ts'
 
 /** The milliseconds of game time a step takes on a map travelers cross, at a pace (the system's first one unless named); null on any other map. */

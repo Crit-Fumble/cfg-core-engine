@@ -11,7 +11,7 @@ import type { ServerMessage } from '../types/protocol/server.ts'
 import { same } from '../utils/grid.ts'
 import type { Groups } from './groups.ts'
 import { heightView, playerView, type Player } from './places.ts'
-import { TURN_STEP_MS } from './turns.ts'
+import { TURN_STEP_MS } from './turns/movement.ts'
 
 type RidingHost = {
   groups(): Groups
