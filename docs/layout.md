@@ -42,13 +42,31 @@ Import by a relative path with its `.ts` ending (`../utils/grid.ts`); the build 
 A file over 400 lines becomes a folder: `foo.ts` becomes `foo/foo.ts`, with its parts beside it (`foo/moves.ts`,
 `foo/turns.ts`). There is no `index.ts` and no barrel: import a part by its own name. 800 lines is the hard cap.
 
+A module exports only what it holds, never a name from another module, so each name has one path to import it by.
+
 ## Tests
 
 A test sits beside the file it tests: `foo.ts` is tested by `foo.test.ts`, and by `foo.<aspect>.test.ts` when it has
 more than one. A test that plays the world through `testing/world.ts` sits beside the world file that holds what it
 tests, named for its aspect (`travel.ways.test.ts`); one that spans the whole world is `world.<aspect>.test.ts`.
 
-`npm test` runs `node --test` over `src/**/*.test.ts`. The build leaves every test out of `dist/`, so none is published.
+`npm test` runs the layout check (below), then `node --test` over `src/**/*.test.ts` and the check's own test. The build
+leaves every test out of `dist/`, so none is published.
+
+## How it is enforced
+
+- `scripts/check-layer-order.mjs` reads every file in `src/` and fails on:
+  - an import that points up a layer (a test may import `testing/`);
+  - a util that does I/O, uses the DOM or three.js, imports above `utils/` or holds module state;
+  - a `process.env` read anywhere;
+  - a module that exports a name another module holds;
+  - an `index.ts`;
+  - a file over 400 lines, and any over 800;
+  - a test whose name does not start with the name of the file beside it.
+
+  It also fails on a top-level folder of `src/` that its layer list does not name, and on an import it cannot resolve.
+- `scripts/check-layer-order.test.mjs` shows the check failing on each break.
+- Every rule holds at zero: there is no list of exceptions. `npm test` runs the check first, in CI as well.
 
 ## Moving a file
 

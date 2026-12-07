@@ -28,7 +28,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.build-stage.json",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.stage.json",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node scripts/check-layer-order.mjs && node --test \"src/**/*.test.ts\" \"scripts/*.test.mjs\"",
     "prepack": "npm run build"
   },
   "dependencies": {
