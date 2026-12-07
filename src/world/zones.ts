@@ -9,7 +9,7 @@ import { baseScene, copyOfScene } from '../utils/map.ts'
 import { directs } from '../utils/roles.ts'
 import type { Areas } from './areas.ts'
 import type { Away } from './away.ts'
-import type { Creatures } from './creatures.ts'
+import type { Creatures } from './creatures/creatures.ts'
 import type { Events } from './events/events.ts'
 import type { Fights } from './fights/fights.ts'
 import type { Groups } from './groups.ts'
@@ -84,7 +84,7 @@ export class Zones {
       this.#eventsSent.delete(player.id)
       this.sendEvents(player)
     }
-    if (player.body) this.#host.away().deliver(player.id, { t: 'followers', followers: this.#host.creatures().followersOf(player) })
+    if (player.body) this.#host.away().deliver(player.id, { t: 'followers', followers: this.#host.creatures().followers.followersOf(player) })
     this.#host.improvised().show(player)
     this.#host.templates().show(player)
     this.#host.shown(player)

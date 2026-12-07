@@ -12,7 +12,7 @@ import { baseScene, copyOfScene, copySceneId, floorKey, floorOf, isOpen, sceneKe
 import { settingsOf } from '../utils/settings.ts'
 import type { GameSystem } from '../types/system/system.ts'
 import type { WorldContent } from './content.ts'
-import type { Creatures } from './creatures.ts'
+import type { Creatures } from './creatures/creatures.ts'
 import { exitsOf, superTileIndex } from './exits.ts'
 import type { Fights } from './fights/fights.ts'
 import type { Heights } from './heights.ts'
@@ -212,7 +212,7 @@ export class Scenes {
       const from = player.place
       player.place = arrivalPlace
       if (player.body) player.body.at = this.arrival(arrivalPlace)
-      creatures.bring(player, from)
+      creatures.followers.bring(player, from)
     }
     // A character the changed scene no longer holds up where it is comes down.
     for (const player of this.#host.players()) if (kept.has(player.place)) this.#host.heights().settle(player)

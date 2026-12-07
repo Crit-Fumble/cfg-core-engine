@@ -7,7 +7,7 @@
  */
 import type { GridRules } from '../types/system/info.ts'
 import { copyOfScene, copySceneId, terrainOf } from '../utils/map.ts'
-import type { Creatures } from './creatures.ts'
+import type { Creatures } from './creatures/creatures.ts'
 import type { Events } from './events/events.ts'
 import type { Fights } from './fights/fights.ts'
 import type { Place, Player } from './places.ts'

@@ -5,7 +5,7 @@
  * ends, or that ends as its level goes, stands its creatures down until they are attacked again; once a fight is over, those
  * that fought by themselves stop. Who fights, and on which side, is the roster's (roster.ts); nothing here knows a rule.
  */
-import type { Creatures } from './creatures.ts'
+import type { Creatures } from './creatures/creatures.ts'
 import { allies, foes, type Encounter, type Encounters } from './encounters.ts'
 import type { Place } from './places.ts'
 import type { Roster } from './roster.ts'

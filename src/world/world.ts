@@ -52,7 +52,7 @@ import { Mounts } from './mounts.ts'
 import { Loot } from './loot.ts'
 import { Chat } from './chat.ts'
 import { ChatLog } from './chat-log.ts'
-import { Creatures } from './creatures.ts'
+import { Creatures } from './creatures/creatures.ts'
 import type { EventTrigger } from '../types/events.ts'
 import { Events, urgedBy } from './events/events.ts'
 import { Fights } from './fights/fights.ts'
@@ -385,7 +385,7 @@ export class World {
     this.vision = new Vision({
       system, players, player,
       onLevel: place => this.#presence.onLevel(place),
-      followers: each => this.creatures.followersOf(each).map(follower => follower.id),
+      followers: each => this.creatures.followers.followersOf(each).map(follower => follower.id),
       deliver: (playerId, message) => this.away.deliver(playerId, message),
       shown: each => this.fights.show(each),
     }, kept.explored)

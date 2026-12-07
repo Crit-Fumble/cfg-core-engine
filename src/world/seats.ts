@@ -22,7 +22,7 @@ import { article } from '../utils/text.ts'
 import type { Who } from '../types/role.ts'
 import type { Roles } from './roles.ts'
 import type { Away } from './away.ts'
-import type { Creatures } from './creatures.ts'
+import type { Creatures } from './creatures/creatures.ts'
 import type { Fights } from './fights/fights.ts'
 import type { Heights } from './heights.ts'
 import type { ImprovisedActions } from './improvised.ts'
@@ -128,7 +128,7 @@ export class Seats {
       this.#where.delete(id)
       this.#host.heights().settle(player)
     }
-    this.#host.creatures().letGoLost(leader => this.#players.has(leader))
+    this.#host.creatures().followers.letGoLost(leader => this.#players.has(leader))
   }
 
   /**
@@ -171,7 +171,7 @@ export class Seats {
     const player = this.#players.get(playerId)
     if (!player || player.away) return
     this.#host.away().letGo(player)
-    this.#host.creatures().leave(player)
+    this.#host.creatures().followers.leave(player)
     if (player.body && player.character) {
       player.away = true
       player.role = 'player'
@@ -192,7 +192,7 @@ export class Seats {
     const player = this.#players.get(character)
     this.#states.delete(character)
     this.#where.delete(character)
-    this.#host.creatures().letGoOf(character)
+    this.#host.creatures().followers.letGoOf(character)
     this.#host.improvised().forget(character)
     if (!player?.away) return
     if (player.driver) this.#host.away().letGo(this.#players.get(player.driver)!)
@@ -234,7 +234,7 @@ export class Seats {
   leads(userId: string, id: string): boolean {
     const creatures = this.#host.creatures()
     for (const player of this.#players.values()) {
-      if (!player.away && player.who.userId === userId && creatures.followersOf(player).some(follower => follower.id === id)) return true
+      if (!player.away && player.who.userId === userId && creatures.followers.followersOf(player).some(follower => follower.id === id)) return true
     }
     return false
   }

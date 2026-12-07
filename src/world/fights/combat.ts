@@ -13,7 +13,7 @@ import type { Logged } from '../../types/system/actions.ts'
 import type { GameSystem } from '../../types/system/system.ts'
 import { overlaps } from '../../utils/footprint.ts'
 import { directs } from '../../utils/roles.ts'
-import type { Creatures } from '../creatures.ts'
+import type { Creatures } from '../creatures/creatures.ts'
 import { allies, type Encounters, type Present } from '../encounters.ts'
 import type { Place, Player } from '../places.ts'
 import { Reactions } from '../reactions.ts'
@@ -141,13 +141,13 @@ export class Combat {
     }
     if (!to || to.away || to.place !== place || to.controlling) return null
     const driver = to
-    this.#host.creatures.control(driver, fighter.id)
+    this.#host.creatures.followers.control(driver, fighter.id)
     if (driver.controlling !== fighter.id) return null
     if (creature.commander === driver.id) this.#host.send(driver.id, { t: 'cue', actor: fighter.id, why: 'Its turn in the fight has come.', by: null })
     this.#host.show(driver)
     return () => {
       if (driver.controlling !== fighter.id) return
-      this.#host.creatures.release(driver)
+      this.#host.creatures.followers.release(driver)
       this.#host.show(driver)
     }
   }

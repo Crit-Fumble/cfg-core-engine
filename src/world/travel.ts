@@ -13,7 +13,7 @@ import { cellsApart } from '../utils/cells.ts'
 import { wayOn } from '../utils/map.ts'
 import { landingOf, wayName, type Landing } from '../utils/ways.ts'
 import type { Logged } from '../types/system/actions.ts'
-import type { Creatures } from './creatures.ts'
+import type { Creatures } from './creatures/creatures.ts'
 import { landOn, playerView, type Place, type Player } from './places.ts'
 
 type TravelHost = {
@@ -88,7 +88,7 @@ export class Travel {
     if (!player.reach.has(landing.world)) return this.#host.send(player.id, { t: 'notice', text: 'That way leads into a world you may not enter.' })
     const wanted = landing.at ?? place.map.spawn
     const own = this.#host.placesOf(player.state, place)
-    this.#host.creatures.release(player)
+    this.#host.creatures.followers.release(player)
     if (by) this.#host.log(player, { text: `${tookWay(by)}.` })
     this.#host.tellOthers(player, { t: 'actor.remove', id: player.id })
     const from = player.place
@@ -97,7 +97,7 @@ export class Travel {
     body.at = landOn(place, wanted, this.#host.grid, at => this.#host.others(place, at, player), own)
     this.#host.land(player)
     this.#host.tellOthers(player, { t: 'actor.add', actor: playerView(player, body, this.#host.placesOf(player.state, player.place)) })
-    this.#host.creatures.bring(player, from)
+    this.#host.creatures.followers.bring(player, from)
     this.#host.sendZone(player.id)
     if (by) this.#host.tellOthers(player, { t: 'log', id: player.id, text: 'arrives.' })
   }

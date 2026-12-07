@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ofType } from '../testing/system.ts'
-import { GM, WALK_MS, NORTH, EAST, SOUTH, WEST, hallWithCreatures } from '../testing/world.ts'
+import { ofType } from '../../testing/system.ts'
+import { GM, WALK_MS, NORTH, EAST, SOUTH, WEST, hallWithCreatures } from '../../testing/world.ts'
 
 /** A creature's look as the 2D actor of that name, on a pawn. */
 /** A creature's look with no stat block: its kind's DCSS tile, standing on a pawn. */
@@ -248,8 +248,8 @@ test('one who directs commands a creature: a step that asks sends them a cue, an
 })
 
 test('a creature and a character the game system draws smaller are told so on the map, and one drawn at full size is told nothing', async () => {
-  const { testMap } = await import('../testing/maps.ts')
-  const { contentOf, makeWorld } = await import('../testing/world.ts')
+  const { testMap } = await import('../../testing/maps.ts')
+  const { contentOf, makeWorld } = await import('../../testing/world.ts')
   const room = {
     ...testMap({ id: 'room', legend: { '.': 'floor' }, rows: ['.....', '.....'] }),
     creatures: [
@@ -267,8 +267,8 @@ test('a creature and a character the game system draws smaller are told so on th
 })
 
 test('a Large creature stands where its whole space fits, fills its squares, and squeezes through a doorway one square wide, slowly', async () => {
-  const { testMap } = await import('../testing/maps.ts')
-  const { contentOf, makeWorld } = await import('../testing/world.ts')
+  const { testMap } = await import('../../testing/maps.ts')
+  const { contentOf, makeWorld } = await import('../../testing/world.ts')
   // Two rooms joined by a doorway one square wide at 4, 2, and an ogre set down where its space takes a wall, so nudged.
   const room = {
     ...testMap({ id: 'room', legend: { '.': 'floor', '#': 'wall' }, rows: ['##########', '#...#....#', '#.......##', '#...#....#', '##########'] }),

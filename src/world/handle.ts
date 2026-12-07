@@ -205,21 +205,21 @@ function handleNow<W extends World>(world: W, playerId: string, message: ClientM
       if (other) away.playFor(player, other)
       else {
         away.letGo(player)
-        creatures.control(player, message.id)
+        creatures.followers.control(player, message.id)
       }
       fights.show(player)
       break
     }
     case 'follow': {
       const leader = message.leader === null ? null : seats.player(message.leader)
-      if (leader !== undefined) creatures.follow(player, message.id, leader)
+      if (leader !== undefined) creatures.followers.follow(player, message.id, leader)
       break
     }
     case 'command':
-      creatures.command(player, message.id, message.on)
+      creatures.followers.command(player, message.id, message.on)
       break
     case 'intent':
-      creatures.intent(player, message.actor, message.intent)
+      creatures.followers.intent(player, message.actor, message.intent)
       break
     case 'reset': {
       // Only in the world one directs: a creature's is the one its id names; anything else the world they are in.
@@ -235,7 +235,7 @@ function handleNow<W extends World>(world: W, playerId: string, message: ClientM
       break
     }
     case 'go.to':
-      creatures.goTo(player, message.id, { x: message.x, y: message.y })
+      creatures.followers.goTo(player, message.id, { x: message.x, y: message.y })
       break
     default:
       more?.(world, player, message)

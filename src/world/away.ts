@@ -6,7 +6,7 @@
  */
 import type { ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
-import type { Creatures } from './creatures.ts'
+import type { Creatures } from './creatures/creatures.ts'
 import type { Player } from './places.ts'
 
 /** What is sent for a character whose player is away goes to the one playing it for them, if anyone does. */
@@ -55,7 +55,7 @@ export class Away {
       player.controlling = null
       this.deliver(player.id, { t: 'controlling', id: null })
     }
-    this.#host.creatures().release(player)
+    this.#host.creatures().followers.release(player)
   }
 
   /** The character one who directs the scene plays for its away player, if they play one. */

@@ -29,7 +29,7 @@ import { parseSafeHtml, textOf } from '../utils/safe-html.ts'
 import { rollFormula } from '../utils/formula.ts'
 import { cleanChat, cleanSaid, escapeHtml } from '../utils/text.ts'
 import type { ChatLog } from './chat-log.ts'
-import type { Creatures } from './creatures.ts'
+import type { Creatures } from './creatures/creatures.ts'
 import type { KeptChat } from '../types/kept.ts'
 import { keptName, type Player } from './places.ts'
 
