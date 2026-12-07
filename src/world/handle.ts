@@ -97,19 +97,19 @@ function handleNow<W extends World>(world: W, playerId: string, message: ClientM
       fights.endEncounter(player.place)
       break
     case 'encounter.resume':
-      fights.goOn(player)
+      fights.combat.goOn(player)
       break
     case 'revive':
       byHand.revive(player, message.id)
       break
     case 'turn.end':
-      fights.endTurn(player)
+      fights.combat.endTurn(player)
       break
     case 'encounter.order':
-      fights.reorder(player, message.ids)
+      fights.combat.reorder(player, message.ids)
       break
     case 'reaction.answer':
-      fights.reactions.answer(player.id, message.id, message.take)
+      fights.combat.reactions.answer(player.id, message.id, message.take)
       world.prompts.answer(player.id, message.id, message.take)
       break
     case 'group.leave':

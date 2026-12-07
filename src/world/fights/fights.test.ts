@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { HIT, ofType } from '../testing/system.ts'
-import { GM, hallWithCreatures, turnsUntil } from '../testing/world.ts'
+import { HIT, ofType } from '../../testing/system.ts'
+import { GM, hallWithCreatures, turnsUntil } from '../../testing/world.ts'
 
 const WOLF = 'test/hall/wolf'
 const KEEPER = 'test/hall/keeper'

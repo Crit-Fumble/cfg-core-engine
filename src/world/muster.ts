@@ -8,7 +8,7 @@
 import type { MusterView } from '../types/encounter.ts'
 import type { ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
-import type { Fights } from './fights.ts'
+import type { Fights } from './fights/fights.ts'
 import type { Place, Player } from './places.ts'
 import type { Fighter } from './verbs.ts'
 
@@ -43,7 +43,7 @@ export class Muster {
       one.fighter.selected = {}
       fights.verbs.send(one.fighter)
       this.#host.paceOf(one.fighter)
-      if (!fights.encounters.goesOn(encounter)) fights.turns.stop(by.place)
+      if (!fights.encounters.goesOn(encounter)) fights.combat.turns.stop(by.place)
       return
     }
     const mustered = this.#mustered.get(by.place) ?? new Map<string, boolean>()
@@ -71,7 +71,7 @@ export class Muster {
     this.#mustered.delete(by.place)
     const surprised = new Set(ids.flatMap(one => (one.surprised ? [one.id] : [])))
     const started = fights.encounters.fight(by.place, ids.map(one => one.id), surprised, true)
-    if (started) fights.turns.begin(started)
+    if (started) fights.combat.turns.begin(started)
     this.#send(by.place)
   }
 

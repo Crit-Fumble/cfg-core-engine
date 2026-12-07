@@ -55,7 +55,7 @@ import { ChatLog } from './chat-log.ts'
 import { Creatures } from './creatures.ts'
 import type { EventTrigger } from '../types/events.ts'
 import { Events, urgedBy } from './events/events.ts'
-import { Fights } from './fights.ts'
+import { Fights } from './fights/fights.ts'
 import { Heights } from './heights.ts'
 import { ImprovisedActions } from './improvised.ts'
 import { NOTHING_KEPT } from '../config/kept.ts'
@@ -187,8 +187,8 @@ export class World {
       occupants: others,
       places: placesOf,
       stepped: (id, place, from) => this.fights.stepped(id, place, from),
-      onTurns: fighter => this.fights.turns.holds(fighter),
-      turnStep: (fighter, way, to, onTheSpot) => this.fights.turnStep(fighter, way, to, onTheSpot),
+      onTurns: fighter => this.fights.combat.turns.holds(fighter),
+      turnStep: (fighter, way, to, onTheSpot) => this.fights.combat.turnStep(fighter, way, to, onTheSpot),
       events: () => this.events,
       leaps: () => this.leaps,
     }, kept.creatures)
@@ -197,7 +197,7 @@ export class World {
       bodies: () => this.#presence.bodies(),
       onTurns: id => {
         const fighter = this.seats.player(id) ?? this.creatures.fighters().find(each => each.id === id)
-        return fighter !== undefined && this.fights.turns.holds(fighter)
+        return fighter !== undefined && this.fights.combat.turns.holds(fighter)
       },
       hazard: (id, hazard, at) => {
         const fighter = this.seats.player(id) ?? this.creatures.fighters().find(each => each.id === id)
@@ -219,7 +219,7 @@ export class World {
         if (!by?.body || by.place !== holder.place) return
         this.creatures.turn(holder.id, 'hostile')
         const started = this.fights.encounters.fight(holder.place, [holder.id, by.id])
-        if (started) this.fights.turns.begin(started)
+        if (started) this.fights.combat.turns.begin(started)
       },
       fighting: place => this.fights.encounters.on(place) !== null,
       flagsChanged: () => {
@@ -307,7 +307,7 @@ export class World {
     })
     this.mounts = new Mounts({
       system, rng, now, send, player, players, others, placesOf, tellOthers, log, sendPace,
-      creatures: this.creatures, turns: this.fights.turns,
+      creatures: this.creatures, turns: this.fights.combat.turns,
       land: each => this.heights.land(each),
       selectedOf: each => this.fights.verbs.selectedOf(each),
       time: world => this.clocks.time(world),
@@ -315,7 +315,7 @@ export class World {
       ridden: () => this.groups.refresh(),
     })
     this.leaps = new Leaps({
-      system, rng, now, others, placesOf, send, turns: this.fights.turns,
+      system, rng, now, others, placesOf, send, turns: this.fights.combat.turns,
       settings: place => this.scenes.settingsOn(place),
       selectedOf: fighter => this.fights.verbs.selectedOf(fighter),
       log: (fighter, line) => this.fights.log(fighter, line),
@@ -323,15 +323,15 @@ export class World {
       stepped: (id, place, from) => this.fights.stepped(id, place, from),
       moverOf: id => this.creatures.moverOf(id),
     })
-    this.fights.turns.leaps = this.leaps
-    this.fights.turns.riding = this.mounts
+    this.fights.combat.turns.leaps = this.leaps
+    this.fights.combat.turns.riding = this.mounts
     this.heights = new Heights({
       system, rng, log, send, tellOthers,
       settle: () => this.fights.settle(),
       levelBeside: (place, by) => placeAt(place.map.world, place.map.id, place.map.level + by),
       moveTo: (each, place, at, elevation) => this.travel.moveTo(each, place, at, elevation),
       selectedOf: each => this.fights.verbs.selectedOf(each),
-      turnLeft: (each, way) => (this.fights.turns.holds(each) ? this.fights.turns.movement.left(each, way) ?? 0 : null),
+      turnLeft: (each, way) => (this.fights.combat.turns.holds(each) ? this.fights.combat.turns.movement.left(each, way) ?? 0 : null),
       journey: each => this.#journeys.journey(each),
       jumps: each => {
         const fighter = this.fights.fighterOf(each)
@@ -414,7 +414,7 @@ export class World {
     this.improvised.restore(kept.improvised ?? [], placeAt)
     this.fights.settle()
     // A fight with none of its characters' players to wait for goes on.
-    this.fights.goOnIfAllBack()
+    this.fights.combat.goOnIfAllBack()
   }
 
   /** A world's game time, in seconds, as Foundry's world time (clocks.ts). */

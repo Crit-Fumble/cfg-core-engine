@@ -23,7 +23,7 @@ import type { Who } from '../types/role.ts'
 import type { Roles } from './roles.ts'
 import type { Away } from './away.ts'
 import type { Creatures } from './creatures.ts'
-import type { Fights } from './fights.ts'
+import type { Fights } from './fights/fights.ts'
 import type { Heights } from './heights.ts'
 import type { ImprovisedActions } from './improvised.ts'
 import type { KeptCharacter, KeptWhere } from '../types/kept.ts'
@@ -175,7 +175,7 @@ export class Seats {
     if (player.body && player.character) {
       player.away = true
       player.role = 'player'
-      if (!this.#host.fights().turns.holds(player)) player.selected = {}
+      if (!this.#host.fights().combat.turns.holds(player)) player.selected = {}
     } else {
       this.#players.delete(playerId)
     }
@@ -201,7 +201,7 @@ export class Seats {
     this.#host.messages().sendPeople()
     const fights = this.#host.fights()
     fights.settle()
-    fights.goOnIfAllBack()
+    fights.combat.goOnIfAllBack()
   }
 
   /** A character comes to the table from another of its world, as that one kept it, to come in where it stood as its player does. */
@@ -356,7 +356,7 @@ export class Seats {
     player.character = characterOf(playing, this.#host.system.movement.drawnScale(player.state))
     player.state = this.#stateOf(playing)
     this.#joined(player)
-    this.#host.fights().goOnIfAllBack()
+    this.#host.fights().combat.goOnIfAllBack()
     return player.id
   }
 

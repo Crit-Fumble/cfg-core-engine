@@ -15,7 +15,7 @@ import { entryCost, isCrowded, isOpen, wayOn } from '../utils/map.ts'
 import { directs } from '../utils/roles.ts'
 import type { GameSystem } from '../types/system/system.ts'
 import { EARLY_STEP_MS, type Creatures } from './creatures.ts'
-import type { Fights } from './fights.ts'
+import type { Fights } from './fights/fights.ts'
 import type { Heights } from './heights.ts'
 import { arrivalText } from './journeys.ts'
 import { heightView, type Place, type Player } from './places.ts'
@@ -134,7 +134,7 @@ export class Steps {
     const timely = reached !== null && now >= player.step.endsAt - EARLY_STEP_MS
     const paid = reached ? paidWay(place.map, body.at, body.elevation, body.action, reached.way, this.#host.heights.pacesOf(player)) : body.action
     // On its turn in an encounter, its turn's movement judges the step, not the clock (turns.ts).
-    const turn = timely ? this.#host.fights.turnStep(player, paid, to, flat) : null
+    const turn = timely ? this.#host.fights.combat.turnStep(player, paid, to, flat) : null
     if (turn && 'refused' in turn) this.#host.send(player.id, { t: 'notice', text: turn.refused })
     // On a map travelers cross, a step takes its journey's time, and the character is on the road until it arrives (journeys.ts).
     const journey = turn || flat ? null : this.#host.journeyMs(player, to)
