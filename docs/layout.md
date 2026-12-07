@@ -1,0 +1,56 @@
+# Where code lives
+
+Every file in `src/` has one home, chosen by what the file is. When a file does two things, it is two files.
+
+Each module is also an entry point of the package, by its path under `src/` without its ending
+(`@crit-fumble/core-engine/utils/formula`). Moving a module changes what a game imports, so a move ships in a new minor
+version, and its release notes list each old path beside its new one.
+
+## The homes
+
+| folder | what belongs |
+|---|---|
+| `src/types/` | every type another file imports, by domain, with the `GameSystem` interface a game system implements. A file's own types stay with it |
+| `src/config/` | fixed data: tables, names and defaults. The engine reads no environment; a game passes it what it needs |
+| `src/utils/` | pure functions over those types: no file system, network, DOM or module state. Name the file for what it does (`footprint.ts`), never `helpers.ts` |
+| `src/clients/` | the engine's I/O: the folder a world's content is read from and saved to, and what a table keeps of play |
+| `src/protocol/` | the check of what a client sends on the socket |
+| `src/content/` | what a world's files hold: their schemas, scene files, props and tokens |
+| `src/world/` | the world a table plays in: `world/world.ts`'s `World` and the parts it holds, and `world/handle.ts`, which does what a player asks |
+| `src/dom/` | the small browser helpers the stage shares with a game's client |
+| `src/stage/` | the map drawn in a browser with three.js |
+| `src/testing/` | a stand-in game system with no rule of any real one, test maps and a test world, for the engine's tests and a game's own |
+
+The engine knows no game's rules: anything that is a rule belongs in a game system, behind the `GameSystem` interface.
+
+## Imports point down
+
+```
+types  <  config, utils  <  dom  <  protocol  <  clients  <  content, world  <  stage  <  testing
+```
+
+A file imports its own layer and the layers below it. A type-only import counts: it is still a dependency on the layer
+it names. Code two layers share belongs in the lower one.
+
+`stage/` and `dom/` run in a browser, so they import nothing of the engine that uses Node: `npm run typecheck` checks
+them with the DOM's types and none of Node's (`tsconfig.stage.json`).
+
+Import by a relative path with its `.ts` ending (`../utils/grid.ts`); the build writes each as `.js`.
+
+## One file, one size
+
+A file over 400 lines becomes a folder: `foo.ts` becomes `foo/foo.ts`, with its parts beside it (`foo/moves.ts`,
+`foo/turns.ts`). There is no `index.ts` and no barrel: import a part by its own name. 800 lines is the hard cap.
+
+## Tests
+
+A test sits beside the file it tests: `foo.ts` is tested by `foo.test.ts`, and by `foo.<aspect>.test.ts` when it has
+more than one. A test that plays the world through `testing/world.ts` sits beside the world file that holds what it
+tests, named for its aspect (`travel.ways.test.ts`); one that spans the whole world is `world.<aspect>.test.ts`.
+
+`npm test` runs `node --test` over `src/**/*.test.ts`. The build leaves every test out of `dist/`, so none is published.
+
+## Moving a file
+
+Move it with its tests in one commit, and change nothing else in that commit, so `git diff -M` shows a rename and
+import lines.
