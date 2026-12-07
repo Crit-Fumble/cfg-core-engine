@@ -1,5 +1,5 @@
 /**
- * A scene's creatures as its file keeps them, Foundry's Token documents (owner, 2026-11-28; models/map.ts
+ * A scene's creatures as its file keeps them, Foundry's Token documents (owner, 2026-11-28; types/map.ts
  * `TokenFile`), and back. A token is read through its Actor, as Foundry's unlinked token is: its kind, Speeds and
  * stat block are its Actor's, the world's copy or, where that is not kept, the pack Actor it came from; its own Speeds
  * in `delta` stand over its Actor's; and a token with no Actor to read keeps its kind and stat block itself. What a
@@ -24,7 +24,7 @@ export function actorOf(token: Pick<TokenFile, 'actorId' | 'flags'>, world: stri
   return kept ?? (source ? actors.source(source) : undefined) ?? null
 }
 
-/** How a creature's token is drawn, as Foundry keeps it on the token (models/token.ts); none for its picture's defaults. */
+/** How a creature's token is drawn, as Foundry keeps it on the token (types/token.ts); none for its picture's defaults. */
 function styleOf(token: TokenFile): TokenStyle | undefined {
   const scale = token.texture?.scaleX
   const style: TokenStyle = { ...(scale && scale !== 1 ? { scale } : {}), ...(token.ring ? { ring: token.ring } : {}) }

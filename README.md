@@ -3,10 +3,10 @@
 The rule-free engine behind Crit-Fumble's games, published as `@crit-fumble/core-engine`. It holds what a game and its game
 system speak to each other:
 
-- `system`: the `GameSystem` interface a game system implements (its movement, actions, creatures, characters, travel and
-  documents), which the engine plays without knowing a rule;
-- `models/`: the shapes they exchange, from maps and creatures to the wire protocol, verbs and sheets;
-- `constants/` and `utils/`: plain data and functions over those shapes (grids, footprints, cover, scales, facing);
+- `types/system/`: the `GameSystem` interface a game system implements (its movement, actions, creatures, characters,
+  travel and documents), which the engine plays without knowing a rule;
+- `types/`: the shapes they exchange, from maps and creatures to the wire protocol, verbs and sheets;
+- `config/` and `utils/`: fixed data and plain functions over those shapes (grids, footprints, cover, scales, facing);
 - `utils/dice`, `utils/formula`: dice and a dice-formula roller in the grammar of FoundryVTT's `Roll` (these use Node);
 - `world/`: the world a table plays in (Node): `world/world`'s `World` puts together seats, scenes, steps, heights, jumps,
   mounts, travel, vision, creatures and their minds, things and loot, fights in real time and in turns, chat and events,
@@ -30,13 +30,13 @@ npm install @crit-fumble/core-engine
 ```
 
 ```ts
-import type { GameSystem } from '@crit-fumble/core-engine/system'
+import type { GameSystem } from '@crit-fumble/core-engine/types/system/system'
 import { rollFormula } from '@crit-fumble/core-engine/utils/formula'
 ```
 
-Each module is its own entry point, by its path under `src/` without its ending. The package is published to GitHub
-Packages, which asks for a GitHub login to install any package: name the registry for the `@crit-fumble` scope (this
-repo's `.npmrc`) and give npm a token, for example
+Each module is its own entry point, by its path under `src/` without its ending; `docs/layout.md` says where each kind
+of module lives. The package is published to GitHub Packages, which asks for a GitHub login to install any package: name
+the registry for the `@crit-fumble` scope (this repo's `.npmrc`) and give npm a token, for example
 `env "npm_config_//npm.pkg.github.com/:_authToken=$(gh auth token)" npm install`.
 
 ## Develop

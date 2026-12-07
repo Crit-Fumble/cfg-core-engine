@@ -43,7 +43,7 @@ export type Entry = { mode: Mode; world: string; scene: string; character?: stri
 export type LogMessage = { t: 'log'; id: string; name?: string; text: string; rolls?: RollView[]; mode?: RollMode; by?: string; hidden?: true }
 /** Something a character on the player's map said aloud; named, in a line kept from before. */
 export type SaidMessage = { t: 'said'; id: string; name?: string; text: string }
-/** A chat message, as this player may see it (models/chat.ts). */
+/** A chat message, as this player may see it (types/chat.ts). */
 export type ChatMessage = { t: 'chat'; message: ChatView }
 
 /**
@@ -52,13 +52,13 @@ export type ChatMessage = { t: 'chat'; message: ChatView }
  */
 export type ActorView = {
   id: string; x: number; y: number; facing: Facing; name?: string; kind?: CreatureKind; look?: Look
-  /** Feet above its level's floor, and how it moves: none for one walking on the floor (models/movement.ts). */
+  /** Feet above its level's floor, and how it moves: none for one walking on the floor (types/movement.ts). */
   elevation?: number; action?: MovementAction
   /** A creature's: the player whose character it follows, whether a player may hire it, and whether a character may ride it. */
   leader?: string; hireable?: boolean; rideable?: boolean
   /** A character's: the creature it rides (owner, 2026-11-30), on whose back it is drawn. */
   mount?: string
-  /** How it stands toward the players' characters (models/disposition.ts): a creature's always, and none for a character, which is friendly. */
+  /** How it stands toward the players' characters (types/disposition.ts): a creature's always, and none for a character, which is friendly. */
   disposition?: Disposition
   /** Lying where it fell, down as its game system says (5e's 0 Hit Points); none for one standing. */
   down?: boolean
@@ -141,7 +141,7 @@ export type ClientMessage =
   /** On its turn, a verb for the controlled mount the player's character rides, as the turn's `steed` offers it (TurnView). */
   | { t: 'steed'; verb: string }
   /**
-   * Selects a verb the game system offers (models/actions.ts) for one of its costs, or with null
+   * Selects a verb the game system offers (types/actions.ts) for one of its costs, or with null
    * none. Out of a fight a verb that hurries the character changes the step being taken at once, and
    * every step after, and the selected verbs are taken at each round's end; on its turn in an
    * encounter the verb is taken at once.
@@ -154,7 +154,7 @@ export type ClientMessage =
   | { t: 'target'; id: string | null; add?: boolean }
   /**
    * Puts something the player's character, or a creature they may drive, carries in a place its game
-   * system names (a hand, worn), or stows it with null (models/gear.ts); for something it is busy
+   * system names (a hand, worn), or stows it with null (types/gear.ts); for something it is busy
    * putting on or taking off, stops.
    */
   | { t: 'equip'; id: string; item: string; place: string | null }
@@ -401,7 +401,7 @@ export type ServerMessage =
   | { t: 'choices'; choices: { id: string; label: string; mode: 'ask' | 'always' }[] }
   /** How the player's character takes its reactions, as kept with it: asking each time, or by itself. */
   | { t: 'reactions'; mode: 'ask' | 'auto' }
-  /** How the player's character travels (models/travel.ts), as they come in and as it changes; null for none to tell. */
+  /** How the player's character travels (types/travel.ts), as they come in and as it changes; null for none to tell. */
   | { t: 'travel'; travel: TravelView | null }
   /** A reaction the player was asked about was answered, or its time ran out. */
   | { t: 'reaction.gone'; id: string }
@@ -439,7 +439,7 @@ export type ServerMessage =
   | { t: 'chat.cleared' }
   /** A chat message deleted, or no longer one the player sees. */
   | { t: 'chat.deleted'; id: string }
-  /** To one who directs a scene: the table's flags and variables (models/events.ts), as they come in and as they change. */
+  /** To one who directs a scene: the table's flags and variables (types/events.ts), as they come in and as they change. */
   | { t: 'flags'; flags: Record<string, boolean>; variables: Record<string, number> }
   /**
    * To one who plays a character, as it changes: the squares of their level they see now and how well,

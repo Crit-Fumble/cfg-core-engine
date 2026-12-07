@@ -1,4 +1,4 @@
-/** A member's files (constants/files.ts), as plain functions of their names and paths. */
+/** A member's files (config/files.ts), as plain functions of their names and paths. */
 import { FILE_KINDS, FILE_MAX_DEPTH, FILE_SEGMENT, FILE_TYPES, STAND_IN_LINK, type FileKind } from '../config/files.ts'
 
 /** A path's names, `maps/day.webp` as two; none for the member's folder itself; null for a path that is no path of names. */

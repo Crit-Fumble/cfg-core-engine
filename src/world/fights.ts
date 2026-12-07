@@ -14,7 +14,7 @@
  * leader and its driver, and every one to those who direct the scene on its map. Those may also put
  * what it carries in its hands or on it.
  *
- * What a verb does on the map, the world carries out (system.ts `Outcome`): one hidden is
+ * What a verb does on the map, the world carries out (types/system/actions.ts `Outcome`): one hidden is
  * drawn faint for its own side and those who direct the scene, and not at all for its foes, and foes
  * do not fight it, until it is found or gives itself away; a shoved one is pushed away; what is
  * left to a Game Master waits for one; a rest lasts by its world's clock. Whatever held a fighter
@@ -65,7 +65,7 @@ export type FightHost = {
   shift(place: Place, id: string, to: Vec): boolean
   /** After anything that may have changed a fighter, before the dead leave: riders knocked Prone, or whose mounts were, are shaken. */
   riders(): void
-  /** What one of the world's settings (constants/settings.ts) is set to in the world a map is of. */
+  /** What one of the world's settings (config/settings.ts) is set to in the world a map is of. */
   setting(place: Place, key: string): string
   /** What a player's character did that its game system leaves to a Game Master, waiting for one as an improvised action does. */
   forGm(playerId: string, text: string): void

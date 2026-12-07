@@ -1,6 +1,6 @@
 /**
  * Height on a level, as Foundry's token elevation: feet above the level's floor, in steps of a
- * square's side on the map's scale, and the way a creature moves there (models/movement.ts), which
+ * square's side on the map's scale, and the way a creature moves there (types/movement.ts), which
  * is chosen for it as it goes. Where each way holds a creature:
  *
  *   walk    on the floor, where any liquid is too shallow to swim in

@@ -30,7 +30,7 @@ export const LOOK_SKIN = 'look-skin'
 export const LOOK_PORTRAIT = 'look-portrait'
 export const LOOK_TOKEN = 'look-token'
 export const LOOK_FIGURE = 'look-figure'
-/** How the token is drawn (models/token.ts), kept as its JSON. */
+/** How the token is drawn (types/token.ts), kept as its JSON. */
 export const LOOK_TOKEN_STYLE = 'look-token-style'
 
 /** The token answer that means the portrait again. */
@@ -47,12 +47,12 @@ export const starterPortrait = (body: string, skin: string): string => `portrait
 export const STARTER_PORTRAITS: readonly { id: string; label: string }[] = LOOK_BODIES.flatMap(body =>
   LOOK_SKINS.map(skin => ({ id: starterPortrait(body.id, skin.id), label: `${skin.label}, ${body.label}` })))
 
-/** The 2D people a character may be drawn as (owner, 2026-11-30: 2D actors by default; constants/sprites.ts), as picture choices. */
+/** The 2D people a character may be drawn as (owner, 2026-11-30: 2D actors by default; config/sprites.ts), as picture choices. */
 export const SPRITE_CHOICES: readonly { id: string; label: string }[] = Object.keys(PEOPLE).map(name => ({
   id: spritePath(name), label: name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
 }))
 
-/** The starter dolls (owner, 2026-11-30: Dungeon Crawl Stone Soup's player tiles, drawn ahead; constants/dolls.ts), as picture choices. */
+/** The starter dolls (owner, 2026-11-30: Dungeon Crawl Stone Soup's player tiles, drawn ahead; config/dolls.ts), as picture choices. */
 export const DOLL_CHOICES: readonly { id: string; label: string }[] = STARTER_DOLLS.map(each => ({ id: dollPicture(each.id), label: each.label }))
 
 /** A starter portrait's address. A look names one, or a picture among a member's files, by its link (utils/files.ts). */

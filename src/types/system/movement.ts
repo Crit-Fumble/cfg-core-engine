@@ -9,7 +9,7 @@ export type Unseating = 'moved' | 'prone' | 'mount-prone'
 /**
  * How a system moves one character. The engine keeps each character's `State` and never looks
  * inside it. What hurries a character is the system's too: the engine passes the verbs the
- * character has selected (models/actions.ts), and the system says what they do to its pace.
+ * character has selected (types/actions.ts), and the system says what they do to its pace.
  */
 export interface MovementRules<State> {
   /** A character that has no sheet yet. */
@@ -20,7 +20,7 @@ export interface MovementRules<State> {
    * hurry selected.
    */
   pace(state: State, selected: readonly string[], action?: MovementAction): { walk: number | null; hurried: number | null }
-  /** The ways the character can move now, walking first (models/movement.ts). */
+  /** The ways the character can move now, walking first (types/movement.ts). */
   actions(state: State): MovementAction[]
   /**
    * How many of a square's places (GridRules.crowdedAt) the character takes while exploring, by the

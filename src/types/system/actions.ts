@@ -68,7 +68,7 @@ export type Outcome =
 export type Urged = { id: string; name: string; way: string; success: boolean; total: number }
 
 /**
- * What a system lets a character do (models/actions.ts). Out of a fight the engine keeps which verb a
+ * What a system lets a character do (types/actions.ts). Out of a fight the engine keeps which verb a
  * character has selected for each cost and takes each at a round's end, and a verb that is not taken
  * every round is let go once taken. On its turn in an encounter a verb is taken as it is chosen, one
  * for each cost, and the verbs it took are what it has selected until its next turn starts.
@@ -130,7 +130,7 @@ export interface ActionRules<State> {
    * What the game log says, each by the id of the one it is said of.
    */
   settle(all: readonly { id: string; state: State }[]): { id: string; line: Logged }[]
-  /** The bars its token shows, as the system names them (models/creation.ts). */
+  /** The bars its token shows, as the system names them (types/creation.ts). */
   bars(state: State): TokenBar[]
   /** What lasts on the character, for its player. */
   effects(state: State): EffectView[]
@@ -169,7 +169,7 @@ export interface ActionRules<State> {
    * makes a choice now; it may stop the run to ask (world/prompts.ts), which runs it again once answered.
    */
   deciding<T>(decide: (state: State, choice: string) => boolean, run: () => T): T
-  /** What the character carries, holds and wears, for whoever drives it (models/gear.ts). */
+  /** What the character carries, holds and wears, for whoever drives it (types/gear.ts). */
   gear(state: State): GearView
   /**
    * Puts something the character carries in a place the system names (a hand, worn), or stows it
@@ -210,7 +210,7 @@ export interface ActionRules<State> {
   lying(state: State): boolean
   /** The one of this id is no longer beside the character, or is down: whatever held the character it ends. Returns what that did. */
   apart(state: State, id: string): Logged[]
-  /** The cost doing something with a thing takes, by how it is done (models/map.ts): 5e's Utilize takes the Action. */
+  /** The cost doing something with a thing takes, by how it is done (types/map.ts): 5e's Utilize takes the Action. */
   interactionCost(kind: InteractionKind): string
   /**
    * The character tries something with a thing, with the check it needs (a skill or an ability

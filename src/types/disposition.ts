@@ -2,6 +2,6 @@
  * A token's disposition, as Foundry's (`TokenDocument.disposition`, `CONST.TOKEN_DISPOSITIONS`,
  * stored there as a number: secret -2, hostile -1, neutral 0, friendly 1): how it stands toward the
  * players' characters, which colors its ring when it is selected or targeted. A player's character
- * is friendly; a creature is what its Game Master set, or its kind's (constants/creatures.ts).
+ * is friendly; a creature is what its Game Master set, or its kind's (config/creatures.ts).
  */
 export type Disposition = 'friendly' | 'neutral' | 'hostile' | 'secret'

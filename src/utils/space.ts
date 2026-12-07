@@ -1,5 +1,5 @@
 /**
- * A world's layout as arithmetic (constants/space.ts): which Mega Tiles a Provincial Tile holds,
+ * A world's layout as arithmetic (config/space.ts): which Mega Tiles a Provincial Tile holds,
  * and which Super Tiles of its Mega Tile a scene holds.
  */
 import { TILES_ACROSS } from '../config/scale.ts'

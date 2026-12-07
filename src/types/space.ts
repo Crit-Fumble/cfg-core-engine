@@ -1,5 +1,5 @@
 /**
- * Where things lie in a world (constants/space.ts): a Provincial Tile on the world's map, and
+ * Where things lie in a world (config/space.ts): a Provincial Tile on the world's map, and
  * where a scene lies inside one.
  */
 import type { Vec } from './grid.ts'

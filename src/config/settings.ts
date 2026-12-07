@@ -1,5 +1,5 @@
 /**
- * The engine's world settings (models/settings.ts): how a fight in turns runs where the rules say
+ * The engine's world settings (types/settings.ts): how a fight in turns runs where the rules say
  * nothing, who starts a rest, which those who direct a world decide for it, and who may change a
  * world's settings, as Foundry's Modify Configuration Settings permission, which only a Game Master
  * changes. A game system adds its own beside them.

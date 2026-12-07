@@ -66,7 +66,7 @@ export type CreationIssue = { question: string; text: string }
  * A part of a sheet: rows of a label and a value, a list, paragraphs, or HTML, which a view draws only
  * as utils/safe-html.ts keeps it, on the tab the system names (none: the first), as Foundry's
  * sheets have tabs. One marked `gear` lists what the character carries as it was made: in play, its
- * Inventory (models/gear.ts) shows it as it is now instead.
+ * Inventory (types/gear.ts) shows it as it is now instead.
  */
 export type SheetSection = {
   label: string; rows?: { label: string; value: string }[]; items?: string[]; text?: string[]; html?: string; gear?: boolean; tab?: string
@@ -81,12 +81,12 @@ export type SheetView = { title: string; subtitle: string; sections: SheetSectio
 
 /**
  * How a character looks, drawn by the engine whatever the system: its portrait and its token, each a
- * picture's address (PlayTable's constants/look.ts), and how it stands on the map: its token on a pawn, or a
+ * picture's address (PlayTable's config/look.ts), and how it stands on the map: its token on a pawn, or a
  * 3D figure, a body and a skin of the game's art.
  */
 export type Look = {
   portrait: string; token: string; figure: 'pawn' | 'model'; body: string; skin: string
-  /** How its token is drawn, as Foundry's token settings (models/token.ts); none for its picture's defaults. */
+  /** How its token is drawn, as Foundry's token settings (types/token.ts); none for its picture's defaults. */
   style?: TokenStyle
 }
 

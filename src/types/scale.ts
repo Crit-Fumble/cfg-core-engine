@@ -1,5 +1,5 @@
 /**
- * The six scales a map can be drawn at (constants/scale.ts). Every map names one; a cell is a
+ * The six scales a map can be drawn at (config/scale.ts). Every map names one; a cell is a
  * square at the three smaller scales and a hex at the three larger.
  */
 export type ScaleId = 'personal' | 'super' | 'mega' | 'provincial' | 'national' | 'continental'

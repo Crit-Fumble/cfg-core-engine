@@ -1,5 +1,5 @@
 /**
- * The verbs fighters have selected, and taking them (models/actions.ts). A fighter is a
+ * The verbs fighters have selected, and taking them (types/actions.ts). A fighter is a
  * player's character or a creature: whoever drives it (its player, a Game Master or a player
  * driving a creature, a bot) selects a verb the game system offers for each of its costs (5e's
  * Action, Bonus Action and Reaction), or none, and a target, a creature or a character on its map.
@@ -77,7 +77,7 @@ type VerbHost = {
   thingVerbs(fighter: Fighter): Verb[]
   /** A fighter does something with a thing, by the verb's id, at a round's end. */
   useThing(fighter: Fighter, verb: string): void
-  /** How things stand for a fighter taking a verb (system.ts). */
+  /** How things stand for a fighter taking a verb (types/system/actions.ts). */
   situationOf(fighter: Fighter): Situation
   /** What a verb a fighter took did on the map, for the world to carry out, on its target if it had one. */
   carryOut(fighter: Fighter, target: string | null, outcomes: readonly Outcome[]): void

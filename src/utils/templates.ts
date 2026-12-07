@@ -1,5 +1,5 @@
 /**
- * What a measured template covers (models/templates.ts): the squares whose middles lie in its shape, as
+ * What a measured template covers (types/templates.ts): the squares whose middles lie in its shape, as
  * Foundry highlights a template's grid spaces, on a level of the given size, in squares of 5 feet.
  */
 import type { Vec } from '../types/grid.ts'

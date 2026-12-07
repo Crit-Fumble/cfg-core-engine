@@ -1,6 +1,6 @@
 /**
  * Measured templates on the table's levels, as Foundry's Measurement Controls place them
- * (models/templates.ts): anyone placing one, the one who placed it or one who directs the scene
+ * (types/templates.ts): anyone placing one, the one who placed it or one who directs the scene
  * taking it away, and a Game Master clearing a scene's, as Foundry's Clear Templates. Everyone on a level
  * is told its templates as they change and as they come to it; its table keeps them. An area verb is
  * aimed at the newest template its taker's player placed on the level (fights.ts).

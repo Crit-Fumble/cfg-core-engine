@@ -4,7 +4,7 @@
  * runs their behavior and moves them, and one who directs the scene may take any of them over
  * and play it as a character, then let it go.
  *
- * How it behaves is its events (models/events.ts), data, never code: when something happens, it does
+ * How it behaves is its events (types/events.ts), data, never code: when something happens, it does
  * a few things. What a creature says or does goes in the game log like anything else on the map.
  */
 import type { TokenStyle } from './token.ts'
@@ -43,13 +43,13 @@ export type CreatureDef = {
   trained?: boolean
   /**
    * What stands for it on the map (owner, 2026-11-30): its own token picture, else the 2D actor of its stat block or its kind
-   * (constants/sprites.ts) on a pawn; or with `figure` 'model' a 3D figure instead.
+   * (config/sprites.ts) on a pawn; or with `figure` 'model' a 3D figure instead.
    */
   token?: string
   figure?: 'model'
-  /** How its token is drawn, as Foundry's token settings (models/token.ts); none for its picture's defaults. */
+  /** How its token is drawn, as Foundry's token settings (types/token.ts); none for its picture's defaults. */
   style?: TokenStyle
-  /** How it stands toward the players' characters, as Foundry's token disposition; with none, its kind's (constants/creatures.ts). */
+  /** How it stands toward the players' characters, as Foundry's token disposition; with none, its kind's (config/creatures.ts). */
   disposition?: Disposition
   /** The game system's stat block it fights by, by id (GET /api/v1/stat-blocks); with none, the system's own default. */
   statBlock?: string

@@ -1,5 +1,5 @@
 /**
- * Verbs with options (models/actions.ts): a verb the one taking it chooses something for as it takes
+ * Verbs with options (types/actions.ts): a verb the one taking it chooses something for as it takes
  * it, as 5e's Influence asks which skill. Each choice is a verb of its own to everyone who takes,
  * selects or names it, its id the verb's and the option's joined: "influence/persuasion", read as
  * "Influence: Persuasion".

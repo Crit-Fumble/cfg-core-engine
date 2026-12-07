@@ -1,5 +1,5 @@
 /**
- * Options set on a form a game system describes as fields (models/system.ts), such as the
+ * Options set on a form a game system describes as fields (types/system/info.ts), such as the
  * character creation options of a Starting Scene. The engine checks and words them by the fields
  * alone, so it knows no system's options.
  */

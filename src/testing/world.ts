@@ -78,7 +78,7 @@ type Joined = {
 type Game<W extends World> = { world?(options: WorldOptions): W; handle?(world: W, playerId: string, message: ClientMessage): void }
 
 /**
- * A world on the test system, its clock held still until a test moves it, with the world's settings given (constants/settings.ts).
+ * A world on the test system, its clock held still until a test moves it, with the world's settings given (config/settings.ts).
  * `kept` is what its table kept to start from; `known`, the characters there are, by id, as the table
  * brings them back on its maps with their players away (WorldOptions.character), each member who
  * comes in as a Player adding theirs. Without it, a character comes back as its player comes in. `faces` are

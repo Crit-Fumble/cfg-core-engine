@@ -94,7 +94,7 @@ export interface GameSystem<State = unknown, Sheet = unknown> {
    */
   carry(played: State, fresh: State): State
   /**
-   * The system's own world settings (models/settings.ts): its options, and what its rules leave
+   * The system's own world settings (types/settings.ts): its options, and what its rules leave
    * to the Game Master, which those who direct a world set in World Settings beside the engine's.
    */
   readonly settings: readonly SettingField[]
@@ -155,7 +155,7 @@ export interface EnvironmentRules<State = unknown> {
   harm(state: State, formula: string, type: string, rng: Rng): Logged
 }
 
-/** How a group travels by a game system's rules (models/travel.ts): the paces it may keep, and what holds it to one. */
+/** How a group travels by a game system's rules (types/travel.ts): the paces it may keep, and what holds it to one. */
 export interface TravelRules<State = unknown> {
   /** The paces, slowest first, as Foundry's system of the same rules names them (5e: dnd5e's CONFIG.DND5E.travelPace). */
   readonly paces: readonly TravelPace[]
@@ -181,7 +181,7 @@ export interface TravelRules<State = unknown> {
   readonly hardRide: { factor: number; seconds: number; rest: number } | null
 }
 
-/** A game system's reading of a world's documents (models/documents.ts). */
+/** A game system's reading of a world's documents (types/documents.ts). */
 export interface DocumentRules {
   /** A document of a collection as a sheet, or null for one the system does not read. */
   describe(collection: Collection, document: WorldDocument): SheetView | null

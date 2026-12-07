@@ -82,6 +82,6 @@ export type StatBlockSummary = {
   type: string; challenge: number; challengeText: string; kind: CreatureKind
   /** The Actor its pack ships it as, by Foundry's UUID (`Compendium.<pack>.Actor.<id>`), which placing it imports into the world. */
   uuid: string
-  /** The 2D actor it stands as by default (owner, 2026-11-30; constants/sprites.ts), by its picture's address. */
+  /** The 2D actor it stands as by default (owner, 2026-11-30; config/sprites.ts), by its picture's address. */
   picture?: string
 }

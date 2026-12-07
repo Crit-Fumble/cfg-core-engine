@@ -1,5 +1,5 @@
 /**
- * A level's Tiles (owner, 2026-11-28: Foundry's, models/map.ts `SceneTile`). A Tile of a picture is the picture on a
+ * A level's Tiles (owner, 2026-11-28: Foundry's, types/map.ts `SceneTile`). A Tile of a picture is the picture on a
  * flat sheet as large as the Tile: lying on the floor as Foundry draws one from above, a little over the ground and under
  * what stands there, or standing upright on the middle line of its box, as the owner asked for each Tile; seen from both
  * sides. A Tile of a 3D model is the model as large as fits the Tile's box, standing on its floor in the middle of it; one
@@ -145,7 +145,7 @@ export function sceneTilesOf(map: GameMap, loaded: () => void): SceneTilesDrawn 
 }
 
 /**
- * The level's props drawn from a picture or a model of their own (models/map.ts `Thing`, owner 2026-11-28), each as a
+ * The level's props drawn from a picture or a model of their own (types/map.ts `Thing`, owner 2026-11-28), each as a
  * Tile one square across at its size, standing in the middle of its square box and turned with it: a picture lying flat
  * or standing upright, keeping its proportions, or a model as large as fits. Each drawn one says which of the map's
  * things it is, by its place in the list, as `userData.thing`, for picking.

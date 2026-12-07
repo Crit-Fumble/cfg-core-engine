@@ -1,5 +1,5 @@
 /**
- * How a world is laid out, in tiles, each a cell of its scale (constants/scale.ts) and
+ * How a world is laid out, in tiles, each a cell of its scale (config/scale.ts) and
  * TILES_ACROSS tiles of the scale below it across:
  *
  *   Base Tile          a 5-foot square, where characters stand

@@ -1,5 +1,5 @@
 /**
- * A world's documents (models/documents.ts): their collections, the name Foundry gives the kind each
+ * A world's documents (types/documents.ts): their collections, the name Foundry gives the kind each
  * holds, who may make each, by Foundry's default permissions (CONST.USER_PERMISSIONS: ACTOR_CREATE,
  * ITEM_CREATE, CARDS_CREATE and PLAYLIST_CREATE are an Assistant GM's, JOURNAL_CREATE a Trusted
  * Player's; a Game Master makes rollable tables; anyone makes a macro), Foundry's ownership levels,

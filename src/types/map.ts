@@ -6,7 +6,7 @@
  * (content/tiles.json), which says what it does and how it is drawn. The server reads a scene to
  * judge every step; the browser reads the same scene to draw it.
  *
- * A scene is whole Super Tiles of its world (constants/space.ts): the rows are the box round the
+ * A scene is whole Super Tiles of its world (config/space.ts): the rows are the box round the
  * Super Tiles it holds, a Base Tile to a character, and one on a Super Tile it does not hold is
  * OUTSIDE_SCENE. A scene has levels, each its own rows in the same box: the ground, and any number
  * above and below it. A level builds whichever of the scene's Super Tiles it likes, and the scene
@@ -98,7 +98,7 @@ export type Placed = { tile: string; turn?: number } & Surface
 /**
  * A thing placed freely: its id on its level, its tile, where its middle stands in squares from the
  * scene's north-west corner, its turn clockwise and its size against its kind's, what this one does in
- * place of its kind's, what a character may do with it, and its events (models/events.ts), set off as
+ * place of its kind's, what a character may do with it, and its events (types/events.ts), set off as
  * a character does one of those. A thing loaded without an id is given one (`t<level>-<n>`), kept on save.
  */
 export type Thing = {
@@ -302,7 +302,7 @@ export type GameMap = Floor & {
    */
   levels: Floor[]
   ways: Way[]
-  /** Its regions, on any of its levels, and its own events (models/events.ts); only one who directs the scene is sent them. */
+  /** Its regions, on any of its levels, and its own events (types/events.ts); only one who directs the scene is sent them. */
   regions: Region[]
   events: GameEvent[]
   /** Where a character with nowhere else to be arrives: the scene's spawn, on one of its levels. */
@@ -334,7 +334,7 @@ export type TokenFile = {
   width?: number; height?: number
   /** A prop's picture or model in place of its kind's art, and its size against its kind's, as Foundry's token texture. */
   texture?: { src?: string; scaleX?: number; scaleY?: number }
-  /** Foundry's Dynamic Token Ring (models/token.ts). */
+  /** Foundry's Dynamic Token Ring (types/token.ts). */
   ring?: TokenStyle['ring']
   delta?: { system: { attributes: { movement: Partial<Record<'walk' | 'climb' | 'swim' | 'fly' | 'burrow', number>> } } }
   /**
@@ -399,7 +399,7 @@ export type MapFile = Pick<GameMap, 'id' | 'name' | 'grid' | 'at' | 'ground' | '
 /**
  * A region of a scene (owner, 2026-11-26): an area of one of its levels, a box of squares as Warcraft
  * III's regions are, by its north-west square and its size, with events set off as a character enters
- * it and leaves it (models/events.ts), and a hazard the game system names (5e: an Environmental Effect,
+ * it and leaves it (types/events.ts), and a hazard the game system names (5e: an Environmental Effect,
  * Slippery Ice or Extreme Cold), judged by its rules on those in it. Its id is unique in its scene.
  */
 export type Region = {

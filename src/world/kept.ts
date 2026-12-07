@@ -88,7 +88,7 @@ export type TableKept = {
   exposed?: Record<string, Record<string, number>>
   /** Each world's game time, in seconds, as Foundry's world time (clocks.ts). */
   times?: Record<string, number>
-  /** Its events' flags and variables, and each holder's self flags (models/events.ts). */
+  /** Its events' flags and variables, and each holder's self flags (types/events.ts). */
   events?: KeptEvents
   /** The measured templates placed on each level, by its floorKey (templates.ts). */
   templates?: Record<string, MeasuredTemplate[]>

@@ -22,7 +22,7 @@ import { arrival, nearestOpen, type Place, type Player } from './places.ts'
 type ScenesHost = {
   content: WorldContent
   system: GameSystem
-  /** Each world's settings, by its id (constants/settings.ts): those not set are their defaults. */
+  /** Each world's settings, by its id (config/settings.ts): those not set are their defaults. */
   settings(world: string): Readonly<Record<string, string>>
   creatures(): Creatures
   fights(): Fights

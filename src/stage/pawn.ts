@@ -27,7 +27,7 @@ const CLEAR = 0.1
 const PIXEL_ART_MOST = 64
 
 /**
- * The token's picture on a canvas, as its style draws it (models/token.ts): with its ring, cut round inside it over its
+ * The token's picture on a canvas, as its style draws it (types/token.ts): with its ring, cut round inside it over its
  * background, at the ring's subject scale; without, whole and as it is, nothing round it.
  */
 function drawToken(canvas: HTMLCanvasElement, picture: HTMLImageElement | null, style: DrawnStyle): void {

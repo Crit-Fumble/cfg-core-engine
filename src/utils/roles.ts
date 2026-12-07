@@ -1,4 +1,4 @@
-/** FoundryVTT's rules for roles (constants/roles.ts). */
+/** FoundryVTT's rules for roles (config/roles.ts). */
 import { ROLE_LEVEL } from '../config/roles.ts'
 import type { Role } from '../types/role.ts'
 

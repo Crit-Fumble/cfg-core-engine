@@ -1,5 +1,5 @@
 /**
- * The shape check for what a client sends on /ws. The message types live in models/protocol.ts;
+ * The shape check for what a client sends on /ws. The message types live in types/protocol.ts;
  * the schema here must accept exactly those.
  */
 import { CHOSEN_ACTIONS } from '../config/movement.ts'

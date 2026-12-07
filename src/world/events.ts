@@ -1,5 +1,5 @@
 /**
- * Events, for the world (models/events.ts; owner, 2026-11-26): runs what a holder's events say,
+ * Events, for the world (types/events.ts; owner, 2026-11-26): runs what a holder's events say,
  * as RPG Maker runs its event pages. The page in force is the highest whose conditions all hold. Set
  * off, a page's commands run in order: a deed is the holder's to do (creatures.ts), a branch takes its
  * first list or its second as its conditions hold or the check the one who set it off makes succeeds,

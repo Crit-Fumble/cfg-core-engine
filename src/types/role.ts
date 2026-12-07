@@ -1,4 +1,4 @@
-/** A member's role on a game server, as FoundryVTT names its four (constants/roles.ts). */
+/** A member's role on a game server, as FoundryVTT names its four (config/roles.ts). */
 export type Role = 'player' | 'trusted' | 'assistant' | 'gamemaster'
 
 /** A member's role in a party: its Game Masters, Assistant GMs, Trusted Players and Players. */

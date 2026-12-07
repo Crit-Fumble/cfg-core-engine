@@ -1,5 +1,5 @@
 /**
- * The 3D models a Tile may be drawn as (constants/files.ts): one of a member's `.glb` files, or one of the catalog's;
+ * The 3D models a Tile may be drawn as (config/files.ts): one of a member's `.glb` files, or one of the catalog's;
  * and the check a member's model is given before anything loads it, read from the file's own glTF header and JSON chunk:
  * that it is a glTF 2 binary, holds every buffer and picture inside itself (a `data:` link at most), and is within the
  * caps. The catalog's own models are the app's files, loaded as they are.

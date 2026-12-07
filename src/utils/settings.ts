@@ -1,4 +1,4 @@
-/** Reading a world's settings (models/settings.ts): what each is set to, or its own default. */
+/** Reading a world's settings (types/settings.ts): what each is set to, or its own default. */
 import type { SettingField } from '../types/settings.ts'
 
 /** What a setting is set to among `values`, or its default; the empty string for a key no field has. */

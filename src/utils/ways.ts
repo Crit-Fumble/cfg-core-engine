@@ -1,5 +1,5 @@
 /**
- * Where a scene's ways lead (models/map.ts), worked out against the scenes there are: the scene,
+ * Where a scene's ways lead (types/map.ts), worked out against the scenes there are: the scene,
  * the level and the square a character arrives on, or why a way leads nowhere. Nothing here judges
  * whether the square is free: whoever moves the character finds room near it.
  */

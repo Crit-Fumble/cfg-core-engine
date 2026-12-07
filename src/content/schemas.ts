@@ -36,13 +36,13 @@ const PACK_SHAPE = /^[a-z0-9][a-z0-9-]{0,63}$/
 const MODEL_SHAPE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/
 const TERRAIN_SHAPE = /^[a-z][a-z-]{0,31}$/
 const COLOR_SHAPE = /^#[0-9a-f]{6}$/i
-/** Foundry's Dynamic Token Ring, as a token keeps it (models/token.ts). */
+/** Foundry's Dynamic Token Ring, as a token keeps it (types/token.ts). */
 const tokenRing = z.object({
   enabled: z.boolean().optional(),
   colors: z.object({ ring: z.string().regex(COLOR_SHAPE).optional(), background: z.string().regex(COLOR_SHAPE).optional() }).strict().optional(),
   subject: z.object({ scale: z.number().min(SUBJECT_SCALE.least).max(SUBJECT_SCALE.most).optional() }).strict().optional(),
 }).strict()
-/** How a token is drawn (models/token.ts). */
+/** How a token is drawn (types/token.ts). */
 export const tokenStyle = z.object({ scale: z.number().min(TOKEN_SCALE.least).max(TOKEN_SCALE.most).optional(), ring: tokenRing.optional() }).strict()
 const MAX_SIDE = 512
 const MAX_NAME = 80
@@ -94,7 +94,7 @@ const art = z.object({
 
 /** How deep a tile's liquid, soil or chasm is, in feet: 0 on one placed tile is none, whatever its kind says. */
 const depth = z.number().int().min(0).max(TALLEST_LEVEL_FEET)
-/** What a Game Master may set on one placed tile or thing (models/map.ts's Surface). */
+/** What a Game Master may set on one placed tile or thing (types/map.ts's Surface). */
 const surface = { climbable: z.boolean().optional(), liquid: depth.optional(), soil: depth.optional(), chasm: depth.optional() }
 
 const tileFile = z.object({
@@ -275,7 +275,7 @@ const movement = z.object({
 /** How wide or deep a token is, in squares, as Foundry keeps it: a quarter of a square up to a scene's widest. */
 const tokenSize = z.number().min(0.25).max(MOST_TOKEN_SQUARES)
 /**
- * A creature or a prop as a scene's file keeps it, Foundry's Token document (models/map.ts `TokenFile`, content/tokens.ts,
+ * A creature or a prop as a scene's file keeps it, Foundry's Token document (types/map.ts `TokenFile`, content/tokens.ts,
  * props.ts): a creature's on its north-west square, turned in eighths; a prop's anywhere and any way round.
  */
 export const token = z.object({
@@ -358,7 +358,7 @@ const regionKeys = {
   hazard: z.string().regex(FLAG_SHAPE).optional(),
 }
 /**
- * A region as the builder sends it, a box of squares (models/map.ts `Region`), or as a file keeps it, Foundry's
+ * A region as the builder sends it, a box of squares (types/map.ts `Region`), or as a file keeps it, Foundry's
  * RegionDocument in squares: one rectangle among its `shapes`, its level and what else is PlayTable's own under its flags.
  */
 const region = unflagged(z.union([
@@ -375,7 +375,7 @@ const region = unflagged(z.union([
 /** A light's reach either way, in feet: as far as a Bullseye Lantern's 120 at most, in steps of 5. */
 const lightFeet = z.number().int().min(0).max(MOST_LIGHT_FEET)
   .refine(feet => feet % LIGHT_STEP_FEET === 0, `is a reach in steps of ${LIGHT_STEP_FEET} feet`)
-/** A light as the builder sends it or as a file keeps it, Foundry's AmbientLight (models/map.ts `PlacedLight`, `LightFile`). */
+/** A light as the builder sends it or as a file keeps it, Foundry's AmbientLight (types/map.ts `PlacedLight`, `LightFile`). */
 const lightAngle = z.number().min(0).max(DEGREES)
 const lightKeys = { rotation: z.number().min(0).lt(DEGREES).optional(), walls: z.boolean().optional(), hidden: z.boolean().optional() }
 const placedLight = z.object({
@@ -391,7 +391,7 @@ const soundFeet = z.number().int().min(SOUND_STEP_FEET).max(MOST_SOUND_FEET)
   .refine(feet => feet % SOUND_STEP_FEET === 0, `is a reach in steps of ${SOUND_STEP_FEET} feet`)
 /** What an ambient sound or a scene's music plays: a loop of the game's, or a member's sound file (utils/sounds.ts). */
 const loopSource = z.string().refine(isLoopSource, 'is no loop of the game\'s nor a sound among a member\'s files')
-/** A sound as the builder sends it or as a file keeps it, Foundry's AmbientSound (models/map.ts `PlacedSound`, `SoundFile`). */
+/** A sound as the builder sends it or as a file keeps it, Foundry's AmbientSound (types/map.ts `PlacedSound`, `SoundFile`). */
 const soundKeys = {
   path: loopSource, radius: soundFeet, volume: z.number().min(0).max(1),
   walls: z.boolean().optional(), easing: z.boolean().optional(), hidden: z.boolean().optional(),
@@ -406,7 +406,7 @@ const sounds = z.array(z.union([placedSound, soundFile])).max(MOST_LIGHTS)
 /** A picture laid on a level: one of a member's pictures, by its link. */
 const picture = z.string().refine(src => isFileLink(src, 'image'), 'is no picture among a member\'s files')
 const background = z.object({ src: picture }).strict()
-/** A Tile (models/map.ts `SceneTile`): where it is and how large, in squares, turned, faded, hidden, raised in feet. */
+/** A Tile (types/map.ts `SceneTile`): where it is and how large, in squares, turned, faded, hidden, raised in feet. */
 const placedTile = {
   x: z.number().min(-MAX_SIDE).max(MAX_SIDE), y: z.number().min(-MAX_SIDE).max(MAX_SIDE),
   width: z.number().min(TILE_SIZE.least).max(MAX_SIDE), height: z.number().min(TILE_SIZE.least).max(MAX_SIDE),

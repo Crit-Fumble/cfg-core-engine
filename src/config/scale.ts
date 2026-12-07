@@ -1,5 +1,5 @@
 /**
- * The scales a world is drawn at, a tile of each (constants/space.ts) a cell of its own scale. A
+ * The scales a world is drawn at, a tile of each (config/space.ts) a cell of its own scale. A
  * tile is TILES_ACROSS tiles of the scale below it across: 10 Base Tiles of 5 feet are a 50-foot
  * Super Tile, 10 of those a 500-foot Mega Tile, and 10 of those a Provincial Tile, a hex a mile
  * across. A mile is 5,280 feet (owner, 2026-11-27), so the ten Mega Tiles across a Provincial Tile

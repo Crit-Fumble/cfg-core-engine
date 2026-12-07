@@ -1,6 +1,6 @@
 /**
  * How each party and each solo character travels, as Foundry's dnd5e system keeps it (owner, 2026-11-29;
- * models/travel.ts): a Group actor of each world, bound to that world as any Actor is. A party's is made in a world
+ * types/travel.ts): a Group actor of each world, bound to that world as any Actor is. A party's is made in a world
  * the first time one of its members comes into it there, in the world's Party folder; a character playing solo has a
  * group of one. Its members are the characters that play with it there. Who may change it, its travel pace among the rest,
  * is Foundry's ownership: the party's Game Masters and Assistant GMs own it, its other members observe it, a solo player
@@ -180,7 +180,7 @@ export class Groups {
     this.refresh()
   }
 
-  /** Riding hard as a group's members there are told it (models/travel.ts). */
+  /** Riding hard as a group's members there are told it (types/travel.ts). */
   #hardView(group: Group, members: readonly Player[]): TravelView['hard'] {
     if (!this.#host.system.travel?.hardRide) return null
     const rides = members.map(each => this.#host.rides(each))

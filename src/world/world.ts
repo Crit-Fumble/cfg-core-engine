@@ -16,7 +16,7 @@
  *
  * What a player asks of the world is handle.ts's to judge and hand to the service that does it. A
  * game puts its own on top (PlayTable its table tools). Nothing here knows a rule of any game system:
- * the rules come through the seam (system.ts).
+ * the rules come through the seam (types/system/system.ts).
  *
  * A world is made from what its table kept (kept.ts), every character back where it was left, so
  * everyone may leave and pick up where they left off, as in FoundryVTT (owner, 2026-11-27).
@@ -80,7 +80,7 @@ export type WorldOptions = {
   /** The world's clock, in milliseconds. */
   now(): number
   rng: Rng
-  /** Each world's settings, by its id (constants/settings.ts); with none, every setting is its default. */
+  /** Each world's settings, by its id (config/settings.ts); with none, every setting is its default. */
   settings?(world: string): Readonly<Record<string, string>>
   /** A character came into another world, by its id: its Actor is carried there. */
   carried?(character: string, world: string): void
