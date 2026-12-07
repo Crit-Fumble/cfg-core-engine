@@ -4,7 +4,7 @@
  * it carries given or taken away, and a fallen character brought back, each said in the game log, as
  * the game system says; and a character's sheet, which they read. A character's build is its player's, never changed here.
  */
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
 import type { Logged } from '../types/system/actions.ts'
 import type { GameSystem } from '../types/system/system.ts'

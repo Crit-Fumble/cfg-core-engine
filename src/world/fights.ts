@@ -24,7 +24,7 @@
 import { SETTING } from '../config/settings.ts'
 import type { Vec } from '../types/grid.ts'
 import type { MovementAction } from '../types/movement.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { coverOf } from '../utils/cover.ts'
 import { awayFrom, covers, overlaps, squaresApart } from '../utils/footprint.ts'
 import { directs } from '../utils/roles.ts'

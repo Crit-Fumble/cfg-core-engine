@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { ClientMessage } from '../types/protocol.ts'
+import type { ClientMessage } from '../types/protocol/protocol.ts'
 import { parseClientMessage } from './ws-messages.ts'
 
 /** One of every message a client sends, so a message the protocol gains and the check forgets is caught here. */

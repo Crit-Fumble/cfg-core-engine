@@ -15,7 +15,7 @@
  * lets it, as its rider chooses them (turns.ts). Nothing here knows a rule.
  */
 import type { Facing, Vec } from '../types/grid.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { squaresApart } from '../utils/footprint.ts'
 import { same } from '../utils/grid.ts'
 import { floorAt } from '../utils/height.ts'

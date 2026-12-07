@@ -8,7 +8,7 @@
  * its member alone for a self roll), and to anyone else as only that a roll was made, as Foundry hides
  * the whole roll (owner, 2026-11-27).
  */
-import type { LogMessage, PersonView, ServerMessage } from '../types/protocol.ts'
+import type { LogMessage, PersonView, ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
 import type { Logged } from '../types/system/actions.ts'
 import type { KeptLine } from '../types/kept.ts'

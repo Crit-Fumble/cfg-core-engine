@@ -6,7 +6,7 @@
  * and one taken out leaves its order. Only those who direct the scene are shown who is put in.
  */
 import type { MusterView } from '../types/encounter.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
 import type { Fights } from './fights.ts'
 import type { Place, Player } from './places.ts'

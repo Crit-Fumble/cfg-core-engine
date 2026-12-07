@@ -4,7 +4,7 @@
  * they let go or its player comes back (owner, 2026-11-27). Nothing is sent to one away but what the
  * one playing their character for them needs, which goes to them instead.
  */
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
 import type { Creatures } from './creatures.ts'
 import type { Player } from './places.ts'

@@ -7,7 +7,7 @@
  */
 import type { Facing, Vec } from '../types/grid.ts'
 import type { MovementAction } from '../types/movement.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { cellsApart } from '../utils/cells.ts'
 import { key, same } from '../utils/grid.ts'
 import { floorAt, heightStep, paidWay } from '../utils/height.ts'

@@ -11,7 +11,7 @@
  */
 import { CHAT_KEPT } from '../config/chat.ts'
 import type { ChatStyle, ChatView } from '../types/chat.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
 import type { KeptChat } from '../types/kept.ts'
 import { roleIn, type Player } from './places.ts'

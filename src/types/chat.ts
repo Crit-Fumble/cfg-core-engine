@@ -5,7 +5,7 @@
  * privately everyone sees was made, and only those it is whispered to, and its author unless it is
  * blind, see what it came to.
  */
-import type { RollView } from './protocol.ts'
+import type { RollView } from './protocol/server.ts'
 
 /** Foundry's dice roll modes (CONST.DICE_ROLL_MODES), each a chat command of its own (config/chat.ts). */
 export type RollMode = 'publicroll' | 'gmroll' | 'blindroll' | 'selfroll'

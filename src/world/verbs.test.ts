@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { SETTING } from '../config/settings.ts'
 import { test } from 'node:test'
-import type { ClientMessage } from '../types/protocol.ts'
+import type { ClientMessage } from '../types/protocol/protocol.ts'
 import { sceneKey } from '../utils/map.ts'
 import { testMap } from '../testing/maps.ts'
 import type { WorldContent } from './content.ts'

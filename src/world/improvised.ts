@@ -10,7 +10,7 @@
  */
 import { randomUUID } from 'node:crypto'
 import { SAY_MAX } from '../config/protocol.ts'
-import type { RollView, ServerMessage } from '../types/protocol.ts'
+import type { RollView, ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
 import { cleanSaid } from '../utils/text.ts'
 import type { KeptImprovised } from '../types/kept.ts'

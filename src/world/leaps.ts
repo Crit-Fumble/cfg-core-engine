@@ -14,7 +14,7 @@
  */
 import type { Vec } from '../types/grid.ts'
 import type { JumpReach } from '../types/movement.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { cellsApart, facingOfCellStep } from '../utils/cells.ts'
 import { cellsOf } from '../utils/footprint.ts'
 import { same } from '../utils/grid.ts'

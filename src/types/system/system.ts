@@ -12,7 +12,7 @@
 import type { Rng } from '../dice.ts'
 import type { OwnSpeeds } from '../movement.ts'
 import type { CharacterPart, CreationAnswers, CreationIssue, SheetView } from '../creation.ts'
-import type { RollView } from '../protocol.ts'
+import type { RollView } from '../protocol/server.ts'
 import type { CompendiumEntry, CompendiumKind, GridRules, OptionField, Options, StatBlockSummary, SystemInfo } from './info.ts'
 import type { SettingField } from '../settings.ts'
 import type { TravelPace } from '../travel.ts'

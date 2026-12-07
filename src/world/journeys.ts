@@ -10,7 +10,7 @@
  */
 import type { Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { travelMiles } from '../utils/scale.ts'
 import type { Logged } from '../types/system/actions.ts'
 import type { GameSystem } from '../types/system/system.ts'

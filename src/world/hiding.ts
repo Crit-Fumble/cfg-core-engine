@@ -4,7 +4,7 @@
  * it is theirs, of the party's side, or they direct the scene; not at all if it is the party's foe.
  */
 import type { Side } from '../types/encounter.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { directs } from '../utils/roles.ts'
 import type { Place, Player } from './places.ts'
 

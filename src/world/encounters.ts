@@ -21,7 +21,7 @@
 import type { CombatantView, EncounterView, Side } from '../types/encounter.ts'
 import type { Space } from '../types/footprint.ts'
 import type { Rng } from '../types/dice.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import type { Logged } from '../types/system/actions.ts'
 import type { GameSystem } from '../types/system/system.ts'
 import type { KeptFight } from '../types/kept.ts'

@@ -18,7 +18,7 @@
  */
 import type { Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'
-import type { ActorView, ServerMessage } from '../types/protocol.ts'
+import type { ActorView, ServerMessage } from '../types/protocol/server.ts'
 import { cellFeet } from '../utils/scale.ts'
 import { lightOf, NO_SENSES, packPoints, rotationOfFacing, seenBy, sightOf, unpackPoints, type Eye, type Shine } from '../utils/light.ts'
 import { ALL_POINTS, POINTS_ACROSS } from '../utils/sight.ts'

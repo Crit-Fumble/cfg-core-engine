@@ -9,7 +9,7 @@ import type { TokenBar } from '../creation.ts'
 import type { Side } from '../encounter.ts'
 import type { GearView } from '../gear.ts'
 import type { InteractionKind } from '../map.ts'
-import type { RollView } from '../protocol.ts'
+import type { RollView } from '../protocol/server.ts'
 
 /**
  * Something a rule did to a character, for the game log: what happened, said of the character in

@@ -10,7 +10,7 @@
  * an Opportunity Attack drops is back in the square it left.
  */
 import type { Vec } from '../types/grid.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import { shapeOf, squaresApart, takenOn } from '../utils/footprint.ts'
 import type { Aimed, Logged } from '../types/system/actions.ts'
 import type { GameSystem } from '../types/system/system.ts'

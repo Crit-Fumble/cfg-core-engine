@@ -23,7 +23,8 @@
  */
 import type { Facing, Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'
-import type { Entry, ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
+import type { Entry } from '../types/protocol/protocol.ts'
 import type { Role, Who } from '../types/role.ts'
 import { baseScene } from '../utils/map.ts'
 import { directs } from '../utils/roles.ts'

@@ -9,7 +9,7 @@
  */
 import type { Facing, Vec } from '../types/grid.ts'
 import type { MovementAction } from '../types/movement.ts'
-import type { LogMessage, SaidMessage, ServerMessage } from '../types/protocol.ts'
+import type { LogMessage, SaidMessage, ServerMessage } from '../types/protocol/server.ts'
 import type { KeptLine, KeptWhere } from '../types/kept.ts'
 import { KEPT_LINES } from '../config/kept.ts'
 

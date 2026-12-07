@@ -7,7 +7,7 @@ import type { KeptEvents } from './events.ts'
 import type { HeldItem, Thing } from './map.ts'
 import type { MeasuredTemplate } from './templates.ts'
 import type { MovementAction } from './movement.ts'
-import type { LogMessage, RollView, SaidMessage } from './protocol.ts'
+import type { LogMessage, RollView, SaidMessage } from './protocol/server.ts'
 
 /** Where on which level of which scene one stands, the way it faces, and how high it is and the way it moves there, if not walking on the floor. */
 export type KeptWhere = { world: string; scene: string; level: number; at: Vec; facing: Facing; elevation?: number; action?: MovementAction }

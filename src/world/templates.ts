@@ -6,7 +6,7 @@
  * aimed at the newest template its taker's player placed on the level (fights.ts).
  */
 import type { Vec } from '../types/grid.ts'
-import type { ServerMessage } from '../types/protocol.ts'
+import type { ServerMessage } from '../types/protocol/server.ts'
 import type { MeasuredTemplate, TemplatePlaced } from '../types/templates.ts'
 import { floorKey, mapSize, sceneKey } from '../utils/map.ts'
 import { directs } from '../utils/roles.ts'
