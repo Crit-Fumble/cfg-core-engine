@@ -10,5 +10,5 @@
     "rewriteRelativeImportExtensions": true
   },
   "include": ["src"],
-  "exclude": ["src/stage", "src/dom"]
+  "exclude": ["src/stage", "src/dom", "src/**/*.test.ts"]
 }

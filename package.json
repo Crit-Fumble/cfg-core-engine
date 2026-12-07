@@ -28,7 +28,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.build-stage.json",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.stage.json",
-    "test": "node --test \"test/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\"",
     "prepack": "npm run build"
   },
   "dependencies": {
