@@ -4,7 +4,7 @@ import type { WorldDocument } from '../types/documents.ts'
 import type { GroupDocument, TravelView } from '../types/travel.ts'
 import { testMap } from '../testing/maps.ts'
 import { ofType } from '../testing/system.ts'
-import type { AtTable } from './world.ts'
+import type { AtTable } from './seats.ts'
 import { contentOf, GM, makeWorld, ROOM } from '../testing/world.ts'
 
 const travelOf = (inbox: Parameters<typeof ofType>[0]): TravelView | null | undefined => ofType(inbox, 'travel').at(-1)?.travel

@@ -70,9 +70,6 @@ import { Travel } from './travel.ts'
 import { Zones } from './zones.ts'
 import type { Fighter } from './verbs.ts'
 
-export type { Player } from './places.ts'
-export type { AtTable, Playing } from './seats.ts'
-
 export type WorldOptions = {
   content: WorldContent
   system: GameSystem

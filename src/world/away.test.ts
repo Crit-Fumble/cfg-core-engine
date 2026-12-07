@@ -4,7 +4,7 @@ import { SETTING } from '../config/settings.ts'
 import { testMap } from '../testing/maps.ts'
 import type { TableKept } from '../types/kept.ts'
 import { TURN_STEP_MS } from './turns/movement.ts'
-import type { AtTable } from './world.ts'
+import type { AtTable } from './seats.ts'
 import { ofType, type Inbox, type TestState } from '../testing/system.ts'
 import { EAST, GM, LOOK, NORTH, ROOM, WEST, contentOf, makeWorld } from '../testing/world.ts'
 
