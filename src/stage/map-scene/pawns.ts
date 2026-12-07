@@ -1,11 +1,9 @@
 /**
  * The pawns on a map's scene (map-scene.ts): one for every character and creature standing on it, an animated person with the
- * game's art or else a capsule with a nose. A pawn glides from cell to cell and faces the way its character does, and pawns that
- * share a square stand apart in it, so none hides another.
+ * game's art or else a capsule with a nose (figures.ts). A pawn glides from cell to cell and faces the way its character does,
+ * and pawns that share a square stand apart in it, so none hides another.
  */
-import {
-  BoxGeometry, CapsuleGeometry, CircleGeometry, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, type Material, type Object3D,
-} from 'three'
+import type { Group, Mesh, Object3D } from 'three'
 import { heightStep } from '../../utils/height.ts'
 import { headingOf } from '../../utils/facing.ts'
 import type { Facing, Standing, Vec } from '../../types/grid.ts'
@@ -19,10 +17,9 @@ import type { Art, Character } from '../art.ts'
 import { cellPoint } from '../cells.ts'
 import type { Rings } from '../rings.ts'
 import { statusMarkers } from '../status-markers.ts'
+import { createFigures, PAWN_HEIGHT } from './figures.ts'
 import { MARK } from './marks.ts'
 
-/** A Medium creature in a 5-foot square: a little over half the square wide, its eyes near the top. */
-const PAWN_RADIUS = 0.28
 /** Where in a square the pawns sharing it stand, by how many do, from its middle in squares; past four they take the corners again. */
 const SHARED_SPOTS: readonly (readonly Ground[])[] = [
   [{ x: 0, z: 0 }],
@@ -33,18 +30,8 @@ const SHARED_SPOTS: readonly (readonly Ground[])[] = [
 const MIDDLE: Ground = { x: 0, z: 0 }
 /** How long a pawn takes to make room in its square for another, in milliseconds. */
 const MAKE_ROOM_MS = 150
-const PAWN_HEIGHT = 1.05
 /** How high a rider sits on its mount, in the scene's units for each square across the mount's space. */
 const MOUNT_SEAT = 0.45
-export const EYE_HEIGHT = 0.9
-/** How much of a hiding pawn shows, drawn for those who may see it. */
-const FAINT_OPACITY = 0.4
-/** How far a pawn lying down is raised, in squares, so its back rests on the floor rather than in it. */
-const LYING_LIFT = 0.12
-const NOSE = { width: 0.16, height: 0.12, depth: 0.2 }
-const SELF_COLOR = 0xd9a441
-const OTHER_COLOR = 0x6fb3d9
-const NOSE_COLOR = 0x20242c
 /** A character that stops for this long between steps stands still; a shorter stop does not break its stride. */
 const STRIDE_KEPT_SECONDS = 0.15
 /** How often characters who are only standing about are drawn: their idle is small. */
@@ -138,15 +125,7 @@ export function createPawns(map: GameMap, art: Art | null, root: Object3D, rings
     const { x, y } = centerOf(takenAt(cell, size))
     return { x, z: y }
   }
-
-  const capsule = new CapsuleGeometry(PAWN_RADIUS, PAWN_HEIGHT - 2 * PAWN_RADIUS)
-  // Under a character above the floor, a shadow, so how high it is reads from any angle.
-  const shadowShape = new CircleGeometry(PAWN_RADIUS * 1.4, 24)
-  const shadowSkin = new MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false })
-  const nose = new BoxGeometry(NOSE.width, NOSE.height, NOSE.depth)
-  const selfSkin = new MeshLambertMaterial({ color: SELF_COLOR })
-  const otherSkin = new MeshLambertMaterial({ color: OTHER_COLOR })
-  const noseSkin = new MeshLambertMaterial({ color: NOSE_COLOR })
+  const figures = createFigures(art)
 
   /**
    * Stands the pawns on a square apart from each other, in the order of their ids so each keeps its
@@ -192,22 +171,7 @@ export function createPawns(map: GameMap, art: Art | null, root: Object3D, rings
   }
 
   function add(actor: ActorView): void {
-    const body = new Group()
-    const figure = new Group()
-    // The capsule is what a ray picks a pawn by. With art it is not drawn, and a person stands in it.
-    const trunk = new Mesh(capsule, actor.id === selfId ? selfSkin : otherSkin)
-    trunk.position.y = PAWN_HEIGHT / 2
-    const character = art?.character(actor.id, actor.look) ?? null
-    if (character) {
-      trunk.visible = false
-      figure.add(trunk, character.root)
-    } else {
-      // The nose sits on the pawn's north side, and the pawn turns clockwise from there.
-      const face = new Mesh(nose, noseSkin)
-      face.position.set(0, EYE_HEIGHT, -PAWN_RADIUS)
-      figure.add(trunk, face)
-    }
-    body.add(figure)
+    const { body, figure, character, shadow } = figures.make(actor, actor.id === selfId)
     body.rotation.y = -headingOf(actor.facing)
     body.userData.actorId = actor.id
     body.visible = actor.id !== selfId || selfShown
@@ -217,8 +181,6 @@ export function createPawns(map: GameMap, art: Art | null, root: Object3D, rings
     root.add(body)
     const at = middleAt(actor, size)
     const y = (actor.elevation ?? 0) / heightStep(map)
-    const shadow = new Mesh(shadowShape, shadowSkin)
-    shadow.rotation.x = -Math.PI / 2
     shadow.scale.setScalar(size * (actor.drawn ?? 1))
     root.add(shadow)
     const disposition = actor.disposition ?? 'friendly'
@@ -227,35 +189,11 @@ export function createPawns(map: GameMap, art: Art | null, root: Object3D, rings
       stillFor: STRIDE_KEPT_SECONDS, disposition, mount: actor.mount ?? null,
     }
     pawns.set(actor.id, pawn)
-    lay(pawn, actor.down ?? false)
+    figures.lay(figure, actor.down ?? false)
     draw(pawn, actor.id)
     rings.drawn(actor.id, pawn)
     // Hidden by a Game Master, it is drawn faint for those who direct the scene, the only ones told of it.
-    if (actor.hidden) fade(pawn, true)
-  }
-
-  /** Draws a pawn see-through, or solid again: its parts take a faint copy of their skin, kept apart from every other pawn's. */
-  function fade(pawn: Pawn, faint: boolean): void {
-    pawn.figure.traverse(part => {
-      if (!(part instanceof Mesh)) return
-      const solid = part.userData.solid as Material | undefined
-      if (faint && !solid) {
-        const ghost = (part.material as Material).clone()
-        Object.assign(ghost, { transparent: true, opacity: FAINT_OPACITY, depthWrite: false })
-        part.userData.solid = part.material
-        part.material = ghost
-      } else if (!faint && solid) {
-        ;(part.material as Material).dispose()
-        part.material = solid
-        delete part.userData.solid
-      }
-    })
-  }
-
-  /** Lays a pawn on its back across its square, or stands it up. */
-  function lay(pawn: Pawn, down: boolean): void {
-    pawn.figure.rotation.x = down ? Math.PI / 2 : 0
-    pawn.figure.position.set(0, down ? LYING_LIFT : 0, down ? -PAWN_HEIGHT / 2 : 0)
+    if (actor.hidden) figures.fade(figure, true)
   }
 
   function remove(id: string): void {
@@ -336,14 +274,14 @@ export function createPawns(map: GameMap, art: Art | null, root: Object3D, rings
     layActor(id, down) {
       const pawn = pawns.get(id)
       if (!pawn) return
-      lay(pawn, down)
+      figures.lay(pawn.figure, down)
       invalidate()
     },
 
     hideActor(id, how) {
       const pawn = pawns.get(id)
       if (!pawn) return
-      fade(pawn, how === 'faint')
+      figures.fade(pawn.figure, how === 'faint')
       pawn.body.visible = how !== 'gone' && (id !== selfId || selfShown)
       pawn.shadow.visible = how !== 'gone' && pawn.body.position.y > 0
       invalidate()
@@ -394,7 +332,7 @@ export function createPawns(map: GameMap, art: Art | null, root: Object3D, rings
     },
 
     dispose() {
-      for (const item of [capsule, nose, selfSkin, otherSkin, noseSkin, shadowShape, shadowSkin]) item.dispose()
+      figures.dispose()
     },
   }
 }

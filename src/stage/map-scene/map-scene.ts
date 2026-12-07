@@ -37,7 +37,8 @@ import type { Stage, StageScene } from '../render-host.ts'
 import type { Picked } from '../../utils/route.ts'
 import type { Area, Ground } from '../../types/view.ts'
 import { MARK, markBuilding } from './marks.ts'
-import { actorOf, createPawns, EYE_HEIGHT, type PawnScene } from './pawns.ts'
+import { EYE_HEIGHT } from './figures.ts'
+import { actorOf, createPawns, type PawnScene } from './pawns.ts'
 
 export type MapScene = StageScene & PawnScene & {
   /** How high a character's eyes are, for first person. */
