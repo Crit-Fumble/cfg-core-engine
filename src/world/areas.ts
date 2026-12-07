@@ -22,7 +22,7 @@
  */
 import type { Space } from '../types/footprint.ts'
 import { cellsOf } from '../utils/footprint.ts'
-import type { GameMap, Region, Thing } from '../types/map.ts'
+import type { GameMap, Region, Thing } from '../types/map/map.ts'
 import type { HazardAt } from '../types/system/system.ts'
 import type { Events, Holder } from './events.ts'
 import type { Place, Player } from './places.ts'

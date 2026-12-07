@@ -9,7 +9,7 @@ import type { CallAnswer, EventControl } from '../events.ts'
 import type { ChosenAction, MovementAction } from '../movement.ts'
 import type { Verb } from '../actions.ts'
 import type { Facing, Vec } from '../grid.ts'
-import type { HeldItem } from '../map.ts'
+import type { HeldItem } from '../map/map.ts'
 import type { Mode } from '../mode.ts'
 import type { Role } from '../role.ts'
 

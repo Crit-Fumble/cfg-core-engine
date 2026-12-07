@@ -4,7 +4,7 @@
  */
 import { SQUARE_PLACES } from '../config/map.ts'
 import { clutterAt, isOpen, mapSize, tilesAt } from '../utils/map.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { Vec } from '../types/grid.ts'
 
 export type Minimap = {

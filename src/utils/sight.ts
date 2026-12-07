@@ -6,7 +6,7 @@
  * it: each that a line from the eyes reaches unbroken. Light, cover and invisibility are not judged here.
  */
 import type { Vec } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { Space } from '../types/footprint.ts'
 import { centerOf, covers } from './footprint.ts'
 import { tilesAt } from './map.ts'

@@ -10,7 +10,7 @@ import {
 import type { Vec } from '../types/grid.ts'
 import { SQUARE_PLACES } from '../config/map.ts'
 import { cellOf, mapSize, placedAt } from '../utils/map.ts'
-import type { GameMap, Way } from '../types/map.ts'
+import type { GameMap, Way } from '../types/map/map.ts'
 import type { DrawnMap } from './art.ts'
 import { cellPoint } from './cells.ts'
 

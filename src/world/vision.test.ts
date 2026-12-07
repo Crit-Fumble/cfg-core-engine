@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { GameMap, PlacedLight } from '../types/map.ts'
+import type { GameMap, PlacedLight } from '../types/map/map.ts'
 import { testMap } from '../testing/maps.ts'
 import { DARK, DIM } from '../utils/light.ts'
 import type { ActorView } from '../types/protocol/server.ts'

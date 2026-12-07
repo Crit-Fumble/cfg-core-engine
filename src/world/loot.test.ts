@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { GameEvent } from '../types/events.ts'
-import type { Thing } from '../types/map.ts'
+import type { Thing } from '../types/map/map.ts'
 import { testMap } from '../testing/maps.ts'
 import { ofType, type Inbox } from '../testing/system.ts'
 import { GM, ROUND_MS, contentOf, eventOf, makeWorld } from '../testing/world.ts'

@@ -6,7 +6,7 @@
  * arrive; by a way, it goes in both places' logs.
  */
 import type { Vec } from '../types/grid.ts'
-import type { GameMap, Way } from '../types/map.ts'
+import type { GameMap, Way } from '../types/map/map.ts'
 import type { ServerMessage } from '../types/protocol/server.ts'
 import type { GridRules } from '../types/system/info.ts'
 import { cellsApart } from '../utils/cells.ts'

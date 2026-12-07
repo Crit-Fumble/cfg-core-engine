@@ -12,7 +12,7 @@ import {
   Box3, BoxGeometry, DoubleSide, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace,
   TextureLoader, Vector3, type Material, type Object3D, type Texture,
 } from 'three'
-import type { GameMap, SceneTile } from '../types/map.ts'
+import type { GameMap, SceneTile } from '../types/map/map.ts'
 import { heightStep } from '../utils/height.ts'
 import { isModelSource } from '../utils/models.ts'
 import { tileModel } from './tile-models.ts'

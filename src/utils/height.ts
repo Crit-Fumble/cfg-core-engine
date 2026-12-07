@@ -26,7 +26,7 @@
  */
 import { cellFeet } from './scale.ts'
 import type { Vec } from '../types/grid.ts'
-import type { GameMap, Tile } from '../types/map.ts'
+import type { GameMap, Tile } from '../types/map/map.ts'
 import { MOVEMENT_ACTIONS } from '../config/movement.ts'
 import { type ChosenAction, type MovementAction } from '../types/movement.ts'
 import { same } from './grid.ts'

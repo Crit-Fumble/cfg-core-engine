@@ -4,7 +4,7 @@
  */
 import type { Facing, Vec } from './grid.ts'
 import type { KeptEvents } from './events.ts'
-import type { HeldItem, Thing } from './map.ts'
+import type { HeldItem, Thing } from './map/map.ts'
 import type { MeasuredTemplate } from './templates.ts'
 import type { MovementAction } from './movement.ts'
 import type { LogMessage, RollView, SaidMessage } from './protocol/server.ts'

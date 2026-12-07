@@ -15,7 +15,7 @@
 import { randomUUID } from 'node:crypto'
 import { ITEM_TILE } from '../config/map.ts'
 import type { Verb } from '../types/actions.ts'
-import type { HeldItem, Thing } from '../types/map.ts'
+import type { HeldItem, Thing } from '../types/map/map.ts'
 import type { ServerMessage } from '../types/protocol/server.ts'
 import type { ItemDropTarget } from '../types/protocol/protocol.ts'
 import type { Space } from '../types/footprint.ts'

@@ -13,7 +13,8 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, watch, writeFileSync } from 'node:fs'
 import { join, sep } from 'node:path'
-import type { Destination, GameMap, MapFile, Tile, WorldInfo } from '../types/map.ts'
+import type { MapFile } from '../types/map/files.ts'
+import type { Destination, GameMap, Tile, WorldInfo } from '../types/map/map.ts'
 import type { OptionField } from '../types/system/info.ts'
 import { hexKey } from '../utils/hex.ts'
 import { floorOf, isOpen, sceneKey } from '../utils/map.ts'

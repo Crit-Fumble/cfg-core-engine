@@ -22,7 +22,7 @@
  * everyone may leave and pick up where they left off, as in FoundryVTT (owner, 2026-11-27).
  */
 import type { Facing, Vec } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { ServerMessage } from '../types/protocol/server.ts'
 import type { Entry } from '../types/protocol/protocol.ts'
 import type { Role, Who } from '../types/role.ts'

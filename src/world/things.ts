@@ -9,7 +9,7 @@
  */
 import type { KeptThing, KeptThings } from '../types/kept.ts'
 import type { Verb } from '../types/actions.ts'
-import type { HeldItem, Interaction, InteractionKind, Thing } from '../types/map.ts'
+import type { HeldItem, Interaction, InteractionKind, Thing } from '../types/map/map.ts'
 import type { ServerMessage, ThingChange } from '../types/protocol/server.ts'
 import type { GridRules } from '../types/system/info.ts'
 import type { Space } from '../types/footprint.ts'

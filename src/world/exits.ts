@@ -9,7 +9,7 @@
  */
 import { NEIGHBORS } from '../config/grid.ts'
 import type { Vec } from '../types/grid.ts'
-import type { GameMap, Within } from '../types/map.ts'
+import type { GameMap, Within } from '../types/map/map.ts'
 import { key } from '../utils/grid.ts'
 import { hexKey } from '../utils/hex.ts'
 import { floorOf, isOpen, mapSize, placedAt, sceneKey } from '../utils/map.ts'

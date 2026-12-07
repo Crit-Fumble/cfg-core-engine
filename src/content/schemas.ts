@@ -20,7 +20,7 @@ import { LOWEST_LEVEL_FEET, MOST_LEVELS, TALLEST_LEVEL_FEET } from '../config/sp
 import type { CreatureDef } from '../types/creature.ts'
 import { type EventCommand, type GameEvent } from '../types/events.ts'
 import type { Facing } from '../types/grid.ts'
-import { type Region, type Way } from '../types/map.ts'
+import { type Region, type Way } from '../types/map/map.ts'
 import type { ScaleId } from '../types/scale.ts'
 import { branchesOf } from '../utils/events.ts'
 import { formulaError } from '../utils/formula.ts'

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Facing } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { ServerMessage } from '../types/protocol/server.ts'
 import type { ClientMessage } from '../types/protocol/protocol.ts'
 import { testMap } from '../testing/maps.ts'

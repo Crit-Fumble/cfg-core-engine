@@ -6,7 +6,7 @@
  */
 import { BufferGeometry, Float32BufferAttribute } from 'three'
 import type { Vec } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { SceneGrid } from '../types/scale.ts'
 import { floorAt, heightStep } from '../utils/height.ts'
 import { chasmAt, drawnAt, mapSize } from '../utils/map.ts'

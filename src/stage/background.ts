@@ -5,7 +5,7 @@
  * own color.
  */
 import { BufferGeometry, Float32BufferAttribute, MeshLambertMaterial, SRGBColorSpace, TextureLoader, type Texture } from 'three'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import { mapSize } from '../utils/map.ts'
 import { appUrl } from '../dom/url.ts'
 

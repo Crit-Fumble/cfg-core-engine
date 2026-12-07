@@ -9,7 +9,7 @@
  */
 import type { Cover } from '../types/cover.ts'
 import type { Vec } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { Space } from '../types/footprint.ts'
 import { acrossOf, cellsOf, centerOf, covers, downOf, overlaps } from './footprint.ts'
 import { blocksSight } from './sight.ts'

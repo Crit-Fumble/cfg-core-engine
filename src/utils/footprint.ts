@@ -5,7 +5,7 @@
  */
 import type { Space } from '../types/footprint.ts'
 import type { Terrain, Vec } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { GridRules } from '../types/system/info.ts'
 import { isOpen } from './map.ts'
 

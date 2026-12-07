@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict'
 import type { Facing } from '../types/grid.ts'
 import type { EventCommand, EventCondition, EventTrigger, GameEvent } from '../types/events.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { PartyRole, Role } from '../types/role.ts'
 import type { ClientMessage } from '../types/protocol/protocol.ts'
 import { testMap } from './maps.ts'

@@ -21,7 +21,7 @@
  */
 import { NORTH } from '../config/grid.ts'
 import type { Facing, Vec } from '../types/grid.ts'
-import type { GameMap, PlacedLight } from '../types/map.ts'
+import type { GameMap, PlacedLight } from '../types/map/map.ts'
 import { turned } from './facing.ts'
 import { hexesApart } from './cells.ts'
 import type { Space } from '../types/footprint.ts'

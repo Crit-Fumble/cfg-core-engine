@@ -7,7 +7,7 @@
  * thing of its catalog, in a pack of its own.
  */
 import type { WorldDocument } from '../types/documents.ts'
-import type { Thing } from '../types/map.ts'
+import type { Thing } from '../types/map/map.ts'
 import { isArtSource } from './models.ts'
 
 /** The Actor type of a prop, and the pack of those the engine ships. */

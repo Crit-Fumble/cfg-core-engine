@@ -9,7 +9,7 @@
  * journey does to the character and those riding with it, and to their mounts (mounts.ts).
  */
 import type { Vec } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import type { ServerMessage } from '../types/protocol/server.ts'
 import { travelMiles } from '../utils/scale.ts'
 import type { Logged } from '../types/system/actions.ts'

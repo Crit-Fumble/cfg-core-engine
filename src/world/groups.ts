@@ -12,7 +12,7 @@
 import { OWNERSHIP } from '../config/documents.ts'
 import type { WorldDocument } from '../types/documents.ts'
 import type { Vec } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import { travelAt } from '../utils/map.ts'
 import { travelMiles } from '../utils/scale.ts'
 import type { PartyRole } from '../types/role.ts'

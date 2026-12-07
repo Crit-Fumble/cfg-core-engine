@@ -6,7 +6,7 @@
  * solo player, each a scene of its own (utils/map.ts copySceneId), made as the first of them comes and kept.
  */
 import type { Vec } from '../types/grid.ts'
-import type { GameMap } from '../types/map.ts'
+import type { GameMap } from '../types/map/map.ts'
 import { ENGINE_SETTINGS } from '../config/settings.ts'
 import { baseScene, copyOfScene, copySceneId, floorKey, floorOf, isOpen, sceneKey, terrainOf } from '../utils/map.ts'
 import { settingsOf } from '../utils/settings.ts'

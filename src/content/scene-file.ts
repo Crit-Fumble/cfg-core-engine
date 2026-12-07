@@ -11,10 +11,10 @@ import { SCALES, TILES_ACROSS } from '../config/scale.ts'
 import { gridOf } from '../utils/scale.ts'
 import { GROUND_LEVEL, LEVEL_FEET, OUTSIDE_SCENE } from '../config/space.ts'
 import type { CreatureDef } from '../types/creature.ts'
+import type { LightFile, MapFile, RegionFile, SoundFile, TileFile, TokenFile } from '../types/map/files.ts'
 import type {
-  Floor, GameMap, LightFile, MapFile, Placed, PlacedLight, PlacedSound, Region, RegionFile, SceneTile, SoundFile, Spot, Thing, Tile, TileFile,
-  TokenFile,
-} from '../types/map.ts'
+  Floor, GameMap, Placed, PlacedLight, PlacedSound, Region, SceneTile, Spot, Thing, Tile,
+} from '../types/map/map.ts'
 import type { Hex } from '../types/space.ts'
 import type { OptionField, Options } from '../types/system/info.ts'
 import { commandsOf } from '../utils/events.ts'

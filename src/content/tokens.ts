@@ -8,7 +8,7 @@
 import type { TokenStyle } from '../types/token.ts'
 import type { CreatureDef } from '../types/creature.ts'
 import type { WorldDocument } from '../types/documents.ts'
-import type { TokenFile } from '../types/map.ts'
+import type { TokenFile } from '../types/map/files.ts'
 import type { OwnSpeeds } from '../types/movement.ts'
 import { actorKind, actorMovement, actorSource, actorStatBlock, DISPOSITION_NUMBER, dispositionOf, movementOf } from '../utils/actors.ts'
 import { facingOfRotation, rotationOfFacing } from '../utils/light.ts'

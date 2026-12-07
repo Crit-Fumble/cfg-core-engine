@@ -5,7 +5,7 @@
  */
 import { GROUND_LEVEL } from '../config/space.ts'
 import type { Vec } from '../types/grid.ts'
-import type { Destination, GameMap, Side, Way } from '../types/map.ts'
+import type { Destination, GameMap, Side, Way } from '../types/map/map.ts'
 
 /** What a way needs to know of a scene it may lead to. */
 type WaysScene = Pick<GameMap, 'world' | 'id' | 'name' | 'levels' | 'ways' | 'arrival'>

@@ -2,7 +2,7 @@
  * Maps for engine tests, written as rows with one tile per character on a ground of plain floor.
  * Each is a scene of the world `test`, and none is checked as content is, so it may be any size.
  */
-import type { GameMap, Tile } from '../types/map.ts'
+import type { GameMap, Tile } from '../types/map/map.ts'
 import { BASE_GRID } from '../utils/scale.ts'
 
 export const TEST_TILES = {
