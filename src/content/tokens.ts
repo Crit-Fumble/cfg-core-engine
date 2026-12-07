@@ -1,5 +1,5 @@
 /**
- * A scene's creatures as its file keeps them, Foundry's Token documents (owner, 2026-11-28; types/map.ts
+ * A scene's creatures as its file keeps them, Foundry's Token documents (owner, 2026-11-28; types/map/files.ts
  * `TokenFile`), and back. A token is read through its Actor, as Foundry's unlinked token is: its kind, Speeds and
  * stat block are its Actor's, the world's copy or, where that is not kept, the pack Actor it came from; its own Speeds
  * in `delta` stand over its Actor's; and a token with no Actor to read keeps its kind and stat block itself. What a

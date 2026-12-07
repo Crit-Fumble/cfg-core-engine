@@ -82,7 +82,7 @@ export const feet = z.number().positive().max(1000)
 /** How deep a tile's liquid, soil or chasm is, in feet: 0 on one placed tile is none, whatever its kind says. */
 export const depth = z.number().int().min(0).max(TALLEST_LEVEL_FEET)
 
-/** What a Game Master may set on one placed tile or thing (types/map.ts's Surface). */
+/** What a Game Master may set on one placed tile or thing (types/map/map.ts's Surface). */
 export const surface = { climbable: z.boolean().optional(), liquid: depth.optional(), soil: depth.optional(), chasm: depth.optional() }
 
 export const tileId = z.string().regex(TILE_ID_SHAPE)

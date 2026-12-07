@@ -142,7 +142,7 @@ const regionKeys = {
 }
 
 /**
- * A region as the builder sends it, a box of squares (types/map.ts `Region`), or as a file keeps it, Foundry's
+ * A region as the builder sends it, a box of squares (types/map/map.ts `Region`), or as a file keeps it, Foundry's
  * RegionDocument in squares: one rectangle among its `shapes`, its level and what else is PlayTable's own under its flags.
  */
 const region = unflagged(z.union([
@@ -161,7 +161,7 @@ const region = unflagged(z.union([
 const lightFeet = z.number().int().min(0).max(MOST_LIGHT_FEET)
   .refine(feet => feet % LIGHT_STEP_FEET === 0, `is a reach in steps of ${LIGHT_STEP_FEET} feet`)
 
-/** A light as the builder sends it or as a file keeps it, Foundry's AmbientLight (types/map.ts `PlacedLight`, `LightFile`). */
+/** A light as the builder sends it or as a file keeps it, Foundry's AmbientLight (types/map/ `PlacedLight`, `LightFile`). */
 const lightAngle = z.number().min(0).max(DEGREES)
 
 const lightKeys = { rotation: z.number().min(0).lt(DEGREES).optional(), walls: z.boolean().optional(), hidden: z.boolean().optional() }
@@ -184,7 +184,7 @@ const soundFeet = z.number().int().min(SOUND_STEP_FEET).max(MOST_SOUND_FEET)
 /** What an ambient sound or a scene's music plays: a loop of the game's, or a member's sound file (utils/sounds.ts). */
 const loopSource = z.string().refine(isLoopSource, 'is no loop of the game\'s nor a sound among a member\'s files')
 
-/** A sound as the builder sends it or as a file keeps it, Foundry's AmbientSound (types/map.ts `PlacedSound`, `SoundFile`). */
+/** A sound as the builder sends it or as a file keeps it, Foundry's AmbientSound (types/map/ `PlacedSound`, `SoundFile`). */
 const soundKeys = {
   path: loopSource, radius: soundFeet, volume: z.number().min(0).max(1),
   walls: z.boolean().optional(), easing: z.boolean().optional(), hidden: z.boolean().optional(),
@@ -200,7 +200,7 @@ const soundFile = z.object({
 const sounds = z.array(z.union([placedSound, soundFile])).max(MOST_LIGHTS)
   .refine(list => new Set(list.map(each => ('_id' in each ? each._id : each.id))).size === list.length, 'has two sounds with one id')
 
-/** A Tile (types/map.ts `SceneTile`): where it is and how large, in squares, turned, faded, hidden, raised in feet. */
+/** A Tile (types/map/map.ts `SceneTile`): where it is and how large, in squares, turned, faded, hidden, raised in feet. */
 const placedTile = {
   x: z.number().min(-MAX_SIDE).max(MAX_SIDE), y: z.number().min(-MAX_SIDE).max(MAX_SIDE),
   width: z.number().min(TILE_SIZE.least).max(MAX_SIDE), height: z.number().min(TILE_SIZE.least).max(MAX_SIDE),

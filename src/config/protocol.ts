@@ -1,4 +1,4 @@
-/** The socket protocol's version (types/protocol.ts), which a client names in its hello. */
+/** The socket protocol's version (types/protocol/), which a client names in its hello. */
 export const PROTOCOL_VERSION = 29
 
 /** The longest thing a character can say at once, in characters. */

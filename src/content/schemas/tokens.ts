@@ -77,7 +77,7 @@ const movement = z.object({
 const tokenSize = z.number().min(0.25).max(MOST_TOKEN_SQUARES)
 
 /**
- * A creature or a prop as a scene's file keeps it, Foundry's Token document (types/map.ts `TokenFile`, content/tokens.ts,
+ * A creature or a prop as a scene's file keeps it, Foundry's Token document (types/map/files.ts `TokenFile`, content/tokens.ts,
  * props.ts): a creature's on its north-west square, turned in eighths; a prop's anywhere and any way round.
  */
 export const token = z.object({

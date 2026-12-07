@@ -28,7 +28,7 @@ const fight = z.object({
   members: z.array(member), waiting: z.array(z.object({ id: z.string(), surprised: z.boolean() })), msLeft: z.number().nullable(), moved: z.number(),
   byHand: z.literal(true).optional(),
 })
-/** A roll as the game log shows it (types/protocol.ts RollView). */
+/** A roll as the game log shows it (types/protocol/server.ts RollView). */
 const roll = z.object({ label: z.string(), formula: z.string(), faces: z.array(z.number()), total: z.number() }).passthrough()
 const line = z.object({
   world: z.string(), scene: z.string(), level: z.number().int(),

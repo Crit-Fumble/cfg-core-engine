@@ -210,7 +210,7 @@ export interface ActionRules<State> {
   lying(state: State): boolean
   /** The one of this id is no longer beside the character, or is down: whatever held the character it ends. Returns what that did. */
   apart(state: State, id: string): Logged[]
-  /** The cost doing something with a thing takes, by how it is done (types/map.ts): 5e's Utilize takes the Action. */
+  /** The cost doing something with a thing takes, by how it is done (types/map/map.ts): 5e's Utilize takes the Action. */
   interactionCost(kind: InteractionKind): string
   /**
    * The character tries something with a thing, with the check it needs (a skill or an ability

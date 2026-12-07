@@ -1,7 +1,7 @@
 /**
  * What a character or a creature carries, as its Inventory shows it: each thing, how many, and where
  * it is now and may go (a hand, worn), as its game system says. Who drives it puts a thing in a place
- * or stows it (`equip` in types/protocol.ts), as fast as the system's rules allow; a thing that takes
+ * or stows it (`equip` in types/protocol/protocol.ts), as fast as the system's rules allow; a thing that takes
  * a while (5e's armor) keeps it busy until it is done.
  */
 

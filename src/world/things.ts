@@ -1,5 +1,5 @@
 /**
- * Things on a map a character may do something with (types/map.ts `Interaction`), for the world. A
+ * Things on a map a character may do something with (types/map/map.ts `Interaction`), for the world. A
  * character beside a thing (within a square of its square) is offered each of its interactions as a
  * verb, `thing:<thing>:<interaction>`, at the cost its game system gives how it is done. Taken at a
  * round's end, the game log says so, and the thing's events say what comes of it (owner, 2026-11-27):

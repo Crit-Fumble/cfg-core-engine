@@ -1,5 +1,5 @@
 /**
- * Reading a map (types/map.ts): what stands in a cell, and what entering it costs under a game
+ * Reading a map (types/map/map.ts): what stands in a cell, and what entering it costs under a game
  * system's grid rules. A square holds SQUARE_PLACES places, and a thing takes some of them. The
  * places things take in a square crowd it as creatures do, and when they take every place nothing
  * can enter it.

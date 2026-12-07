@@ -4,7 +4,7 @@
  * square is: the level's light where none shines, then each light placed on it and each one carried
  * there, Bright Light out to its bright reach and Dim Light beyond, as far as a line from it runs
  * unbroken, so walls stop light as they stop sight, unless a placed light says walls do not stop it; a placed light
- * turned off sheds none (Foundry's AmbientLight, types/map.ts). And how well one sees each square from where it
+ * turned off sheds none (Foundry's AmbientLight, types/map/map.ts). And how well one sees each square from where it
  * stands: none beyond its line of sight; within it, as lit as the square is, Darkvision seeing Dim
  * Light as Bright and Darkness as Dim, Truesight seeing through Darkness, and Blindsight perceiving
  * everything within its reach. A Blinded eye sees only by Blindsight, and one with the Invisible
