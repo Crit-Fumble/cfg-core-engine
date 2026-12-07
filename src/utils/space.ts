@@ -26,7 +26,7 @@ export const PROVINCIAL_MEGA_TILES: readonly Vec[] = (() => {
   return kept
 })()
 
-const inProvincialKeys = new Set(PROVINCIAL_MEGA_TILES.map(key))
+const inProvincialKeys: ReadonlySet<string> = new Set(PROVINCIAL_MEGA_TILES.map(key))
 
 /** Whether a Provincial Tile holds a Mega Tile. */
 export const inProvincialTile = (mega: Vec): boolean => inProvincialKeys.has(key(mega))

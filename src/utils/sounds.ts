@@ -9,7 +9,7 @@ import { fileNameOf, isFileLink } from './files.ts'
 /** A loop of the game's, by its path among the app's files. */
 export const loopPath = (sound: SoundId): string => `kenney/${SOUNDS[sound].file}`
 
-const LOOP_PATHS = new Map(LOOPS.map(id => [loopPath(id), id]))
+const LOOP_PATHS: ReadonlyMap<string, SoundId> = new Map(LOOPS.map(id => [loopPath(id), id]))
 
 /** Whether a sound placed or a scene's music may play this: a loop of the game's, or a member's sound file. */
 export const isLoopSource = (path: unknown): path is string => (typeof path === 'string' && LOOP_PATHS.has(path)) || isFileLink(path, 'audio')

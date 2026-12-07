@@ -38,7 +38,7 @@ const FUNCTIONS: Readonly<Record<string, (...values: number[]) => number>> = {
 }
 /** Each modifier's name, the longer first where one starts another. */
 const MODIFIER = /^(kh|kl|k|dh|dl|d|rr|r|xo|x|min|max|cs|cf)(\d+)?([<>=]+)?(\d+)?$/i
-const COMPARISONS = new Set(['=', '<', '<=', '>', '>='])
+const COMPARISONS: ReadonlySet<string> = new Set(['=', '<', '<=', '>', '>='])
 
 class FormulaError extends Error {}
 

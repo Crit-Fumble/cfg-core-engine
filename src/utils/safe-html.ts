@@ -47,20 +47,20 @@ const KEPT: Readonly<Record<string, SafeTag>> = {
 }
 
 /** The kept elements that sit in a line of text, which a chat message keeps. */
-const INLINE = new Set<SafeTag>(['br', 'strong', 'em', 'u', 's', 'sub', 'sup', 'code', 'a', 'span'])
+const INLINE: ReadonlySet<SafeTag> = new Set<SafeTag>(['br', 'strong', 'em', 'u', 's', 'sub', 'sup', 'code', 'a', 'span'])
 
 /** Elements dropped with everything in them. */
-const DROPPED = new Set([
+const DROPPED: ReadonlySet<string> = new Set([
   'script', 'style', 'iframe', 'frame', 'frameset', 'object', 'embed', 'applet', 'template', 'noscript', 'svg', 'math', 'textarea', 'select',
   'button', 'head', 'title', 'canvas', 'audio', 'video', 'picture', 'source', 'track', 'map', 'xmp', 'plaintext', 'noembed', 'noframes',
 ])
 
-const VOID = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'base', 'col', 'area', 'wbr', 'param', 'source', 'track', 'embed'])
+const VOID: ReadonlySet<string> = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'base', 'col', 'area', 'wbr', 'param', 'source', 'track', 'embed'])
 
 /** Opening one of these closes an open paragraph, as HTML does. */
-const CLOSES_P = new Set(['p', 'div', 'ul', 'ol', 'dl', 'table', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'pre', 'hr'])
+const CLOSES_P: ReadonlySet<string> = new Set(['p', 'div', 'ul', 'ol', 'dl', 'table', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'pre', 'hr'])
 
-const SCHEMES = new Set(['http:', 'https:', 'mailto:'])
+const SCHEMES: ReadonlySet<string> = new Set(['http:', 'https:', 'mailto:'])
 const MOST_SPAN = 50
 
 const ENTITIES: Readonly<Record<string, string>> = {
