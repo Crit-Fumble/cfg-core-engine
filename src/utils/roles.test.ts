@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ROLES, ROLE_LABEL, ROLE_LEVEL } from '../constants/roles.ts'
+import { ROLES, ROLE_LABEL, ROLE_LEVEL } from '../config/roles.ts'
 import { directs, mayGrant } from './roles.ts'
 
 test('the four roles are Foundry\'s, at Foundry\'s levels and under its names', () => {

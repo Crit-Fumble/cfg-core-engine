@@ -4,8 +4,8 @@
  * that it is a glTF 2 binary, holds every buffer and picture inside itself (a `data:` link at most), and is within the
  * caps. The catalog's own models are the app's files, loaded as they are.
  */
-import { SPRITE_PICTURE } from '../constants/sprites.ts'
-import { CATALOG_MODEL, MODEL_MOST_BYTES, MODEL_MOST_TRIANGLES } from '../constants/files.ts'
+import { SPRITE_PICTURE } from '../config/sprites.ts'
+import { CATALOG_MODEL, MODEL_MOST_BYTES, MODEL_MOST_TRIANGLES } from '../config/files.ts'
 import { isFileLink } from './files.ts'
 
 /** Whether a Tile's source is a model of the catalog. */

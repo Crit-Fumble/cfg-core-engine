@@ -2,11 +2,11 @@
  * A creature as the world keeps it while it lives on a map (creatures.ts): what it is doing, who plays, commands or leads
  * it, and how it fights; and what is made of it for its events, its table and everyone who sees it.
  */
-import { KIND_DISPOSITION } from '../constants/creatures.ts'
-import type { CreatureDef } from '../models/creature.ts'
-import type { Disposition } from '../models/disposition.ts'
-import type { Vec } from '../models/grid.ts'
-import type { ActorView } from '../models/protocol.ts'
+import { KIND_DISPOSITION } from '../config/creatures.ts'
+import type { CreatureDef } from '../types/creature.ts'
+import type { Disposition } from '../types/disposition.ts'
+import type { Vec } from '../types/grid.ts'
+import type { ActorView } from '../types/protocol.ts'
 import type { Holder } from './events.ts'
 import { heightView, lyingView, type Body, type Place } from './places.ts'
 import type { Fighter } from './verbs.ts'

@@ -2,10 +2,10 @@
  * The minimap: the whole map from straight above, with a dot for every character and a line
  * from the player's own showing which way the camera faces.
  */
-import { SQUARE_PLACES } from '../constants/map.ts'
+import { SQUARE_PLACES } from '../config/map.ts'
 import { clutterAt, isOpen, mapSize, tilesAt } from '../utils/map.ts'
-import type { GameMap } from '../models/map.ts'
-import type { Vec } from '../models/grid.ts'
+import type { GameMap } from '../types/map.ts'
+import type { Vec } from '../types/grid.ts'
 
 export type Minimap = {
   /**

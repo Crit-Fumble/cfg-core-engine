@@ -6,7 +6,7 @@
  * refused here, quietly, and the service refuses it again, so each layer checks its caller. What the
  * engine does not do, a game may (`more`), as PlayTable plays its rollable tables, playlists and cards.
  */
-import type { ClientMessage } from '../models/protocol.ts'
+import type { ClientMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
 import type { Player, World } from './world.ts'
 

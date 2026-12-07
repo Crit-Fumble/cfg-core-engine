@@ -1,4 +1,4 @@
-import type { MODES } from '../constants/modes.ts'
+import type { MODES } from '../config/modes.ts'
 import type { Role } from './role.ts'
 
 /** How a member comes into the game, chosen on the start screen (constants/modes.ts). */

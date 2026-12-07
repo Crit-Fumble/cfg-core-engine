@@ -5,9 +5,9 @@
  * the fighter finds it. What a fighter's state means is the game system's; nothing here knows a rule.
  */
 import { cellFeet } from '../utils/scale.ts'
-import { SETTING } from '../constants/settings.ts'
-import type { Side } from '../models/encounter.ts'
-import type { Vec } from '../models/grid.ts'
+import { SETTING } from '../config/settings.ts'
+import type { Side } from '../types/encounter.ts'
+import type { Vec } from '../types/grid.ts'
 import { coverFrom } from '../utils/cover.ts'
 import { entryCost } from '../utils/map.ts'
 import { shapeOf, spaceCost, squaresApart, takenOn, type Space } from '../utils/footprint.ts'

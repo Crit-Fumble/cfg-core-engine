@@ -3,10 +3,10 @@
  * prefers to move, how it moves told to its player, and what a square takes it each way, as a creature going its own way walks
  * too. Nothing here knows a rule of any game system.
  */
-import { CREATURE_KIND_LABEL } from '../constants/creatures.ts'
-import type { Facing, Vec } from '../models/grid.ts'
-import { JUMP, MOVEMENT_ACTIONS, type ChosenAction } from '../models/movement.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import { CREATURE_KIND_LABEL } from '../config/creatures.ts'
+import type { Facing, Vec } from '../types/grid.ts'
+import { JUMP, MOVEMENT_ACTIONS, type ChosenAction } from '../types/movement.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { cellsApart } from '../utils/cells.ts'
 import { spaceCost, terrainFor, type Space } from '../utils/footprint.ts'
 import { same } from '../utils/grid.ts'

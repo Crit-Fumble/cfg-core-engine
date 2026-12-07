@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { TILES_ACROSS, FEET_PER_MILE, SCALES, SCALE_ORDER } from '../constants/scale.ts'
+import { TILES_ACROSS, FEET_PER_MILE, SCALES, SCALE_ORDER } from '../config/scale.ts'
 import { cellFeet, distanceText, gridOf, lengthText, onLayout, scaleOf, travelMiles } from './scale.ts'
 
 test('the six scales are squares of 5, 50 and 500 feet, then provincialTiles of 1, 6 and 60 miles of 5,280 feet', () => {

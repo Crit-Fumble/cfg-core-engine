@@ -7,9 +7,9 @@
  *
  * Squares only: a map of hexes is one travelers cross, where nobody leaps.
  */
-import type { Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
-import type { GridRules } from '../models/system.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
+import type { GridRules } from '../types/system.ts'
 import { cellsOf, fitsOn } from './footprint.ts'
 import { same, squares } from './grid.ts'
 import { chasmAt, clutterAt, isOpen, tilesAt } from './map.ts'

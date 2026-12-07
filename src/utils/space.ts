@@ -2,10 +2,10 @@
  * A world's layout as arithmetic (constants/space.ts): which Mega Tiles a Provincial Tile holds,
  * and which Super Tiles of its Mega Tile a scene holds.
  */
-import { TILES_ACROSS } from '../constants/scale.ts'
-import { OUTSIDE_SCENE } from '../constants/space.ts'
-import type { Vec } from '../models/grid.ts'
-import type { SceneAt } from '../models/space.ts'
+import { TILES_ACROSS } from '../config/scale.ts'
+import { OUTSIDE_SCENE } from '../config/space.ts'
+import type { Vec } from '../types/grid.ts'
+import type { SceneAt } from '../types/space.ts'
 import { key } from './grid.ts'
 import { insideHex } from './hex.ts'
 

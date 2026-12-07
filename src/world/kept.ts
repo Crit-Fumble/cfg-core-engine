@@ -7,11 +7,11 @@
  * hazard; its game time; and its last lines of chat and game log. The world makes it (World.keep) and is made again from it (WorldOptions.kept); a game keeps
  * it where it likes (PlayTable on disk). States are the game system's, kept as they are.
  */
-import type { Facing, Vec } from '../models/grid.ts'
-import type { KeptEvents } from '../models/events.ts'
-import type { MeasuredTemplate } from '../models/templates.ts'
-import type { MovementAction } from '../models/movement.ts'
-import type { LogMessage, RollView, SaidMessage, ServerMessage } from '../models/protocol.ts'
+import type { Facing, Vec } from '../types/grid.ts'
+import type { KeptEvents } from '../types/events.ts'
+import type { MeasuredTemplate } from '../types/templates.ts'
+import type { MovementAction } from '../types/movement.ts'
+import type { LogMessage, RollView, SaidMessage, ServerMessage } from '../types/protocol.ts'
 import type { KeptThings } from './things.ts'
 
 /** Where on which level of which scene one stands, the way it faces, and how high it is and the way it moves there, if not walking on the floor. */

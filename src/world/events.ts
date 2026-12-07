@@ -19,14 +19,14 @@
  * one (it is not set off, and its runs wait), and reset a holder's, its self flags and runs gone.
  */
 import { randomUUID } from 'node:crypto'
-import type { Disposition } from '../models/disposition.ts'
-import type { SoundId } from '../constants/sounds.ts'
+import type { Disposition } from '../types/disposition.ts'
+import type { SoundId } from '../config/sounds.ts'
 import { directs } from '../utils/roles.ts'
 import type {
   CallAnswer, CallView, Comparison, EventCommand, EventCondition, EventControl, EventPage, EventTrigger, GameEvent, GmChoice, HolderEvents, KeptEvents,
   VisualEffect,
-} from '../models/events.ts'
-import type { GameSystem, Logged } from '../system.ts'
+} from '../types/events.ts'
+import type { GameSystem, Logged } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import { roleIn, type Place, type Player } from './places.ts'
 

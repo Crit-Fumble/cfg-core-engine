@@ -8,11 +8,11 @@
  * travelers cross, a step's time at its group's pace (groups.ts), ridden hard or not; and they carry out what a step's
  * journey does to the character and those riding with it, and to their mounts (mounts.ts).
  */
-import type { Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { travelMiles } from '../utils/scale.ts'
-import type { GameSystem, Logged } from '../system.ts'
+import type { GameSystem, Logged } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import type { Creatures } from './creatures.ts'
 import type { Fights } from './fights.ts'

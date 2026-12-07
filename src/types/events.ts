@@ -5,7 +5,7 @@
  * order, branching on a condition or on a check. Flags and variables are the table's, kept with it; a
  * self flag is the holder's own, as RPG Maker's self switches are.
  */
-import type { SoundId } from '../constants/sounds.ts'
+import type { SoundId } from '../config/sounds.ts'
 import type { Disposition } from './disposition.ts'
 
 /** How a variable is compared to a number. */

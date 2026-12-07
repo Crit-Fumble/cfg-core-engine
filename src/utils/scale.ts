@@ -1,5 +1,5 @@
-import { FEET_PER_MILE, SCALE_ORDER, SCALES } from '../constants/scale.ts'
-import type { Scale, ScaleId, SceneGrid } from '../models/scale.ts'
+import { FEET_PER_MILE, SCALE_ORDER, SCALES } from '../config/scale.ts'
+import type { Scale, ScaleId, SceneGrid } from '../types/scale.ts'
 
 /** How far so many cells are, in feet up to a mile and in miles from there. */
 export function lengthText(cells: number, grid: SceneGrid): string {

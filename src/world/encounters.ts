@@ -18,10 +18,10 @@
  * A table keeps its fights whole (kept.ts), and one made again from it is held: its turns wait, the
  * timer stopped, until everyone in it is back or one who directs the scene goes on with it (turns.ts).
  */
-import type { CombatantView, EncounterView, Side } from '../models/encounter.ts'
+import type { CombatantView, EncounterView, Side } from '../types/encounter.ts'
 import type { Space } from '../utils/footprint.ts'
-import type { ServerMessage } from '../models/protocol.ts'
-import type { GameSystem, Logged } from '../system.ts'
+import type { ServerMessage } from '../types/protocol.ts'
+import type { GameSystem, Logged } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import type { KeptFight } from './kept.ts'
 import type { Place } from './places.ts'

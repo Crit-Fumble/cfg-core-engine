@@ -1,4 +1,4 @@
-import type { EventCommand, EventTrigger, VisualEffect } from '../models/events.ts'
+import type { EventCommand, EventTrigger, VisualEffect } from '../types/events.ts'
 
 /**
  * How much an event may hold: events on a holder, pages to an event, commands in a list, lists within lists, choices asking the

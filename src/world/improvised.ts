@@ -9,8 +9,8 @@
  * until one of theirs, or of the world's, is resolved.
  */
 import { randomUUID } from 'node:crypto'
-import { SAY_MAX } from '../constants/protocol.ts'
-import type { RollView, ServerMessage } from '../models/protocol.ts'
+import { SAY_MAX } from '../config/protocol.ts'
+import type { RollView, ServerMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
 import { cleanSaid } from '../utils/text.ts'
 import type { KeptImprovised } from './kept.ts'

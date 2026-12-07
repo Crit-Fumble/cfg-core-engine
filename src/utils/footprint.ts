@@ -3,9 +3,9 @@
  * Grid): a square block `size` squares across, `at` its north-west square, as a Foundry token's x and y are its top-left.
  * One square for Medium and smaller, 2 for Large, 3 for Huge, 4 for Gargantuan. Plain functions.
  */
-import type { Terrain, Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
-import type { GridRules } from '../models/system.ts'
+import type { Terrain, Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
+import type { GridRules } from '../types/system.ts'
 import { isOpen } from './map.ts'
 
 /**

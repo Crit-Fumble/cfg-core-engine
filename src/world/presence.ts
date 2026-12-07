@@ -4,10 +4,10 @@
  * (vision.ts) and a region's hazards (areas.ts) need them. How much room one takes is the game system's to say; nothing here
  * knows a rule.
  */
-import type { Vec } from '../models/grid.ts'
+import type { Vec } from '../types/grid.ts'
 import { takenOn } from '../utils/footprint.ts'
 import { same } from '../utils/grid.ts'
-import type { GameSystem } from '../system.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import type { HazardBody } from './areas.ts'
 import type { Creatures } from './creatures.ts'
 import { playerView, type Place, type Player } from './places.ts'

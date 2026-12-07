@@ -6,8 +6,8 @@
  * as Foundry keeps a token's image (owner, 2026-11-28), which a placed one may override too. The engine ships one for each
  * thing of its catalog, in a pack of its own.
  */
-import type { WorldDocument } from '../models/documents.ts'
-import type { Thing } from '../models/map.ts'
+import type { WorldDocument } from '../types/documents.ts'
+import type { Thing } from '../types/map.ts'
 import { isArtSource } from './models.ts'
 
 /** The Actor type of a prop, and the pack of those the engine ships. */

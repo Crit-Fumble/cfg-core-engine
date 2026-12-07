@@ -5,8 +5,8 @@
  * Player's; a Game Master makes rollable tables; anyone makes a macro), Foundry's ownership levels,
  * and the limits a document is held to.
  */
-import type { Collection } from '../models/documents.ts'
-import type { Role } from '../models/role.ts'
+import type { Collection } from '../types/documents.ts'
+import type { Role } from '../types/role.ts'
 
 export const COLLECTIONS = ['actors', 'items', 'journal', 'macros', 'tables', 'cards', 'playlists'] as const satisfies readonly Collection[]
 

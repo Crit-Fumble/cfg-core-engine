@@ -5,7 +5,7 @@
  * game system offers it whose cost it has not spent this turn and whose reach covers it; out of reach,
  * it walks up to it, a beat at a time, and Dashes when it has no movement left to get there.
  */
-import type { Verb } from '../models/actions.ts'
+import type { Verb } from '../types/actions.ts'
 import { shapeOf, squaresApart, type Space } from '../utils/footprint.ts'
 import { foes, type Present } from './encounters.ts'
 import type { Place } from './places.ts'

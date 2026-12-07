@@ -5,8 +5,8 @@
  * the rails' glow.
  */
 import { Mesh, MeshBasicMaterial, RingGeometry, type Object3D } from 'three'
-import type { Disposition } from '../models/disposition.ts'
-import type { Ground } from '../models/view.ts'
+import type { Disposition } from '../types/disposition.ts'
+import type { Ground } from '../types/view.ts'
 
 /** A selection with no disposition, such as a thing, is ringed in the rails' glow. */
 export const SELECTED_COLOR = 0xa855f7

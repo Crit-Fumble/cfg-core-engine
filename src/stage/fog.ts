@@ -10,7 +10,7 @@
  */
 import { DataTexture, DoubleSide, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, NearestFilter, PlaneGeometry, RGBAFormat, type Object3D } from 'three'
 import { cellFeet } from '../utils/scale.ts'
-import type { GameMap } from '../models/map.ts'
+import type { GameMap } from '../types/map.ts'
 import { lightOf } from '../utils/light.ts'
 import { mapSize } from '../utils/map.ts'
 import { POINTS_ACROSS } from '../utils/sight.ts'

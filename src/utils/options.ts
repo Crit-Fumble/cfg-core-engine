@@ -3,7 +3,7 @@
  * character creation options of a Starting Scene. The engine checks and words them by the fields
  * alone, so it knows no system's options.
  */
-import type { OptionField, Options } from '../models/system.ts'
+import type { OptionField, Options } from '../types/system.ts'
 
 /** Every field at its default. */
 export const defaultOptions = (fields: readonly OptionField[]): Options =>

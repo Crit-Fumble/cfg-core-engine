@@ -5,8 +5,8 @@
  * it (encounters.ts). With a fight on the map already, one put in joins it as the next round begins,
  * and one taken out leaves its order. Only those who direct the scene are shown who is put in.
  */
-import type { MusterView } from '../models/encounter.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import type { MusterView } from '../types/encounter.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
 import type { Fights } from './fights.ts'
 import type { Place, Player } from './places.ts'

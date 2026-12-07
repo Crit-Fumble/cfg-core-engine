@@ -5,8 +5,8 @@
  * square is seen in part, as Foundry's fog follows the exact line of sight (owner, 2026-11-27), at points four by four over
  * it: each that a line from the eyes reaches unbroken. Light, cover and invisibility are not judged here.
  */
-import type { Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
 import { centerOf, covers, type Space } from './footprint.ts'
 import { tilesAt } from './map.ts'
 

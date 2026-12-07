@@ -5,7 +5,7 @@
  * privately everyone sees was made, and only those it is whispered to, and its author unless it is
  * blind, see what it came to.
  */
-import type { RollMode } from '../constants/chat.ts'
+import type { RollMode } from '../config/chat.ts'
 import type { RollView } from './protocol.ts'
 
 /** How a message was said: out of character, in it, as an emote, or a roll (Foundry's CHAT_MESSAGE_STYLES, a roll apart). */

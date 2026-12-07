@@ -3,9 +3,9 @@
  * or hexes pointing north and south in rows, six beside each, every odd row shoved half a hex east (Foundry's odd-row hex
  * grid), a cell's (x, y) its column and row. Stepping, routes, distances and facings all read the grid through here.
  */
-import { NEIGHBORS } from '../constants/grid.ts'
-import type { Facing, Terrain, Vec } from '../models/grid.ts'
-import type { SceneGrid } from '../models/scale.ts'
+import { NEIGHBORS } from '../config/grid.ts'
+import type { Facing, Terrain, Vec } from '../types/grid.ts'
+import type { SceneGrid } from '../types/scale.ts'
 import { facingNear, facingOfStep, headingOf } from './facing.ts'
 import { squares } from './grid.ts'
 import { hexDistance } from './hex.ts'

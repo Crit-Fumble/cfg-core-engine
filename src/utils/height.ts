@@ -25,9 +25,9 @@
  * way costs is the game system's.
  */
 import { cellFeet } from './scale.ts'
-import type { Vec } from '../models/grid.ts'
-import type { GameMap, Tile } from '../models/map.ts'
-import { MOVEMENT_ACTIONS, type ChosenAction, type MovementAction } from '../models/movement.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap, Tile } from '../types/map.ts'
+import { MOVEMENT_ACTIONS, type ChosenAction, type MovementAction } from '../types/movement.ts'
 import { same } from './grid.ts'
 import { chasmAt, placedAt, tilesAt } from './map.ts'
 

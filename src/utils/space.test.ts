@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { TILES_ACROSS } from '../constants/scale.ts'
-import { OUTSIDE_SCENE } from '../constants/space.ts'
+import { TILES_ACROSS } from '../config/scale.ts'
+import { OUTSIDE_SCENE } from '../config/space.ts'
 import { boxOf, superTilesOf, inProvincialTile, PROVINCIAL_MEGA_TILES } from './space.ts'
 
 test('a Provincial Tile, a mile across, holds the 72 Mega Tiles wholly inside it, in columns of 4, 6, 8, 8, 10, 10, 8, 8, 6, 4', () => {

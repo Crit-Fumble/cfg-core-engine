@@ -1,6 +1,6 @@
 /** Turning and stepping by facing. */
-import { NORTH } from '../constants/grid.ts'
-import type { Facing, Vec } from '../models/grid.ts'
+import { NORTH } from '../config/grid.ts'
+import type { Facing, Vec } from '../types/grid.ts'
 
 /** One cell's step in each facing's direction. On a map, y grows southward. */
 const STEPS: readonly Vec[] = [

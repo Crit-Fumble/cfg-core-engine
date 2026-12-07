@@ -3,8 +3,8 @@
  * to find it, kept with the table. Everyone on a hidden fighter's map is told how they see it: faint if
  * it is theirs, of the party's side, or they direct the scene; not at all if it is the party's foe.
  */
-import type { Side } from '../models/encounter.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import type { Side } from '../types/encounter.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
 import type { Place, Player } from './places.ts'
 

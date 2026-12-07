@@ -3,7 +3,7 @@
  * standing in and one whose things take two of its places cost double on a Personal Scale map,
  * and nobody dashes into a crowd.
  */
-import type { GridRules } from '../models/system.ts'
+import type { GridRules } from '../types/system.ts'
 
 export const TEST_GRID: GridRules = {
   cutsCorners: false,

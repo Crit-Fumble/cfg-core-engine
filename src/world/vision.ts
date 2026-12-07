@@ -16,16 +16,16 @@
  * One the game system calls invisible is seen only by the senses that see the invisible, by the rules
  * and by players alike.
  */
-import type { Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
-import type { ActorView, ServerMessage } from '../models/protocol.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
+import type { ActorView, ServerMessage } from '../types/protocol.ts'
 import { cellFeet } from '../utils/scale.ts'
 import { lightOf, NO_SENSES, packPoints, rotationOfFacing, seenBy, sightOf, unpackPoints, type Eye, type Shine } from '../utils/light.ts'
 import { ALL_POINTS, POINTS_ACROSS } from '../utils/sight.ts'
 import { cellsOf, shapeOf, type Space } from '../utils/footprint.ts'
 import { floorKey, mapSize, sceneKey } from '../utils/map.ts'
 import { directs } from '../utils/roles.ts'
-import type { GameSystem } from '../system.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import type { Place, Player } from './places.ts'
 
 /** Everyone on a level as Vision needs them: what players are told of each, where it stands, the squares it takes up, and its state. */

@@ -14,13 +14,13 @@
  * rider's movement on its turn, and a controlled mount moves and acts on its rider's turn, taking only the verbs the system
  * lets it, as its rider chooses them (turns.ts). Nothing here knows a rule.
  */
-import type { Facing, Vec } from '../models/grid.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import type { Facing, Vec } from '../types/grid.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { squaresApart } from '../utils/footprint.ts'
 import { same } from '../utils/grid.ts'
 import { floorAt } from '../utils/height.ts'
 import { isCrowded, isOpen } from '../utils/map.ts'
-import type { GameSystem, Logged, Unseating } from '../system.ts'
+import type { GameSystem, Logged, Unseating } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import type { Creatures } from './creatures.ts'
 import type { Creature } from './live-creature.ts'

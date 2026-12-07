@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { SAY_MAX } from '../constants/protocol.ts'
+import { SAY_MAX } from '../config/protocol.ts'
 import { ofType, testSystem } from '../testing/system.ts'
 import { ROOM, contentOf, GM, LOOK, WALK_MS, DASH_MS, ROUND_MS, NORTH, EAST, SOUTH, WEST, VERBS, makeWorld } from '../testing/world.ts'
 

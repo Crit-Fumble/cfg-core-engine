@@ -4,7 +4,7 @@
  * world's settings, as Foundry's Modify Configuration Settings permission, which only a Game Master
  * changes. A game system adds its own beside them.
  */
-import type { SettingField } from '../models/settings.ts'
+import type { SettingField } from '../types/settings.ts'
 
 export const SETTING = {
   turnTimer: 'playtable.turnTimer',

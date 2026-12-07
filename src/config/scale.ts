@@ -5,7 +5,7 @@
  * across. A mile is 5,280 feet (owner, 2026-11-27), so the ten Mega Tiles across a Provincial Tile
  * fall 280 feet short of it; a journey's time across miles is the Travel Pace table's.
  */
-import type { Scale, ScaleId } from '../models/scale.ts'
+import type { Scale, ScaleId } from '../types/scale.ts'
 
 /** How many tiles of the scale below a tile is across. */
 export const TILES_ACROSS = 10

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import {
   FARTHEST, FIRST_PERSON_WITHIN, GAZE_LIMIT, SHALLOWEST, START, STEEPEST, facing, isFirstPerson, pan, pose, recenter, turn, zoom,
 } from './view.ts'
-import { type Frame, type View } from '../models/view.ts'
+import { type Frame, type View } from '../types/view.ts'
 
 const QUARTER_TURN = Math.PI / 2
 const MORE_THAN_ENOUGH_STEPS = 200

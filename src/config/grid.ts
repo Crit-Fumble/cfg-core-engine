@@ -1,4 +1,4 @@
-import type { Facing, Vec } from '../models/grid.ts'
+import type { Facing, Vec } from '../types/grid.ts'
 
 /** The eight squares beside a square: the four sides first, then the four corners. */
 export const NEIGHBORS: readonly Vec[] = [

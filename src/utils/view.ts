@@ -6,10 +6,10 @@
  * Pure arithmetic, with no three.js and no DOM: view-controls.ts turns input into these calls
  * and puts the camera where `pose` says. One unit is one cell; x runs east, z south, y up.
  */
-import { FACING_NAMES } from '../constants/grid.ts'
+import { FACING_NAMES } from '../config/grid.ts'
 import { facingNear } from './facing.ts'
-import type { CompassPoint } from '../models/grid.ts'
-import type { Frame, Point, View } from '../models/view.ts'
+import type { CompassPoint } from '../types/grid.ts'
+import type { Frame, Point, View } from '../types/view.ts'
 
 const DEGREES = Math.PI / 180
 const FULL_TURN = 2 * Math.PI

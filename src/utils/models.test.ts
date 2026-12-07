@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { MODEL_MOST_BYTES, MODEL_MOST_TRIANGLES } from '../constants/files.ts'
+import { MODEL_MOST_BYTES, MODEL_MOST_TRIANGLES } from '../config/files.ts'
 import { isModelSource, modelRefusal, tileSourceName } from './models.ts'
 
 /** A glTF 2 binary holding `json` as its JSON chunk, padded to four bytes as the format has it, and `extra` bytes after. */

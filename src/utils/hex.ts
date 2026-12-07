@@ -3,7 +3,7 @@
  * drawing grows southward. A hex's size is given flat side to flat side, which for these hexes is
  * west to east.
  */
-import type { Hex } from '../models/space.ts'
+import type { Hex } from '../types/space.ts'
 
 /** The six neighbors' offsets, from the east one round counterclockwise. */
 const HEX_DIRECTIONS: readonly Hex[] = [

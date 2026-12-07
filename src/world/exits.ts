@@ -7,9 +7,9 @@
  * of a Super Tile its own scene holds on another level leads nowhere: it is air above the ground
  * and stone below. A scene that is not of 5-foot squares stands off that layout: only its edge ways lead off it.
  */
-import { NEIGHBORS } from '../constants/grid.ts'
-import type { Vec } from '../models/grid.ts'
-import type { GameMap, Within } from '../models/map.ts'
+import { NEIGHBORS } from '../config/grid.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap, Within } from '../types/map.ts'
 import { key } from '../utils/grid.ts'
 import { hexKey } from '../utils/hex.ts'
 import { floorOf, isOpen, mapSize, placedAt, sceneKey } from '../utils/map.ts'

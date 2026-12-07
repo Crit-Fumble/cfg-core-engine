@@ -2,18 +2,18 @@
  * The shape check for what a client sends on /ws. The message types live in models/protocol.ts;
  * the schema here must accept exactly those.
  */
-import { CHOSEN_ACTIONS } from '../models/movement.ts'
-import { TEMPLATE_KINDS } from '../models/templates.ts'
+import { CHOSEN_ACTIONS } from '../types/movement.ts'
+import { TEMPLATE_KINDS } from '../types/templates.ts'
 import { z } from 'zod'
 import { isFacing } from '../utils/facing.ts'
-import type { Facing } from '../models/grid.ts'
-import { ROLL_MODES } from '../constants/chat.ts'
-import { EVENT_LIMITS, FLAG_SHAPE, MOST_VARIABLE } from '../constants/events.ts'
-import { SAY_MAX } from '../constants/protocol.ts'
-import type { ClientMessage } from '../models/protocol.ts'
-import { MODES } from '../constants/modes.ts'
-import { ROLES } from '../constants/roles.ts'
-import { MOST_LEVELS, TALLEST_LEVEL_FEET } from '../constants/space.ts'
+import type { Facing } from '../types/grid.ts'
+import { ROLL_MODES } from '../config/chat.ts'
+import { EVENT_LIMITS, FLAG_SHAPE, MOST_VARIABLE } from '../config/events.ts'
+import { SAY_MAX } from '../config/protocol.ts'
+import type { ClientMessage } from '../types/protocol.ts'
+import { MODES } from '../config/modes.ts'
+import { ROLES } from '../config/roles.ts'
+import { MOST_LEVELS, TALLEST_LEVEL_FEET } from '../config/space.ts'
 import { TABLE_ID_SHAPE } from '../utils/table-ids.ts'
 import { DRAW_MODES, MOST_MOVED } from '../utils/cards.ts'
 

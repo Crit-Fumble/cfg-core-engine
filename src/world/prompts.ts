@@ -12,8 +12,8 @@
  * verb (a turn starting, a hazard, a rest), nobody is asked: a choice is made only if its player said to
  * make it every time.
  */
-import type { ServerMessage } from '../models/protocol.ts'
-import type { GameSystem } from '../system.ts'
+import type { ServerMessage } from '../types/protocol.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import type { Place } from './places.ts'
 import type { Fighter } from './verbs.ts'

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { FACING_NAMES } from '../constants/grid.ts'
+import { FACING_NAMES } from '../config/grid.ts'
 import { facingNear, facingOfStep, headingOf, isFacing, stepOf, turned } from './facing.ts'
 
 const QUARTER_TURN = Math.PI / 2

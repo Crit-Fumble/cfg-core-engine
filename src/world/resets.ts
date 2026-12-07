@@ -5,7 +5,7 @@
  * every creature and thing on it, a fight there ending; a copy nobody is in goes from play. A world's reset does so for
  * every scene and copy of it, and forgets its flags and variables. What characters explored, and the characters, stay.
  */
-import type { GridRules } from '../models/system.ts'
+import type { GridRules } from '../types/system.ts'
 import { copyOfScene, copySceneId, terrainOf } from '../utils/map.ts'
 import type { Creatures } from './creatures.ts'
 import type { Events } from './events.ts'

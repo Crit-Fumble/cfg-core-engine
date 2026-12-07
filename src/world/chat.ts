@@ -18,9 +18,9 @@
  * A player may say or try something only so often (improvised.ts asks too).
  */
 import { randomUUID } from 'node:crypto'
-import type { RollMode } from '../constants/chat.ts'
-import { SAY_MAX } from '../constants/protocol.ts'
-import type { RollView, ServerMessage } from '../models/protocol.ts'
+import type { RollMode } from '../config/chat.ts'
+import { SAY_MAX } from '../config/protocol.ts'
+import type { RollView, ServerMessage } from '../types/protocol.ts'
 import { parseChat } from '../utils/chat-commands.ts'
 import { directs } from '../utils/roles.ts'
 import { parseSafeHtml, textOf } from '../utils/safe-html.ts'

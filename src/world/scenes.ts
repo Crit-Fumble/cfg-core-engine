@@ -5,12 +5,12 @@
  * goes from one to another. An instanced scene (owner, 2026-11-29) is played in copies, one for each party and each
  * solo player, each a scene of its own (utils/map.ts copySceneId), made as the first of them comes and kept.
  */
-import type { Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
-import { ENGINE_SETTINGS } from '../constants/settings.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
+import { ENGINE_SETTINGS } from '../config/settings.ts'
 import { baseScene, copyOfScene, copySceneId, floorKey, floorOf, isOpen, sceneKey, terrainOf } from '../utils/map.ts'
 import { settingsOf } from '../utils/settings.ts'
-import type { GameSystem } from '../system.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import type { WorldContent } from './content.ts'
 import type { Creatures } from './creatures.ts'
 import { exitsOf, superTileIndex } from './exits.ts'

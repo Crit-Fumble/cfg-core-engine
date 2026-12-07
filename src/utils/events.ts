@@ -1,5 +1,5 @@
 /** The shape of events (models/events.ts), as plain functions. */
-import type { EventCommand, GameEvent } from '../models/events.ts'
+import type { EventCommand, GameEvent } from '../types/events.ts'
 
 /** The commands that hold lists under them, as branches do. */
 export const BRANCHING: readonly EventCommand['do'][] = ['if', 'check', 'save', 'ask-gm']

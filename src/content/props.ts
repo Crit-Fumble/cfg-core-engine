@@ -7,13 +7,13 @@
  * model of its own as its texture's source, as a Foundry token keeps its image. What an Actor says a prop does is checked as
  * a scene file's props are, so an Actor never brings in an interaction or an event a file could not hold.
  */
-import type { WorldDocument } from '../models/documents.ts'
-import type { GameEvent } from '../models/events.ts'
-import { SURFACE_KEYS, type Interaction, type Thing, type Tile, type TokenFile } from '../models/map.ts'
+import type { WorldDocument } from '../types/documents.ts'
+import type { GameEvent } from '../types/events.ts'
+import { SURFACE_KEYS, type Interaction, type Thing, type Tile, type TokenFile } from '../types/map.ts'
 import { actorSource } from '../utils/actors.ts'
-import type { SheetView } from '../models/creation.ts'
+import type { SheetView } from '../types/creation.ts'
 import { PROP_TYPE, PROPS_PACK, propFlags, propLook, propTile } from '../utils/props.ts'
-import type { DocumentPack } from '../system.ts'
+import type { DocumentPack } from '../types/system/system.ts'
 import { stableId } from '../utils/ids.ts'
 import { eventsShape, interactionsShape } from './schemas.ts'
 

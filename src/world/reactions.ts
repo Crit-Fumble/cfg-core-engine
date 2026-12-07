@@ -9,10 +9,10 @@
  * the encounter's order, as though just before the step: one
  * an Opportunity Attack drops is back in the square it left.
  */
-import type { Vec } from '../models/grid.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import type { Vec } from '../types/grid.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { shapeOf, squaresApart, takenOn } from '../utils/footprint.ts'
-import type { Aimed, GameSystem, Logged } from '../system.ts'
+import type { Aimed, GameSystem, Logged } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import { foes, type Present } from './encounters.ts'
 import { seer } from './tactics.ts'

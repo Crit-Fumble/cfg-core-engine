@@ -4,7 +4,7 @@
  * who asks for reduced motion sees it stand still, facing them.
  */
 import { CircleGeometry, DirectionalLight, Group, HemisphereLight, Mesh, MeshLambertMaterial } from 'three'
-import type { Look } from '../models/creation.ts'
+import type { Look } from '../types/creation.ts'
 import { loadArt, type Art, type Character } from './art.ts'
 import { createRenderHost, type Stage, type StageScene, type Unsupported } from './render-host.ts'
 

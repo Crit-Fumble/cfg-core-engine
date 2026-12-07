@@ -7,7 +7,7 @@
  * of the party stepping onto another rejoins them, the split merged into the other and gone. A rider's mount goes inside the
  * token with it, listed on the group's sheet (owner, 2026-11-30).
  */
-import type { ServerMessage } from '../models/protocol.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { same } from '../utils/grid.ts'
 import type { Groups } from './groups.ts'
 import { heightView, playerView, type Player } from './places.ts'

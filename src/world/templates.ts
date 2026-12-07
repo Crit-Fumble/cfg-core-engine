@@ -5,9 +5,9 @@
  * is told its templates as they change and as they come to it; its table keeps them. An area verb is
  * aimed at the newest template its taker's player placed on the level (fights.ts).
  */
-import type { Vec } from '../models/grid.ts'
-import type { ServerMessage } from '../models/protocol.ts'
-import type { MeasuredTemplate, TemplatePlaced } from '../models/templates.ts'
+import type { Vec } from '../types/grid.ts'
+import type { ServerMessage } from '../types/protocol.ts'
+import type { MeasuredTemplate, TemplatePlaced } from '../types/templates.ts'
 import { floorKey, mapSize, sceneKey } from '../utils/map.ts'
 import { directs } from '../utils/roles.ts'
 import { FEET_PER_SQUARE } from '../utils/templates.ts'

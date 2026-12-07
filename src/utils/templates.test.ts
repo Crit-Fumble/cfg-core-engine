@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { MeasuredTemplate } from '../models/templates.ts'
+import type { MeasuredTemplate } from '../types/templates.ts'
 import { templateSquares } from './templates.ts'
 
 const template = (more: Partial<MeasuredTemplate>): MeasuredTemplate => ({

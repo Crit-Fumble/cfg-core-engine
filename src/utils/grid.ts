@@ -3,7 +3,7 @@
  * and the nearest free cell; a hex grid's steps are cells.ts's.
  */
 import { cellsBeside } from './cells.ts'
-import type { Reached, Terrain, Vec } from '../models/grid.ts'
+import type { Reached, Terrain, Vec } from '../types/grid.ts'
 
 export const key = (v: Vec): string => `${v.x},${v.y}`
 export const same = (a: Vec, b: Vec): boolean => a.x === b.x && a.y === b.y

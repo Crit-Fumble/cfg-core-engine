@@ -5,7 +5,7 @@
  * it marked drawn, and a copy of it, by the same id, goes where it was dealt; passed on from a hand or a pile, it leaves.
  * The preset deck is Kenney's Playing Cards Pack (CC0, PlayTable's browser/public/kenney/playing-cards/).
  */
-import type { WorldDocument } from '../models/documents.ts'
+import type { WorldDocument } from '../types/documents.ts'
 import { isFileLink } from './files.ts'
 
 export type CardFace = { name?: string; img?: string | null; text?: string }

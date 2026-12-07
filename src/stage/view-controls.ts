@@ -26,7 +26,7 @@
 import { keyIsSpokenFor } from '../dom/keys.ts'
 import type { Stage } from './render-host.ts'
 import { START, isFirstPerson, pan, pose, recenter, turn, zoom } from '../utils/view.ts'
-import { type Area, type Frame, type Ground, type View } from '../models/view.ts'
+import { type Area, type Frame, type Ground, type View } from '../types/view.ts'
 
 export type ViewControls = {
   zoomIn(): void

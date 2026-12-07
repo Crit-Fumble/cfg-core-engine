@@ -5,11 +5,11 @@
  * in `delta` stand over its Actor's; and a token with no Actor to read keeps its kind and stat block itself. What a
  * creature holds that its Actor does not, and only that, is written back on the token.
  */
-import type { TokenStyle } from '../models/token.ts'
-import type { CreatureDef } from '../models/creature.ts'
-import type { WorldDocument } from '../models/documents.ts'
-import type { TokenFile } from '../models/map.ts'
-import type { OwnSpeeds } from '../models/movement.ts'
+import type { TokenStyle } from '../types/token.ts'
+import type { CreatureDef } from '../types/creature.ts'
+import type { WorldDocument } from '../types/documents.ts'
+import type { TokenFile } from '../types/map.ts'
+import type { OwnSpeeds } from '../types/movement.ts'
 import { actorKind, actorMovement, actorSource, actorStatBlock, DISPOSITION_NUMBER, dispositionOf, movementOf } from '../utils/actors.ts'
 import { facingOfRotation, rotationOfFacing } from '../utils/light.ts'
 

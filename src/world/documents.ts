@@ -2,7 +2,7 @@
  * Where a world's documents are kept, as Foundry keeps a world's Actors and Folders: the world's Group actors among them
  * (groups.ts). A game keeps them where it likes (PlayTable in files); with nowhere given, they are kept in memory alone.
  */
-import type { Collection, Folder, WorldDocument } from '../models/documents.ts'
+import type { Collection, Folder, WorldDocument } from '../types/documents.ts'
 
 /** A world's documents of a collection, or its folders. */
 export type Kept = Collection | 'folders'

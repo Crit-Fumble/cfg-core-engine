@@ -9,19 +9,19 @@
  * Those who may change it may also choose to ride hard where the game system has it (5e: Travel Pace, mounted), which goes while
  * every member there rides a mount fresh enough (mounts.ts), and stops of itself once a mount tires (owner, 2026-11-30).
  */
-import { OWNERSHIP } from '../constants/documents.ts'
-import type { WorldDocument } from '../models/documents.ts'
-import type { Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
+import { OWNERSHIP } from '../config/documents.ts'
+import type { WorldDocument } from '../types/documents.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
 import { travelAt } from '../utils/map.ts'
 import { travelMiles } from '../utils/scale.ts'
-import type { PartyRole } from '../models/role.ts'
-import type { ServerMessage } from '../models/protocol.ts'
-import type { GroupDocument, TravelView } from '../models/travel.ts'
+import type { PartyRole } from '../types/role.ts'
+import type { ServerMessage } from '../types/protocol.ts'
+import type { GroupDocument, TravelView } from '../types/travel.ts'
 import { directs } from '../utils/roles.ts'
 import { newId } from '../utils/ids.ts'
 import type { DocumentStore } from './documents.ts'
-import type { GameSystem } from '../system.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import type { Player } from './places.ts'
 
 /** The party roles that own its Group actor, as those that run its sessions; its other members observe it. */

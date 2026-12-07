@@ -21,8 +21,8 @@
  * hazard's hours go on counting though one steps out and back, or the table closes and opens again.
  */
 import { cellsOf, type Space } from '../utils/footprint.ts'
-import type { GameMap, Region, Thing } from '../models/map.ts'
-import type { HazardAt } from '../system.ts'
+import type { GameMap, Region, Thing } from '../types/map.ts'
+import type { HazardAt } from '../types/system/system.ts'
 import type { Events, Holder } from './events.ts'
 import type { Place, Player } from './places.ts'
 import type { Scenes } from './scenes.ts'

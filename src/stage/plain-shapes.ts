@@ -7,10 +7,10 @@ import {
   BoxGeometry, BufferGeometry, CanvasTexture, Color, CylinderGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial,
   RepeatWrapping, RingGeometry, SRGBColorSpace, type Material,
 } from 'three'
-import type { Vec } from '../models/grid.ts'
-import { SQUARE_PLACES } from '../constants/map.ts'
+import type { Vec } from '../types/grid.ts'
+import { SQUARE_PLACES } from '../config/map.ts'
 import { cellOf, mapSize, placedAt } from '../utils/map.ts'
-import type { GameMap, Way } from '../models/map.ts'
+import type { GameMap, Way } from '../types/map.ts'
 import type { DrawnMap } from './art.ts'
 import { cellPoint } from './cells.ts'
 

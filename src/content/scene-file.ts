@@ -6,17 +6,17 @@
  * A scene file's legend names catalog tiles: one id, or a list from the ground up, where an item
  * may be `{ "tile": id, "turn": 90 }` to turn it. The scene as served carries the tiles it uses.
  */
-import { ITEM_TILE } from '../constants/map.ts'
-import { SCALES, TILES_ACROSS } from '../constants/scale.ts'
+import { ITEM_TILE } from '../config/map.ts'
+import { SCALES, TILES_ACROSS } from '../config/scale.ts'
 import { gridOf } from '../utils/scale.ts'
-import { GROUND_LEVEL, LEVEL_FEET, OUTSIDE_SCENE } from '../constants/space.ts'
-import type { CreatureDef } from '../models/creature.ts'
+import { GROUND_LEVEL, LEVEL_FEET, OUTSIDE_SCENE } from '../config/space.ts'
+import type { CreatureDef } from '../types/creature.ts'
 import type {
   Floor, GameMap, LightFile, MapFile, Placed, PlacedLight, PlacedSound, Region, RegionFile, SceneTile, SoundFile, Spot, Thing, Tile, TileFile,
   TokenFile,
-} from '../models/map.ts'
-import type { Hex } from '../models/space.ts'
-import type { OptionField, Options } from '../models/system.ts'
+} from '../types/map.ts'
+import type { Hex } from '../types/space.ts'
+import type { OptionField, Options } from '../types/system.ts'
 import { commandsOf } from '../utils/events.ts'
 import { sameHex } from '../utils/hex.ts'
 import { floorOf, isOpen, mapSize, nearestOpenCell, placedAt } from '../utils/map.ts'

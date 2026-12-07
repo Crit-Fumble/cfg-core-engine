@@ -5,12 +5,12 @@
  * ground and grid lines drawn over the cells that are drawn.
  */
 import { BufferGeometry, Float32BufferAttribute } from 'three'
-import type { Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
-import type { SceneGrid } from '../models/scale.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
+import type { SceneGrid } from '../types/scale.ts'
 import { floorAt, heightStep } from '../utils/height.ts'
 import { chasmAt, drawnAt, mapSize } from '../utils/map.ts'
-import type { Ground } from '../models/view.ts'
+import type { Ground } from '../types/view.ts'
 
 /** How far apart rows of hexes lie, a hex being a unit across. */
 export const HEX_ROW = Math.sqrt(3) / 2

@@ -3,7 +3,7 @@
  * A facing is one of the eight ways a character can face or step, counted in eighth-turns
  * clockwise from north: 0 is north, 2 east, 4 south, 6 west.
  */
-import type { FACING_NAMES } from '../constants/grid.ts'
+import type { FACING_NAMES } from '../config/grid.ts'
 
 export type Vec = { x: number; y: number }
 

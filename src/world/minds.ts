@@ -5,14 +5,14 @@
  * encounter walks only on its turns (turns.ts), toward where its events send it. Nothing here knows a rule of any game system.
  */
 import { cellsOf, centerOf, shapeOf, spaceCost, squaresApart, terrainFor, type Space } from '../utils/footprint.ts'
-import { HEARING_SQUARES, KEEP_AWAY_SQUARES } from '../constants/creatures.ts'
-import type { Disposition } from '../models/disposition.ts'
-import type { Vec } from '../models/grid.ts'
+import { HEARING_SQUARES, KEEP_AWAY_SQUARES } from '../config/creatures.ts'
+import type { Disposition } from '../types/disposition.ts'
+import type { Vec } from '../types/grid.ts'
 import { facingNear } from '../utils/facing.ts'
 import { facingOfCellStep } from '../utils/cells.ts'
 import { same } from '../utils/grid.ts'
 import { avoidingChasms, entryCost, isCrowded } from '../utils/map.ts'
-import type { Logged } from '../system.ts'
+import type { Logged } from '../types/system/system.ts'
 import { arrived, nextMove, type Heading } from './behavior.ts'
 import type { CreatureHost } from './creatures.ts'
 import type { Driving } from './driving.ts'

@@ -2,8 +2,8 @@
  * What a measured template covers (models/templates.ts): the squares whose middles lie in its shape, as
  * Foundry highlights a template's grid spaces, on a level of the given size, in squares of 5 feet.
  */
-import type { Vec } from '../models/grid.ts'
-import type { MeasuredTemplate } from '../models/templates.ts'
+import type { Vec } from '../types/grid.ts'
+import type { MeasuredTemplate } from '../types/templates.ts'
 
 /** A cone's opening, in degrees, as wide at its end as it is long (Foundry's 5e default). */
 const CONE_DEGREES = 53.13

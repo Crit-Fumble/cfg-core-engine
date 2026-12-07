@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { OptionField } from '../models/system.ts'
+import type { OptionField } from '../types/system.ts'
 import { checkOptions, defaultOptions, describeOptions } from './options.ts'
 
 const FIELDS: OptionField[] = [

@@ -1,6 +1,6 @@
 /** FoundryVTT's rules for roles (constants/roles.ts). */
-import { ROLE_LEVEL } from '../constants/roles.ts'
-import type { Role } from '../models/role.ts'
+import { ROLE_LEVEL } from '../config/roles.ts'
+import type { Role } from '../types/role.ts'
 
 /**
  * Foundry's `isGM`: an Assistant GM or a Game Master. In the room they direct the scene, and have

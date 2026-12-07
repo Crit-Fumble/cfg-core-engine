@@ -4,10 +4,10 @@
  * any other a monster), its Speeds, and the stat block the rules play it by; and Foundry's token dispositions, which a
  * token keeps as numbers. Plain functions, for the server reading a scene's tokens and the browser placing one.
  */
-import type { CreatureKind } from '../models/creature.ts'
-import type { Disposition } from '../models/disposition.ts'
-import type { WorldDocument } from '../models/documents.ts'
-import type { OwnSpeeds } from '../models/movement.ts'
+import type { CreatureKind } from '../types/creature.ts'
+import type { Disposition } from '../types/disposition.ts'
+import type { WorldDocument } from '../types/documents.ts'
+import type { OwnSpeeds } from '../types/movement.ts'
 
 type Bag = Record<string, unknown>
 const bag = (value: unknown): Bag => (value && typeof value === 'object' && !Array.isArray(value) ? (value as Bag) : {})

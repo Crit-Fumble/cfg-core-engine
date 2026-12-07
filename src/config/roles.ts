@@ -3,7 +3,7 @@
  * rules for changing them (v13, CONST.USER_ROLES and common/documents/user.mjs), so a member who
  * knows one knows the other.
  */
-import type { Role } from '../models/role.ts'
+import type { Role } from '../types/role.ts'
 
 export const ROLES = ['player', 'trusted', 'assistant', 'gamemaster'] as const
 

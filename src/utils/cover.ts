@@ -7,8 +7,8 @@
  * looks from wherever in the squares it takes up sees best: their middle or any corner, as the least of those. The squares
  * at either end never cut a line off.
  */
-import type { Vec } from '../models/grid.ts'
-import type { GameMap } from '../models/map.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap } from '../types/map.ts'
 import { acrossOf, cellsOf, centerOf, covers, downOf, overlaps, type Space } from './footprint.ts'
 import { blocksSight } from './sight.ts'
 

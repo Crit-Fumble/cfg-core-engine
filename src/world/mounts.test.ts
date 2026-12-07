@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { CreatureDef } from '../models/creature.ts'
+import type { CreatureDef } from '../types/creature.ts'
 import { testMap } from '../testing/maps.ts'
 import { TURN_STEP_MS } from './turns.ts'
 import { ofType } from '../testing/system.ts'

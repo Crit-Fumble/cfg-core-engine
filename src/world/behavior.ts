@@ -8,7 +8,7 @@
 import { cellsBeside } from '../utils/cells.ts'
 import { key, squares } from '../utils/grid.ts'
 import { squaresApart, type Space } from '../utils/footprint.ts'
-import type { Terrain, Vec } from '../models/grid.ts'
+import type { Terrain, Vec } from '../types/grid.ts'
 
 /**
  * Where a creature is going: up to a square, its north-west square onto it, or toward or away from another, `around` the

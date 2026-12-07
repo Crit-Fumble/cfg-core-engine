@@ -21,14 +21,14 @@
  * ends once the one holding it is no longer beside it, or can no longer act.
  * What a fighter may do with things beside it is offered with its verbs (things.ts).
  */
-import { SETTING } from '../constants/settings.ts'
-import type { Vec } from '../models/grid.ts'
-import type { MovementAction } from '../models/movement.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import { SETTING } from '../config/settings.ts'
+import type { Vec } from '../types/grid.ts'
+import type { MovementAction } from '../types/movement.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { coverOf } from '../utils/cover.ts'
 import { awayFrom, covers, overlaps, squaresApart } from '../utils/footprint.ts'
 import { directs } from '../utils/roles.ts'
-import type { GameSystem, Logged, Outcome, Situation, Urged } from '../system.ts'
+import type { GameSystem, Logged, Outcome, Situation, Urged } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import type { Creatures } from './creatures.ts'
 import { allies, Encounters, foes, type Present } from './encounters.ts'

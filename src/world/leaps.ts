@@ -12,9 +12,9 @@
  * What a leap costs is the game system's: on its turn, off its turn's movement, and a cost it spends as well; in real time, the
  * time walking that far takes it. Nothing here knows a rule of any game system.
  */
-import type { Vec } from '../models/grid.ts'
-import type { JumpReach } from '../models/movement.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import type { Vec } from '../types/grid.ts'
+import type { JumpReach } from '../types/movement.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { cellsApart, facingOfCellStep } from '../utils/cells.ts'
 import { cellsOf } from '../utils/footprint.ts'
 import { same } from '../utils/grid.ts'
@@ -22,7 +22,7 @@ import { ceilingOf, heightStep, holds, wayInto, type Paces } from '../utils/heig
 import { firstObstacle, gapAt, leapOver, leapsOn } from '../utils/leap.ts'
 import { entryCost } from '../utils/map.ts'
 import { cellFeet } from '../utils/scale.ts'
-import type { GameSystem, Logged } from '../system.ts'
+import type { GameSystem, Logged } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import type { Leaping } from './behavior.ts'
 import type { Body, Place } from './places.ts'

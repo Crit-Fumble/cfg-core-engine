@@ -15,11 +15,11 @@
  */
 import type { Cover } from '../utils/cover.ts'
 import { centerOf, shapeOf, squaresApart, type Space } from '../utils/footprint.ts'
-import type { Verb } from '../models/actions.ts'
-import type { Side } from '../models/encounter.ts'
-import type { Vec } from '../models/grid.ts'
-import type { ServerMessage } from '../models/protocol.ts'
-import type { Aimed, GameSystem, Logged, Outcome, Situation } from '../system.ts'
+import type { Verb } from '../types/actions.ts'
+import type { Side } from '../types/encounter.ts'
+import type { Vec } from '../types/grid.ts'
+import type { ServerMessage } from '../types/protocol.ts'
+import type { Aimed, GameSystem, Logged, Outcome, Situation } from '../types/system/system.ts'
 import type { Rng } from '../utils/dice.ts'
 import { chosenVerb, optionVerbs } from '../utils/verbs.ts'
 

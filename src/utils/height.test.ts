@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { GameMap } from '../models/map.ts'
+import type { GameMap } from '../types/map.ts'
 import {
   ceilingOf, climbableAt, floorAt, heightStep, holds, isOpenAir, liquidDepth, paidWay, reach, soilDepth, wayInto, waysFrom,
 } from './height.ts'

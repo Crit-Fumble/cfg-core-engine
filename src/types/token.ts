@@ -4,7 +4,7 @@
  * (`ring`): whether it is drawn, its ring's and its background's colors, and the picture's scale inside it. With the ring
  * off, the picture stands as it is, cut out against nothing.
  */
-import { SPRITE_PICTURE } from '../constants/sprites.ts'
+import { SPRITE_PICTURE } from '../config/sprites.ts'
 
 export type TokenStyle = {
   scale?: number

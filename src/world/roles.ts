@@ -5,7 +5,7 @@
  * what `given` starts them with, and `kept` is told each change, for a server that keeps them across restarts.
  */
 import { mayGrant } from '../utils/roles.ts'
-import type { Role, Who } from '../models/role.ts'
+import type { Role, Who } from '../types/role.ts'
 
 /** The roles given, by world and member id. */
 export type GivenRoles = Record<string, Record<string, Role>>

@@ -7,13 +7,13 @@
  * table keeps what became of it (kept.ts), and a map saved again keeps it too, by the things' ids: its tile, a thing play
  * put down where the map had none, and what a thing holds (owner, 2026-11-29; loot.ts).
  */
-import type { Verb } from '../models/actions.ts'
-import type { HeldItem, Interaction, InteractionKind, Thing } from '../models/map.ts'
-import type { ServerMessage, ThingChange } from '../models/protocol.ts'
-import type { GridRules } from '../models/system.ts'
+import type { Verb } from '../types/actions.ts'
+import type { HeldItem, Interaction, InteractionKind, Thing } from '../types/map.ts'
+import type { ServerMessage, ThingChange } from '../types/protocol.ts'
+import type { GridRules } from '../types/system.ts'
 import { squaresApart, type Space } from '../utils/footprint.ts'
 import { cellOf, floorKey, terrainOf, thingName, thingsChanged } from '../utils/map.ts'
-import type { GameSystem } from '../system.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import type { Loot } from './loot.ts'
 import type { Place } from './places.ts'
 

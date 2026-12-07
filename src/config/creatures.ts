@@ -1,5 +1,5 @@
-import type { CreatureKind } from '../models/creature.ts'
-import type { Disposition } from '../models/disposition.ts'
+import type { CreatureKind } from '../types/creature.ts'
+import type { Disposition } from '../types/disposition.ts'
 
 export const CREATURE_KINDS = ['npc', 'animal', 'monster'] as const
 export const CREATURE_KIND_LABEL: Readonly<Record<CreatureKind, string>> = { npc: 'NPC', animal: 'Animal', monster: 'Monster' }

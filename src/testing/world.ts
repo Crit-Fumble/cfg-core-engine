@@ -4,11 +4,11 @@
  * world.test.ts plays in a small room, creatures.test.ts in a hall with creatures in it.
  */
 import assert from 'node:assert/strict'
-import type { Facing } from '../models/grid.ts'
-import type { EventCommand, EventCondition, EventTrigger, GameEvent } from '../models/events.ts'
-import type { GameMap } from '../models/map.ts'
-import type { PartyRole, Role } from '../models/role.ts'
-import type { ClientMessage } from '../models/protocol.ts'
+import type { Facing } from '../types/grid.ts'
+import type { EventCommand, EventCondition, EventTrigger, GameEvent } from '../types/events.ts'
+import type { GameMap } from '../types/map.ts'
+import type { PartyRole, Role } from '../types/role.ts'
+import type { ClientMessage } from '../types/protocol.ts'
 import { testMap } from './maps.ts'
 import { sceneKey } from '../utils/map.ts'
 import type { WorldContent } from '../world/content.ts'

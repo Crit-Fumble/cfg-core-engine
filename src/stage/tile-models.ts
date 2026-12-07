@@ -6,7 +6,7 @@
  */
 import type { Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { MODEL_MOST_BYTES } from '../constants/files.ts'
+import { MODEL_MOST_BYTES } from '../config/files.ts'
 import { MODEL_TOO_LARGE, isCatalogModel, modelRefusal } from '../utils/models.ts'
 import { appUrl } from '../dom/url.ts'
 

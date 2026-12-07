@@ -4,7 +4,7 @@
  * selects or names it, its id the verb's and the option's joined: "influence/persuasion", read as
  * "Influence: Persuasion".
  */
-import type { Verb } from '../models/actions.ts'
+import type { Verb } from '../types/actions.ts'
 
 /** The id a verb is taken by with one of its options. */
 const optionId = (verb: string, option: string): string => `${verb}/${option}`

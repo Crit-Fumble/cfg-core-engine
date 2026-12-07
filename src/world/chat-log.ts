@@ -9,9 +9,9 @@
  * Foundry's users are, so a member who comes back finds what was whispered to them; what is whispered
  * to those who direct a scene reaches whoever directs one when they look, as Foundry's GM whispers do.
  */
-import { CHAT_KEPT } from '../constants/chat.ts'
-import type { ChatStyle, ChatView } from '../models/chat.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import { CHAT_KEPT } from '../config/chat.ts'
+import type { ChatStyle, ChatView } from '../types/chat.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
 import type { KeptChat } from './kept.ts'
 import { roleIn, type Player } from './places.ts'

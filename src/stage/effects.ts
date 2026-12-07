@@ -5,7 +5,7 @@
  * as they go. One who prefers less motion sees each as a short glow that does not move.
  */
 import { AdditiveBlending, BufferGeometry, Float32BufferAttribute, Points, PointsMaterial, type Object3D } from 'three'
-import type { VisualEffect } from '../models/events.ts'
+import type { VisualEffect } from '../types/events.ts'
 
 type Look = { color: number; count: number; size: number; rise: number; spread: number; ms: number }
 

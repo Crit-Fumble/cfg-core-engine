@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { ChatView } from '../models/chat.ts'
+import type { ChatView } from '../types/chat.ts'
 import { ofType, type Inbox } from '../testing/system.ts'
 import { testMap } from '../testing/maps.ts'
 import { GM, contentOf, makeWorld, ROOM } from '../testing/world.ts'

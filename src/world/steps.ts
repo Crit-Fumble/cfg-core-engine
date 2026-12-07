@@ -5,15 +5,15 @@
  * What a step may cross and what it costs are the game system's grid and movement rules; nothing
  * here knows a rule.
  */
-import type { Facing, Vec } from '../models/grid.ts'
-import type { MovementAction } from '../models/movement.ts'
-import type { ServerMessage } from '../models/protocol.ts'
+import type { Facing, Vec } from '../types/grid.ts'
+import type { MovementAction } from '../types/movement.ts'
+import type { ServerMessage } from '../types/protocol.ts'
 import { cellsApart } from '../utils/cells.ts'
 import { key, same } from '../utils/grid.ts'
 import { floorAt, heightStep, paidWay } from '../utils/height.ts'
 import { entryCost, isCrowded, isOpen, wayOn } from '../utils/map.ts'
 import { directs } from '../utils/roles.ts'
-import type { GameSystem } from '../system.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import { EARLY_STEP_MS, type Creatures } from './creatures.ts'
 import type { Fights } from './fights.ts'
 import type { Heights } from './heights.ts'

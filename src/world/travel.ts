@@ -5,14 +5,14 @@
  * to it. Everyone on the place it leaves sees it go, and everyone on the one it comes to sees it
  * arrive; by a way, it goes in both places' logs.
  */
-import type { Vec } from '../models/grid.ts'
-import type { GameMap, Way } from '../models/map.ts'
-import type { ServerMessage } from '../models/protocol.ts'
-import type { GridRules } from '../models/system.ts'
+import type { Vec } from '../types/grid.ts'
+import type { GameMap, Way } from '../types/map.ts'
+import type { ServerMessage } from '../types/protocol.ts'
+import type { GridRules } from '../types/system.ts'
 import { cellsApart } from '../utils/cells.ts'
 import { wayOn } from '../utils/map.ts'
 import { landingOf, wayName, type Landing } from '../utils/ways.ts'
-import type { Logged } from '../system.ts'
+import type { Logged } from '../types/system/system.ts'
 import type { Creatures } from './creatures.ts'
 import { landOn, playerView, type Place, type Player } from './places.ts'
 

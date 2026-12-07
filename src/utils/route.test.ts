@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { entryCost, terrainOf } from './map.ts'
-import type { GameMap } from '../models/map.ts'
+import type { GameMap } from '../types/map.ts'
 import { testMap } from '../testing/maps.ts'
 import { key, squares } from './grid.ts'
-import type { Vec } from '../models/grid.ts'
+import type { Vec } from '../types/grid.ts'
 import { TEST_GRID } from '../testing/rules.ts'
 import { FARTHEST_ROUTE, routeTo } from './route.ts'
 

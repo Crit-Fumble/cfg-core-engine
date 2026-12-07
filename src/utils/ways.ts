@@ -3,9 +3,9 @@
  * the level and the square a character arrives on, or why a way leads nowhere. Nothing here judges
  * whether the square is free: whoever moves the character finds room near it.
  */
-import { GROUND_LEVEL } from '../constants/space.ts'
-import type { Vec } from '../models/grid.ts'
-import type { Destination, GameMap, Side, Way } from '../models/map.ts'
+import { GROUND_LEVEL } from '../config/space.ts'
+import type { Vec } from '../types/grid.ts'
+import type { Destination, GameMap, Side, Way } from '../types/map.ts'
 
 /** What a way needs to know of a scene it may lead to. */
 type WaysScene = Pick<GameMap, 'world' | 'id' | 'name' | 'levels' | 'ways' | 'arrival'>

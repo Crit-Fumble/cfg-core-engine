@@ -19,9 +19,9 @@
  * is (sight.ts: four by four), so one a wall or a doorway cuts is seen in part, as Foundry's fog shows it
  * (owner, 2026-11-27), and one standing in it is seen.
  */
-import { NORTH } from '../constants/grid.ts'
-import type { Facing, Vec } from '../models/grid.ts'
-import type { GameMap, PlacedLight } from '../models/map.ts'
+import { NORTH } from '../config/grid.ts'
+import type { Facing, Vec } from '../types/grid.ts'
+import type { GameMap, PlacedLight } from '../types/map.ts'
 import { turned } from './facing.ts'
 import { hexesApart } from './cells.ts'
 import { acrossOf, centerOf, covers, downOf, shapeOf, squaresApart, type Space } from './footprint.ts'

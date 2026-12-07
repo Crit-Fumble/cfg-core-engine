@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { SETTING } from '../constants/settings.ts'
+import { SETTING } from '../config/settings.ts'
 import { testMap } from '../testing/maps.ts'
 import type { TableKept } from './kept.ts'
 import { TURN_STEP_MS } from './turns.ts'
