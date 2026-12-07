@@ -8,7 +8,7 @@
 import type { GridRules } from '../types/system/info.ts'
 import { copyOfScene, copySceneId, terrainOf } from '../utils/map.ts'
 import type { Creatures } from './creatures.ts'
-import type { Events } from './events.ts'
+import type { Events } from './events/events.ts'
 import type { Fights } from './fights.ts'
 import type { Place, Player } from './places.ts'
 import type { Scenes } from './scenes.ts'
@@ -78,7 +78,7 @@ export class Resets {
     const scenes = this.#host.scenes()
     const copies = scenes.copies(world).map(each => copySceneId(each.scene, each.copy))
     for (const scene of [...scenes.sceneIds(world), ...copies]) this.scene(world, scene)
-    this.#host.events().forgetWorld(world)
+    this.#host.events().flags.forgetWorld(world)
   }
 
   /** A level given its scene's map again, what play has left of its things put back over it. */

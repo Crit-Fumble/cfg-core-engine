@@ -54,7 +54,7 @@ import { Chat } from './chat.ts'
 import { ChatLog } from './chat-log.ts'
 import { Creatures } from './creatures.ts'
 import type { EventTrigger } from '../types/events.ts'
-import { Events, urgedBy } from './events.ts'
+import { Events, urgedBy } from './events/events.ts'
 import { Fights } from './fights.ts'
 import { Heights } from './heights.ts'
 import { ImprovisedActions } from './improvised.ts'
@@ -284,7 +284,7 @@ export class World {
     this.byHand = new ByHand({ system, fights: () => this.fights, player, send, paceOf })
     this.loot = new Loot({
       system, things: this.fights.things, present: place => this.fights.present(place), send,
-      locked: (place, thing) => this.events.selfFlag(thingHolderId(place.map, thing), 'locked'),
+      locked: (place, thing) => this.events.flags.selfFlag(thingHolderId(place.map, thing), 'locked'),
       carry: (fighter, item, count, said) => this.byHand.carry(fighter, item, count, said),
       offer: place => this.fights.present(place).forEach(each => this.fights.verbs.send(each.fighter)),
     })

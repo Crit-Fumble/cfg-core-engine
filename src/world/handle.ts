@@ -140,10 +140,10 @@ function handleNow<W extends World>(world: W, playerId: string, message: ClientM
       seats.rollIn(player, message.mode)
       break
     case 'flag':
-      events.setFlag(player.place.map.world, message.name, message.on)
+      events.flags.setFlag(player.place.map.world, message.name, message.on)
       break
     case 'variable':
-      events.setVariable(player.place.map.world, message.name, message.value)
+      events.flags.setVariable(player.place.map.world, message.name, message.value)
       break
     case 'call.answer': {
       const refused = events.answer(player, message.id, message.answer, message.text)

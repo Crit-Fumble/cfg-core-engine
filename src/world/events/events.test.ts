@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { EventCommand, GameEvent } from '../types/events.ts'
-import type { GameMap } from '../types/map/map.ts'
-import { testMap } from '../testing/maps.ts'
+import type { EventCommand, GameEvent } from '../../types/events.ts'
+import type { GameMap } from '../../types/map/map.ts'
+import { testMap } from '../../testing/maps.ts'
 import { Events, MOST_STEPS, type EventsHost } from './events.ts'
-import { ofType, type Inbox } from '../testing/system.ts'
-import { GM, contentOf, eventOf, makeWorld, ROUND_MS, SOUTH } from '../testing/world.ts'
+import { ofType, type Inbox } from '../../testing/system.ts'
+import { GM, contentOf, eventOf, makeWorld, ROUND_MS, SOUTH } from '../../testing/world.ts'
 
 const SENTRY = 'test/post/sentry'
 const RAT = 'test/yard/rat'
@@ -32,7 +32,7 @@ test('the highest page whose conditions hold is in force: a sentry halts a stran
   const ada = join('ada')
   world.tick()
   assert.deepEqual(said(ada.inbox), ['says, "Halt!"'])
-  assert.equal(world.events.flag('test', 'met-sentry'), true)
+  assert.equal(world.events.flags.flag('test', 'met-sentry'), true)
   world.tick()
   assert.equal(said(ada.inbox).length, 1, 'one still near is not greeted again')
   const bo = join('bo')
@@ -54,7 +54,7 @@ test('words heard set a page off; a variable counts, and a branch takes its firs
   ada.say({ t: 'say', text: 'nothing to see' })
   ada.say({ t: 'say', text: 'password?' })
   assert.deepEqual(said(ada.inbox), ['says, "What password?"', 'says, "Again? The password is Swordfish."'])
-  assert.equal(world.events.variable('test', 'asked'), 2)
+  assert.equal(world.events.flags.variable('test', 'asked'), 2)
 })
 
 test('a check the one who set it off makes, by the game system\'s rules, in the game log, picks the branch', () => {
@@ -101,10 +101,10 @@ test('a run does so many commands at once, and goes on as the next round ends', 
   const { world, join, wait } = post([eventOf('count', { on: 'hears', words: 'count' }, many)])
   const ada = join('ada')
   ada.say({ t: 'say', text: 'count' })
-  assert.equal(world.events.variable('test', 'n'), MOST_STEPS)
+  assert.equal(world.events.flags.variable('test', 'n'), MOST_STEPS)
   wait(ROUND_MS)
   world.tick()
-  assert.equal(world.events.variable('test', 'n'), MOST_STEPS + 10)
+  assert.equal(world.events.flags.variable('test', 'n'), MOST_STEPS + 10)
 })
 
 test('a creature\'s event starts a fight with the one who set it off, turning it hostile; one when it dies gives its last words', () => {
@@ -134,7 +134,7 @@ test('a table keeps its flags, variables and self flags, and a world made from i
     creatures: [],
   }
   const again = makeWorld(contentOf(map), {}, kept)
-  assert.deepEqual([again.world.events.flag('test', 'alarm'), again.world.events.variable('test', 'visits')], [true, 3])
+  assert.deepEqual([again.world.events.flags.flag('test', 'alarm'), again.world.events.flags.variable('test', 'visits')], [true, 3])
   assert.deepEqual(again.world.keep().events, kept.events)
 })
 
@@ -188,7 +188,8 @@ test('a region\'s each round is set off once for each character in it, by that o
   world.tick()
   wait(ROUND_MS)
   world.tick()
-  assert.deepEqual([world.events.variable('test', 'burned'), world.events.variable('test', 'gusts')], [2, 1], 'the region\'s twice, the scene\'s once')
+  const variables = ['burned', 'gusts'].map(name => world.events.flags.variable('test', name))
+  assert.deepEqual(variables, [2, 1], 'the region\'s twice, the scene\'s once')
   const burned = (inbox: Inbox, id: string) => ofType(inbox, 'log').filter(line => line.id === id && line.text === 'takes 1 Fire damage.').length
   assert.deepEqual([burned(ada.inbox, ada.id), burned(bea.inbox, bea.id)], [1, 1], 'each set it off for themselves')
 })
@@ -202,9 +203,9 @@ test('one who directs the scene sets the table\'s flags and variables by hand, a
   assert.deepEqual(ofType(gm.inbox, 'flags').at(-1)?.flags, { greeted: true }, 'told as an event sets one')
   gm.say({ t: 'variable', name: 'gold', value: 12 })
   gm.say({ t: 'flag', name: 'greeted', on: null })
-  assert.deepEqual([world.events.flag('test', 'greeted'), world.events.variable('test', 'gold')], [false, 12])
+  assert.deepEqual([world.events.flags.flag('test', 'greeted'), world.events.flags.variable('test', 'gold')], [false, 12])
   ada.say({ t: 'flag', name: 'greeted', on: true })
-  assert.equal(world.events.flag('test', 'greeted'), false, 'a player sets none')
+  assert.equal(world.events.flags.flag('test', 'greeted'), false, 'a player sets none')
   assert.equal(ofType(ada.inbox, 'flags').length, 0)
 })
 

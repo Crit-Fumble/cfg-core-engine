@@ -8,7 +8,7 @@
  *
  * Every run is bounded: it does so many commands, then goes on as the next round ends. Flags and
  * variables are its world's (owner, 2026-11-29), and each holder's self flags its own (a copy's holders their own), all kept with
- * play (kept.ts);
+ * play (kept.ts; flags.ts);
  * a run waiting its rounds lasts while the table is open.
  *
  * The Game Master has the final say while playing (owner, 2026-11-26). A run that asks them waits as a
@@ -19,17 +19,18 @@
  * one (it is not set off, and its runs wait), and reset a holder's, its self flags and runs gone.
  */
 import { randomUUID } from 'node:crypto'
-import type { Disposition } from '../types/disposition.ts'
-import type { SoundId } from '../types/sounds.ts'
-import type { Rng } from '../types/dice.ts'
-import { directs } from '../utils/roles.ts'
+import type { Disposition } from '../../types/disposition.ts'
+import type { SoundId } from '../../types/sounds.ts'
+import type { Rng } from '../../types/dice.ts'
+import { directs } from '../../utils/roles.ts'
 import type {
   CallAnswer, CallView, Comparison, EventCommand, EventCondition, EventControl, EventPage, EventTrigger, GameEvent, GmChoice, HolderEvents, KeptEvents,
   VisualEffect,
-} from '../types/events.ts'
-import type { Logged } from '../types/system/actions.ts'
-import type { GameSystem } from '../types/system/system.ts'
-import { roleIn, type Place, type Player } from './places.ts'
+} from '../../types/events.ts'
+import type { Logged } from '../../types/system/actions.ts'
+import type { GameSystem } from '../../types/system/system.ts'
+import { roleIn, type Place, type Player } from '../places.ts'
+import { Flags } from './flags.ts'
 
 /** The most commands a run does before it waits for the next round to go on. */
 export const MOST_STEPS = 50
@@ -104,10 +105,8 @@ const isDeed = (command: EventCommand): command is Deed =>
 
 export class Events {
   readonly #host: EventsHost
-  /** Each world's flags and variables, by the world's id, then the name. */
-  readonly #flags: Map<string, Map<string, boolean>>
-  readonly #variables: Map<string, Map<string, number>>
-  readonly #self: Map<string, Set<string>>
+  /** Each world's flags and variables, and each holder's self flags. */
+  readonly flags: Flags
   /** Runs waiting for a round, in the order they began. */
   #waiting: Run[] = []
   /** Rounds ended since the world was made. */
@@ -121,9 +120,7 @@ export class Events {
 
   constructor(host: EventsHost, kept?: KeptEvents) {
     this.#host = host
-    this.#flags = new Map(Object.entries(kept?.flags ?? {}).map(([world, flags]) => [world, new Map(Object.entries(flags))]))
-    this.#variables = new Map(Object.entries(kept?.variables ?? {}).map(([world, values]) => [world, new Map(Object.entries(values))]))
-    this.#self = new Map(Object.entries(kept?.self ?? {}).map(([id, flags]) => [id, new Set(flags)]))
+    this.flags = new Flags(host, kept)
     this.#held = new Set(kept?.held ?? [])
   }
 
@@ -239,7 +236,7 @@ export class Events {
   control(by: Player, holder: Holder, eventId: string | null, what: EventControl): string | null {
     if (!directs(roleIn(by, holder.place.map.world))) return 'Only one who directs its world runs, holds or resets its events.'
     if (what === 'reset') {
-      this.#self.delete(holder.id)
+      this.flags.forgetSelf(holder.id)
       this.#waiting = this.#waiting.filter(run => run.holder !== holder.id)
       for (const [id, call] of this.#calls) if (call.run.holder === holder.id) this.#calls.delete(id)
       for (const event of holder.events) {
@@ -262,11 +259,6 @@ export class Events {
     else this.#held.delete(key)
     this.#host.changed()
     return null
-  }
-
-  /** Whether a holder's self flag is set, as a page's condition reads it. */
-  selfFlag(id: string, flag: string): boolean {
-    return this.#self.get(id)?.has(flag) ?? false
   }
 
   /** A creature, a region or a scene, by its id, as its events know it; null for one gone. */
@@ -293,48 +285,9 @@ export class Events {
   /** What its table keeps of its events. */
   keep(): KeptEvents {
     return {
-      flags: byWorld(this.#flags), variables: byWorld(this.#variables),
-      self: Object.fromEntries([...this.#self].filter(([, flags]) => flags.size).map(([id, flags]) => [id, [...flags].sort()])),
+      ...this.flags.keep(),
       ...(this.#held.size ? { held: [...this.#held].sort() } : {}),
     }
-  }
-
-  /** Sets a flag of a world's on or off, or with null forgets it, as one who directs it does in Flags & Variables. */
-  setFlag(world: string, name: string, on: boolean | null): void {
-    const flags = this.#flags.get(world) ?? new Map<string, boolean>()
-    if (on === null) flags.delete(name)
-    else flags.set(name, on)
-    this.#flags.set(world, flags)
-    this.#host.flagsChanged()
-  }
-
-  /** Sets a variable of a world's, or with null forgets it. */
-  setVariable(world: string, name: string, value: number | null): void {
-    const values = this.#variables.get(world) ?? new Map<string, number>()
-    if (value === null) values.delete(name)
-    else values.set(name, value)
-    this.#variables.set(world, values)
-    this.#host.flagsChanged()
-  }
-
-  /** A world's flag, and a variable, for whoever needs to check. */
-  flag(world: string, name: string): boolean {
-    return this.#flags.get(world)?.get(name) ?? false
-  }
-  variable(world: string, name: string): number {
-    return this.#variables.get(world)?.get(name) ?? 0
-  }
-
-  /** A world's flags and variables, as Flags & Variables shows them. */
-  flagsOf(world: string): { flags: Record<string, boolean>; variables: Record<string, number> } {
-    return { flags: Object.fromEntries(this.#flags.get(world) ?? []), variables: Object.fromEntries(this.#variables.get(world) ?? []) }
-  }
-
-  /** Forgets a world's flags and variables, as its reset does (owner, 2026-11-29). */
-  forgetWorld(world: string): void {
-    this.#flags.delete(world)
-    this.#variables.delete(world)
-    this.#host.flagsChanged()
   }
 
   /** Does a run's commands until it ends, waits, or has done as many as a run may at once; one who directs a scene watching is told. */
@@ -380,9 +333,9 @@ export class Events {
       else if (command.do === 'become' || command.do === 'remove') {
         if (holder.kind === 'thing') this.#host.become(holder, command.do === 'become' ? command.tile : null)
       }
-      else if (command.do === 'set-flag') this.setFlag(holder.place.map.world, command.flag, command.to)
-      else if (command.do === 'set-self') this.#setSelf(holder.id, command.flag, command.to)
-      else if (command.do === 'set-variable') this.setVariable(holder.place.map.world, command.variable, this.#changed(holder, command))
+      else if (command.do === 'set-flag') this.flags.setFlag(holder.place.map.world, command.flag, command.to)
+      else if (command.do === 'set-self') this.flags.setSelf(holder.id, command.flag, command.to)
+      else if (command.do === 'set-variable') this.flags.setVariable(holder.place.map.world, command.variable, this.#changed(holder, command))
       else if (isDeed(command)) this.#host.deed(holder, command, by)
     }
   }
@@ -415,24 +368,17 @@ export class Events {
   }
 
   #changed(holder: Holder, command: Extract<EventCommand, { do: 'set-variable' }>): number {
-    const now = this.variable(holder.place.map.world, command.variable)
+    const now = this.flags.variable(holder.place.map.world, command.variable)
     return command.how === 'set' ? command.value : command.how === 'add' ? now + command.value : now - command.value
-  }
-
-  #setSelf(id: string, flag: string, to: boolean): void {
-    const flags = this.#self.get(id) ?? new Set<string>()
-    if (to) flags.add(flag)
-    else flags.delete(flag)
-    this.#self.set(id, flags)
   }
 
   #hold(holder: Holder, conditions: readonly EventCondition[]): boolean {
     return conditions.every(condition => {
-      if (condition.if === 'flag') return this.flag(holder.place.map.world, condition.flag) === condition.is
+      if (condition.if === 'flag') return this.flags.flag(holder.place.map.world, condition.flag) === condition.is
       if (condition.if === 'variable') {
-        return compare(this.variable(holder.place.map.world, condition.variable), condition.compare, condition.value)
+        return compare(this.flags.variable(holder.place.map.world, condition.variable), condition.compare, condition.value)
       }
-      if (condition.if === 'self') return (this.#self.get(holder.id)?.has(condition.flag) ?? false) === condition.is
+      if (condition.if === 'self') return this.flags.selfFlag(holder.id, condition.flag) === condition.is
       return this.#host.fighting(holder.place) === condition.is
     })
   }
@@ -444,9 +390,4 @@ export function urgedBy(trigger: EventTrigger, urged: { way: string; success: bo
   const way = (trigger.ways ?? []).length === 0 || trigger.ways!.some(each => each.toLowerCase() === urged.way.toLowerCase())
   const result = !trigger.result || (trigger.result === 'success') === urged.success
   return way && result && urged.total >= (trigger.least ?? 0)
-}
-
-/** Each world's values, kept as plain records. */
-function byWorld<T>(worlds: ReadonlyMap<string, ReadonlyMap<string, T>>): Record<string, Record<string, T>> {
-  return Object.fromEntries([...worlds].filter(([, values]) => values.size).map(([world, values]) => [world, Object.fromEntries(values)]))
 }

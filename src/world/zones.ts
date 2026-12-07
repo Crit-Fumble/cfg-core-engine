@@ -10,7 +10,7 @@ import { directs } from '../utils/roles.ts'
 import type { Areas } from './areas.ts'
 import type { Away } from './away.ts'
 import type { Creatures } from './creatures.ts'
-import type { Events } from './events.ts'
+import type { Events } from './events/events.ts'
 import type { Fights } from './fights.ts'
 import type { Groups } from './groups.ts'
 import type { ImprovisedActions } from './improvised.ts'
@@ -111,7 +111,7 @@ export class Zones {
 
   /** Tells one who directs a scene the table's flags and variables. */
   sendFlags(player: Player): void {
-    const { flags, variables } = this.#host.events().flagsOf(player.place.map.world)
+    const { flags, variables } = this.#host.events().flags.flagsOf(player.place.map.world)
     this.#host.away().deliver(player.id, { t: 'flags', flags, variables })
   }
 }

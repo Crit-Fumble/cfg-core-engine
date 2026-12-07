@@ -83,7 +83,7 @@ test('an event for any use is set off by each, and sets flags; a use no event an
   ada.say({ t: 'select', cost: 'go', verb: 'thing:chest:force' })
   round()
   assert.ok(told(ada.inbox).includes('Chest: The lid creaks.'), 'set off by Force too')
-  assert.equal(world.events.flag('test', 'chest-touched'), true)
+  assert.equal(world.events.flags.flag('test', 'chest-touched'), true)
   assert.equal(ofType(gm.inbox, 'improvised').length, 0, 'answered by events, the Game Master is not asked')
 })
 

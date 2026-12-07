@@ -17,7 +17,7 @@ import type { Logged } from '../types/system/actions.ts'
 import { arrived, nextMove, type Heading } from './behavior.ts'
 import type { CreatureHost } from './creatures.ts'
 import type { Driving } from './driving.ts'
-import type { Deed, Holder } from './events.ts'
+import type { Deed, Holder } from './events/events.ts'
 import type { Place, Player } from './places.ts'
 import type { Creature } from './live-creature.ts'
 
