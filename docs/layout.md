@@ -16,7 +16,7 @@ version, and its release notes list each old path beside its new one.
 | `src/protocol/` | the check of what a client sends on the socket |
 | `src/content/` | what a world's files hold: their schemas, scene files, props and tokens, read and written without touching a disk |
 | `src/clients/` | the engine's I/O: the folder a world's content is read from and saved to, and the file a table keeps of play in |
-| `src/world/` | the world a table plays in: `world/world.ts`'s `World` and the parts it holds, and `world/handle.ts`, which does what a player asks |
+| `src/world/` | the world a table plays in: `world/world/world.ts`'s `World` and the parts it holds, and `world/handle.ts`, which does what a player asks |
 | `src/dom/` | the small browser helpers the stage shares with a game's client |
 | `src/stage/` | the map drawn in a browser with three.js |
 | `src/testing/` | a stand-in game system with no rule of any real one, test maps and a test world, for the engine's tests and a game's own |

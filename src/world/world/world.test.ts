@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { SAY_MAX } from '../config/protocol.ts'
-import { ofType, testSystem } from '../testing/system.ts'
-import { ROOM, contentOf, GM, LOOK, WALK_MS, DASH_MS, ROUND_MS, NORTH, EAST, SOUTH, WEST, VERBS, makeWorld } from '../testing/world.ts'
+import { SAY_MAX } from '../../config/protocol.ts'
+import { ofType, testSystem } from '../../testing/system.ts'
+import { ROOM, contentOf, GM, LOOK, WALK_MS, DASH_MS, ROUND_MS, NORTH, EAST, SOUTH, WEST, VERBS, makeWorld } from '../../testing/world.ts'
 
 test('a player arrives on the start map at its spawn facing north, is told how they move, and sees who is already there', () => {
   const { world, join } = makeWorld()

@@ -5,7 +5,7 @@ import { TEST_GRID } from './rules.ts'
 import type { GameSystem } from '../types/system/system.ts'
 import type { ClientMessage } from '../types/protocol/protocol.ts'
 import { handle as handleIn } from '../world/handle.ts'
-import type { World } from '../world/world.ts'
+import type { World } from '../world/world/world.ts'
 
 export type TestState = {
   /** Seconds a square takes it at a walk; with Dash selected, half that. Null stops it moving. */

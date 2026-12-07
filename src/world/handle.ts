@@ -9,7 +9,7 @@
 import type { ClientMessage } from '../types/protocol/protocol.ts'
 import { directs } from '../utils/roles.ts'
 import type { Player } from './places.ts'
-import type { World } from './world.ts'
+import type { World } from './world/world.ts'
 
 /**
  * What only one who directs the scene may ask: to put one in combat, begin a fight, end one or go on with a held one, bring a

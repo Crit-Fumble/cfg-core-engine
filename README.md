@@ -8,9 +8,9 @@ system speak to each other:
 - `types/`: the shapes they exchange, from maps and creatures to the wire protocol, verbs and sheets;
 - `config/` and `utils/`: fixed data and plain functions over those shapes (grids, footprints, cover, scales, facing);
 - `utils/dice`, `utils/formula`: dice and a dice-formula roller in the grammar of FoundryVTT's `Roll` (these use Node);
-- `world/`: the world a table plays in (Node): `world/world`'s `World` puts together seats, scenes, steps, heights, jumps,
-  mounts, travel, vision, creatures and their minds, things and loot, fights in real time and in turns, chat and events,
-  and `world/handle` does what a player asks of it. A game gives it its content, roles and documents
+- `world/`: the world a table plays in (Node): `world/world/world`'s `World` puts together seats, scenes, steps, heights,
+  jumps, mounts, travel, vision, creatures and their minds, things and loot, fights in real time and in turns, chat and
+  events, and `world/handle` does what a player asks of it. A game gives it its content, roles and documents
   (`world/content`, `world/roles`, `world/documents`), and may extend `World` and `handle` with its own;
 - `clients/content` (Node): worlds and their scenes read from a folder of files and saved back to it, each checked as it
   is read against `content/`'s schemas; `clients/table-store`, what a table keeps of play, in a JSON file a table;

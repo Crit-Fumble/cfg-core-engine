@@ -15,7 +15,7 @@ import type { WorldContent } from '../world/content.ts'
 import { Roles } from '../world/roles.ts'
 import type { TableKept } from '../types/kept.ts'
 import type { AtTable } from '../world/seats.ts'
-import { World, type WorldOptions } from '../world/world.ts'
+import { World, type WorldOptions } from '../world/world/world.ts'
 import { scriptedRng } from '../utils/dice.ts'
 import { TEST_ROUND_SECONDS, handle, ofType, testSystem, type Inbox, type TestState } from './system.ts'
 

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { testMap } from '../testing/maps.ts'
-import { History } from './kept.ts'
-import { ofType } from '../testing/system.ts'
-import { ROOM, contentOf, makeWorld } from '../testing/world.ts'
+import { testMap } from '../../testing/maps.ts'
+import { History } from '../kept.ts'
+import { ofType } from '../../testing/system.ts'
+import { ROOM, contentOf, makeWorld } from '../../testing/world.ts'
 
 /** A second world, the Yard, beside the test world's Room. */
 const YARD = testMap({ id: 'yard', world: 'other', name: 'Yard', legend: { '.': 'floor', '#': 'wall' }, rows: ['#####', '#...#', '#####'] })

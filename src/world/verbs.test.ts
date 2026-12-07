@@ -6,7 +6,7 @@ import { sceneKey } from '../utils/map.ts'
 import { testMap } from '../testing/maps.ts'
 import type { WorldContent } from './content.ts'
 import { Roles } from './roles.ts'
-import { World } from './world.ts'
+import { World } from './world/world.ts'
 import { scriptedRng } from '../utils/dice.ts'
 import { TEST_ROUND_SECONDS, handle, ofType, testSystem, type Inbox, type TestState } from '../testing/system.ts'
 

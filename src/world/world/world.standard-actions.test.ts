@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ofType } from '../testing/system.ts'
-import { MOST_ON_LEVEL } from './templates.ts'
-import { GM, GOBLIN, KEEPER, ROUND_MS, SOUTH, arena, arenaMap, contentOf, makeWorld, turnsUntil } from '../testing/world.ts'
+import { ofType } from '../../testing/system.ts'
+import { MOST_ON_LEVEL } from '../templates.ts'
+import { GM, GOBLIN, KEEPER, ROUND_MS, SOUTH, arena, arenaMap, contentOf, makeWorld, turnsUntil } from '../../testing/world.ts'
 
 const hiddenOf = (inbox: Parameters<typeof ofType>[0], id: string) => ofType(inbox, 'actor.hidden').filter(each => each.id === id).at(-1)?.hidden
 
