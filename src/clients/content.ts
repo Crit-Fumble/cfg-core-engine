@@ -27,11 +27,6 @@ import { MAP_ID_SHAPE } from '../content/schemas/shapes.ts'
 import { ContentError, firstIssue, mapFile, parseJson, tilesFile, worldFile } from '../content/schemas/schemas.ts'
 import { actorOf, NO_ACTORS, tokenOf, type ActorLookup } from '../content/tokens.ts'
 
-export { ContentError } from '../content/schemas/schemas.ts'
-export { MAP_ID_SHAPE } from '../content/schemas/shapes.ts'
-export { NO_ACTORS, type ActorLookup } from '../content/tokens.ts'
-
-
 /**
  * What content is checked against that it does not hold: the game system the server plays, by id, the fields of a Starting
  * Scene's options, and where a scene's tokens find their Actors (tokens.ts), none unless given.

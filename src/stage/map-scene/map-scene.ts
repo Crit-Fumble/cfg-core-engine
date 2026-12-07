@@ -39,8 +39,6 @@ import type { Area, Ground } from '../../types/view.ts'
 import { MARK, markBuilding } from './marks.ts'
 import { actorOf, createPawns, EYE_HEIGHT, type PawnScene } from './pawns.ts'
 
-export { squaresTexture }
-
 export type MapScene = StageScene & PawnScene & {
   /** How high a character's eyes are, for first person. */
   readonly eyeHeight: number
