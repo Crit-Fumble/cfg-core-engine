@@ -14,7 +14,7 @@
  *   chat.ts        what is typed in chat, as Foundry reads it; chat-log.ts, the chat kept and who sees it
  *   improvised.ts  what is tried that waits for a Game Master
  *
- * The parts beside this file make the services, from what the world hands them (wiring.ts).
+ * The parts beside this file make the services, from what the world hands them (wiring.ts), and end its rounds (rounds.ts).
  *
  * What a player asks of the world is handle.ts's to judge and hand to the service that does it. A game puts its own on top
  * (PlayTable its table tools). Nothing here knows a rule of any game system: the rules come through the seam (types/system/system.ts).
@@ -72,6 +72,7 @@ import { byHandFor, fightsFor, lootFor, musterFor, promptsFor } from './fighting
 import { areasFor, clocksFor, creaturesFor, eventsFor } from './happenings.ts'
 import { resetsFor, scenesFor, templatesFor, visionFor, zonesFor } from './maps.ts'
 import { groupsFor, heightsFor, journeysFor, leapsFor, mountsFor, ridingFor, stepsFor, travelFor } from './moving.ts'
+import { Rounds } from './rounds.ts'
 import { chatFor, improvisedFor } from './talking.ts'
 import type { Wiring } from './wiring.ts'
 
@@ -125,9 +126,6 @@ export class World {
   readonly templates: Templates
   readonly resets: Resets
   readonly prompts: Prompts
-  readonly #startedAt: number
-  /** Every round before this one has been ended. */
-  #roundsEnded = 0
   /** Each world's game time (clocks.ts). */
   readonly clocks: Clocks
   /** How each party and solo character travels (groups.ts). */
@@ -139,10 +137,10 @@ export class World {
   readonly #presence: Presence
   readonly #journeys: Journeys
   readonly #zones: Zones
+  readonly #rounds: Rounds
 
   constructor(options: WorldOptions) {
     this.#options = options
-    this.#startedAt = options.now()
     const kept = options.kept ?? NOTHING_KEPT
     const { system, rng, now } = options
     // Each service is handed what it needs of the others, asked for as it is used, so they may be made in any order.
@@ -170,6 +168,7 @@ export class World {
       zoneShown: each => this.zoneShown(each),
       presence: () => this.#presence, journeys: () => this.#journeys, zones: () => this.#zones, befall: (fighter, lines) => this.#befall(fighter, lines),
     }
+    this.#rounds = new Rounds(wiring)
     this.#presence = new Presence({ system, players, player, creatures: () => this.creatures, settings: place => this.scenes.settingsOn(place) })
     this.#journeys = journeysFor(wiring)
     this.#zones = zonesFor(wiring)
@@ -223,7 +222,7 @@ export class World {
 
   /** The round the world's clock is in. Rounds are counted from when the world began. */
   round(): number {
-    return Math.floor((this.#options.now() - this.#startedAt) / (this.#options.system.roundSeconds * 1000))
+    return this.#rounds.round()
   }
 
   /**
@@ -237,32 +236,7 @@ export class World {
 
   /** Ends every round the clock has passed since the last call, for everyone here. Call it more often than a round lasts. */
   tick(): void {
-    this.decided(() => this.#tick())
-  }
-
-  #tick(): void {
-    const round = this.round()
-    const here = !this.empty()
-    if (!here) this.#roundsEnded = round
-    for (; this.#roundsEnded < round; this.#roundsEnded++) {
-      this.clocks.endRound()
-      this.fights.endRound()
-      this.#journeys.travelChanged()
-      this.events.endRound()
-      this.creatures.endRound()
-      this.areas.endRound()
-    }
-    if (!here) return
-    this.creatures.tick(this.#options.now())
-    this.areas.tick()
-    this.fights.tick(this.#options.now())
-    this.prompts.tick(this.#options.now())
-    this.vision.tick()
-    const directors = this.#zones.directors()
-    this.events.unattended()
-    if (!this.#zones.eventsChanged) return
-    this.#zones.eventsChanged = false
-    for (const each of directors) this.#zones.sendEvents(each)
+    this.#rounds.tick()
   }
 
   /**
