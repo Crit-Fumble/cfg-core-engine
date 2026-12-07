@@ -86,21 +86,12 @@ export const cellOf = (point: { x: number; y: number }): Vec => ({ x: Math.floor
 export const thingName = (thing: Pick<Thing, 'name' | 'tile'>, tiles: Readonly<Record<string, { name: string }>>): string =>
   thing.name ?? tiles[thing.tile]?.name ?? thing.tile
 
-const thingsByCell = new WeakMap<GameMap, Map<string, Thing[]>>()
-
-/** The things standing in a cell. A map never changes once made, so each map's things are sorted into cells once. */
+/** The things standing in a cell. */
 export function thingsAt(map: GameMap, at: Vec): readonly Thing[] {
-  let byCell = thingsByCell.get(map)
-  if (!byCell) {
-    byCell = new Map()
-    for (const thing of map.things) {
-      const { x, y } = cellOf(thing)
-      const key = `${x},${y}`
-      byCell.set(key, [...(byCell.get(key) ?? []), thing])
-    }
-    thingsByCell.set(map, byCell)
-  }
-  return byCell.get(`${at.x},${at.y}`) ?? []
+  return map.things.filter(thing => {
+    const cell = cellOf(thing)
+    return cell.x === at.x && cell.y === at.y
+  })
 }
 
 /** The places the things in a cell take, never more than the square holds. */
