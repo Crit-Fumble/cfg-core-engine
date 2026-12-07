@@ -20,13 +20,13 @@ import { floorOf, isOpen, sceneKey } from '../utils/map.ts'
 import { sceneSuperTiles } from '../utils/space.ts'
 import { onLayout } from '../utils/scale.ts'
 import { landingOf, type Landing } from '../utils/ways.ts'
-import { tokenOfThing } from './props.ts'
-import { sceneFrom, sceneText, type ThingFor, type TokenFor } from './scene-file.ts'
-import { ContentError, MAP_ID_SHAPE, firstIssue, mapFile, parseJson, tilesFile, worldFile } from './schemas.ts'
-import { actorOf, NO_ACTORS, tokenOf, type ActorLookup } from './tokens.ts'
+import { tokenOfThing } from '../content/props.ts'
+import { sceneFrom, sceneText, type ThingFor, type TokenFor } from '../content/scene-file.ts'
+import { ContentError, MAP_ID_SHAPE, firstIssue, mapFile, parseJson, tilesFile, worldFile } from '../content/schemas.ts'
+import { actorOf, NO_ACTORS, tokenOf, type ActorLookup } from '../content/tokens.ts'
 
-export { ContentError, MAP_ID_SHAPE } from './schemas.ts'
-export { NO_ACTORS, type ActorLookup } from './tokens.ts'
+export { ContentError, MAP_ID_SHAPE } from '../content/schemas.ts'
+export { NO_ACTORS, type ActorLookup } from '../content/tokens.ts'
 
 
 /**

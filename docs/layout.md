@@ -13,9 +13,9 @@ version, and its release notes list each old path beside its new one.
 | `src/types/` | every type another file imports, by domain, with the `GameSystem` interface a game system implements. A file's own types stay with it |
 | `src/config/` | fixed data: tables, names and defaults. The engine reads no environment; a game passes it what it needs |
 | `src/utils/` | pure functions over those types: no file system, network, DOM or module state. Name the file for what it does (`footprint.ts`), never `helpers.ts` |
-| `src/clients/` | the engine's I/O: the folder a world's content is read from and saved to, and what a table keeps of play |
 | `src/protocol/` | the check of what a client sends on the socket |
-| `src/content/` | what a world's files hold: their schemas, scene files, props and tokens |
+| `src/content/` | what a world's files hold: their schemas, scene files, props and tokens, read and written without touching a disk |
+| `src/clients/` | the engine's I/O: the folder a world's content is read from and saved to, and the file a table keeps of play in |
 | `src/world/` | the world a table plays in: `world/world.ts`'s `World` and the parts it holds, and `world/handle.ts`, which does what a player asks |
 | `src/dom/` | the small browser helpers the stage shares with a game's client |
 | `src/stage/` | the map drawn in a browser with three.js |
@@ -26,7 +26,7 @@ The engine knows no game's rules: anything that is a rule belongs in a game syst
 ## Imports point down
 
 ```
-types  <  config, utils  <  dom  <  protocol  <  clients  <  content, world  <  stage  <  testing
+types  <  config, utils  <  dom  <  protocol  <  content  <  clients  <  world  <  stage  <  testing
 ```
 
 A file imports its own layer and the layers below it. A type-only import counts: it is still a dependency on the layer

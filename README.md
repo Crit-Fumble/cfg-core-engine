@@ -12,9 +12,9 @@ system speak to each other:
   mounts, travel, vision, creatures and their minds, things and loot, fights in real time and in turns, chat and events,
   and `world/handle` does what a player asks of it. A game gives it its content, roles and documents
   (`world/content`, `world/roles`, `world/documents`), and may extend `World` and `handle` with its own;
-- `content/` (Node): worlds and their scenes read from a folder of files and saved back to it, each checked as it is
-  read; `protocol/ws-messages`, the check of what a client sends on the socket; `world/table-store`, what a table keeps
-  of play, in a JSON file a table;
+- `clients/content` (Node): worlds and their scenes read from a folder of files and saved back to it, each checked as it
+  is read against `content/`'s schemas; `clients/table-store`, what a table keeps of play, in a JSON file a table;
+  `protocol/ws-messages`, the check of what a client sends on the socket;
 - `stage/`: the map drawn in a browser with three.js (a peer dependency): levels, ground and walls, tiles and 3D models,
   tokens on pawns, 2D actors and 3D figures, rings, fog and light, the camera, the minimap and picking. It asks for its art
   under the page's address, as PlayTable serves it; `dom/` holds the small browser helpers it shares with a game's client;
