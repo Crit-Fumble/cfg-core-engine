@@ -15,7 +15,7 @@ import { lightOf } from '../utils/light.ts'
 import { mapSize } from '../utils/map.ts'
 import { POINTS_ACROSS } from '../utils/sight.ts'
 import { HEX_ROW, pointCell } from './cells.ts'
-import type { MapScene } from './map-scene.ts'
+import type { MapScene } from './map-scene/map-scene.ts'
 
 /** How dark each kind of square is shaded, out of 255: unexplored, explored, seen dimly, seen clearly. */
 const SHADE = [255, 160, 90, 0] as const
