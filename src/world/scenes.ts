@@ -16,7 +16,7 @@ import type { Creatures } from './creatures.ts'
 import { exitsOf, superTileIndex } from './exits.ts'
 import type { Fights } from './fights.ts'
 import type { Heights } from './heights.ts'
-import type { KeptThings } from './things.ts'
+import type { KeptThings } from '../types/kept.ts'
 import { arrival, nearestOpen, type Place, type Player } from './places.ts'
 
 type ScenesHost = {

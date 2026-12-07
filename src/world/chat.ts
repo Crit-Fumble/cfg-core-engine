@@ -30,7 +30,7 @@ import { rollFormula } from '../utils/formula.ts'
 import { cleanChat, cleanSaid, escapeHtml } from '../utils/text.ts'
 import type { ChatLog } from './chat-log.ts'
 import type { Creatures } from './creatures.ts'
-import type { KeptChat } from './kept.ts'
+import type { KeptChat } from '../types/kept.ts'
 import { keptName, type Player } from './places.ts'
 
 /** A player may say or try this many things in any stretch this long. */

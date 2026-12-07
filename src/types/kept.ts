@@ -1,0 +1,106 @@
+/**
+ * What a table keeps of play between sessions and restarts (world/kept.ts): its characters, creatures, things, fights,
+ * chat and game log, and the rest, each as play left it.
+ */
+import type { Facing, Vec } from './grid.ts'
+import type { KeptEvents } from './events.ts'
+import type { HeldItem, Thing } from './map.ts'
+import type { MeasuredTemplate } from './templates.ts'
+import type { MovementAction } from './movement.ts'
+import type { LogMessage, RollView, SaidMessage } from './protocol.ts'
+
+/** Where on which level of which scene one stands, the way it faces, and how high it is and the way it moves there, if not walking on the floor. */
+export type KeptWhere = { world: string; scene: string; level: number; at: Vec; facing: Facing; elevation?: number; action?: MovementAction }
+
+/**
+ * A character as its table keeps it, by its id: its state, the mark of the sheet the state was made
+ * from, where it stands (null for one never on a map), the verbs selected for it, its targets, and
+ * whether its player takes its reactions by themselves, which it does while they are away.
+ */
+export type KeptCharacter = {
+  state: unknown; sheet?: string; where: KeptWhere | null; selected?: Record<string, string>; target?: string | null; others?: string[]
+  reactions?: 'auto'; choices?: Record<string, 'ask' | 'always'>
+}
+
+/**
+ * A creature as its table keeps it, by its id: its state, where it stands, how it stands toward the
+ * party, the character it follows, by its id, the verbs selected for it, and where its map put it
+ * then, so one the map moves or turns later stands as the map says; or gone, dead or sent away.
+ */
+export type KeptCreature =
+  | {
+    state: unknown; where: KeptWhere; disposition: string | null; leader?: string; selected?: Record<string, string>
+    placed?: { x: number; y: number; facing: Facing }
+    /** Hidden by a Game Master, or shown again though its map hides it, as play left it. */
+    hidden?: boolean
+  }
+  | { gone: true }
+
+/**
+ * A fight as its table keeps it (world/encounters.ts): on which level, its round, those in
+ * it in order with their Initiatives, whose turn it is, those waiting to join, and the time left on
+ * that turn (null for no timer) and the movement it has spent.
+ */
+export type KeptFight = {
+  world: string; scene: string; level: number; round: number; turn: number
+  members: { id: string; initiative: number; bonus: number; surprised: boolean; rolled?: number }[]
+  waiting: { id: string; surprised: boolean }[]
+  msLeft: number | null
+  moved: number
+  /** Begun by hand by one who directs the scene (encounters.ts). */
+  byHand?: true
+}
+
+/** An improvised action waiting for one who directs the scene: who tried it, in what words, and where. */
+export type KeptImprovised = { id: string; by: string; text: string; world: string; scene: string; level: number; rolls?: RollView[] }
+
+/** A line of chat or game log, on a level of a scene, named as it was when it was said. */
+export type KeptLine = { world: string; scene: string; level: number; message: LogMessage | SaidMessage }
+
+export type TableKept = {
+  characters: Record<string, KeptCharacter>
+  creatures: Record<string, KeptCreature>
+  /** What became of each thing, by its level's floorKey and its id: another tile or gone, put down in play, what it holds (things.ts). */
+  things: Record<string, KeptThings>
+  log: KeptLine[]
+  fights?: KeptFight[]
+  /** Those hiding, by id, with the number a search must reach to find them. */
+  hidden?: Record<string, number>
+  improvised?: KeptImprovised[]
+  chat?: KeptChat[]
+  /** What each character has explored of each level it has been on, by its player's id and the level's floorKey (vision.ts). */
+  explored?: Record<string, Record<string, string>>
+  /** The rounds each character and creature has spent in each region with a hazard, by its id and the region's (areas.ts). */
+  exposed?: Record<string, Record<string, number>>
+  /** Each world's game time, in seconds, as Foundry's world time (clocks.ts). */
+  times?: Record<string, number>
+  /** Its events' flags and variables, and each holder's self flags (types/events.ts). */
+  events?: KeptEvents
+  /** The measured templates placed on each level, by its floorKey (templates.ts). */
+  templates?: Record<string, MeasuredTemplate[]>
+}
+
+/**
+ * A chat message as its table keeps it, in the shape of Foundry's ChatMessage document: its id, its author and those it is
+ * whispered to by member (Foundry's users), its speaker's name, its style (CHAT_MESSAGE_STYLES: OOC 1, IC 2, EMOTE 3, 0 for a
+ * roll), its content and flavor, its rolls, whether it is blind, and when; and, PlayTable's own, the names it was whispered to,
+ * the level it was said on, and whether it is whispered to those who direct a scene.
+ */
+export type KeptChat = {
+  _id: string; author: string; speaker: { alias: string }; style: 0 | 1 | 2 | 3; content: string; flavor?: string; rolls?: RollView[]
+  whisper: string[]; blind: boolean; timestamp: number; to?: string[]; world: string; scene: string; level: number
+  /** Whispered to those who direct a scene, whoever they are when they look, as Foundry whispers to every GM user. */
+  gm?: true
+  /** Said to a party (owner, 2026-11-29): its members see it wherever they are, by the party's id and name. */
+  party?: { id: string; name: string }
+  /** A rollable table's draw card, by the table's id, as Foundry flags one `core.RollTable`. */
+  table?: string
+}
+
+/**
+ * What play made of a thing, as its table keeps it: its tile now, or null for gone (none for as built); a thing play put
+ * down where the map had none, whole; and what it holds now, where that is not what it was built holding (world/loot.ts).
+ * A table kept before things held Items keeps a thing's tile alone.
+ */
+export type KeptThing = { tile?: string | null; thing?: Thing; items?: HeldItem[] }
+export type KeptThings = Record<string, string | null | KeptThing>

@@ -44,7 +44,8 @@ import type { Leaps, Mover } from './leaps.ts'
 import type { Deed, Events, Holder } from './events.ts'
 import type { Fighter } from './verbs.ts'
 import { heightView, nearestOpen, standing, type Body, type Place, type Player } from './places.ts'
-import { whereOf, type KeptCreature } from './kept.ts'
+import type { KeptCreature } from '../types/kept.ts'
+import { whereOf } from './kept.ts'
 import { dispositionOf, holderOf, makeOf, view, type Creature } from './live-creature.ts'
 
 /** What the creatures need of the world they live in. */

@@ -13,7 +13,7 @@ import { CHAT_KEPT } from '../config/chat.ts'
 import type { ChatStyle, ChatView } from '../types/chat.ts'
 import type { ServerMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
-import type { KeptChat } from './kept.ts'
+import type { KeptChat } from '../types/kept.ts'
 import { roleIn, type Player } from './places.ts'
 
 const STYLE: Readonly<Record<KeptChat['style'], ChatStyle>> = { 0: 'roll', 1: 'ooc', 2: 'ic', 3: 'emote' }

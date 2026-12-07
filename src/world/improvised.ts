@@ -13,7 +13,7 @@ import { SAY_MAX } from '../config/protocol.ts'
 import type { RollView, ServerMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
 import { cleanSaid } from '../utils/text.ts'
-import type { KeptImprovised } from './kept.ts'
+import type { KeptImprovised } from '../types/kept.ts'
 import type { Place, Player } from './places.ts'
 
 /** An improvised action waiting for one who directs the scene: who tried it, in what words, on which map, and the check called for, rolled. */

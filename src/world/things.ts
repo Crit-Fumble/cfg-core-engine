@@ -7,6 +7,7 @@
  * table keeps what became of it (kept.ts), and a map saved again keeps it too, by the things' ids: its tile, a thing play
  * put down where the map had none, and what a thing holds (owner, 2026-11-29; loot.ts).
  */
+import type { KeptThing, KeptThings } from '../types/kept.ts'
 import type { Verb } from '../types/actions.ts'
 import type { HeldItem, Interaction, InteractionKind, Thing } from '../types/map.ts'
 import type { ServerMessage, ThingChange } from '../types/protocol.ts'
@@ -23,14 +24,6 @@ const PREFIX = 'thing:'
 const ICON: Readonly<Record<InteractionKind, string>> = { utilize: 'hand_card', interact: 'card_lift', search: 'dice_question', study: 'cards_seek' }
 
 type ThingHost = { system: GameSystem; grid: GridRules; tellPlace(place: Place, message: ServerMessage): void }
-
-/**
- * What play made of a thing, as its table keeps it: its tile now, or null for gone (none for as built); a thing play put
- * down where the map had none, whole; and what it holds now, where that is not what it was built holding (world/loot.ts).
- * A table kept before things held Items keeps a thing's tile alone.
- */
-type KeptThing = { tile?: string | null; thing?: Thing; items?: HeldItem[] }
-export type KeptThings = Record<string, string | null | KeptThing>
 
 export class Things {
   readonly #host: ThingHost

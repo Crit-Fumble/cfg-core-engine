@@ -12,7 +12,8 @@ import { join } from 'node:path'
 import { z } from 'zod'
 import { isFacing } from '../utils/facing.ts'
 import { isBuildTable, SHARED_PLAY, TABLE_ID_SHAPE } from '../utils/table-ids.ts'
-import { NOTHING_KEPT, type TableKept } from './kept.ts'
+import { NOTHING_KEPT } from '../config/kept.ts'
+import type { TableKept } from '../types/kept.ts'
 
 export class TableStoreError extends Error {}
 
