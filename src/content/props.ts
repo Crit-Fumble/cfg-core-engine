@@ -9,7 +9,8 @@
  */
 import type { WorldDocument } from '../types/documents.ts'
 import type { GameEvent } from '../types/events.ts'
-import { SURFACE_KEYS, type Interaction, type Thing, type Tile, type TokenFile } from '../types/map.ts'
+import { SURFACE_KEYS } from '../config/map.ts'
+import { type Interaction, type Thing, type Tile, type TokenFile } from '../types/map.ts'
 import { actorSource } from '../utils/actors.ts'
 import type { SheetView } from '../types/creation.ts'
 import { PROP_TYPE, PROPS_PACK, propFlags, propLook, propTile } from '../utils/props.ts'

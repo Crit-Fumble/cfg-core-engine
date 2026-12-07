@@ -5,7 +5,7 @@
  * order, branching on a condition or on a check. Flags and variables are the table's, kept with it; a
  * self flag is the holder's own, as RPG Maker's self switches are.
  */
-import type { SoundId } from '../config/sounds.ts'
+import type { SoundId } from './sounds.ts'
 import type { Disposition } from './disposition.ts'
 
 /** How a variable is compared to a number. */
@@ -69,8 +69,7 @@ export type EventCommand =
   | { do: 'remove' }
 
 /** A visual effect an event plays for a moment on the map (owner, 2026-11-26: Warcraft III's Effects). */
-export const VISUAL_EFFECTS = ['sparks', 'flame', 'smoke', 'frost', 'flash', 'mist'] as const
-export type VisualEffect = (typeof VISUAL_EFFECTS)[number]
+export type VisualEffect = 'sparks' | 'flame' | 'smoke' | 'frost' | 'flash' | 'mist'
 
 /** A choice asking the Game Master offers them: its words, and what is done once they pick it. */
 export type GmChoice = { label: string; then: EventCommand[] }

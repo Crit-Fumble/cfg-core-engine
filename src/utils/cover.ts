@@ -7,9 +7,11 @@
  * looks from wherever in the squares it takes up sees best: their middle or any corner, as the least of those. The squares
  * at either end never cut a line off.
  */
+import type { Cover } from '../types/cover.ts'
 import type { Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'
-import { acrossOf, cellsOf, centerOf, covers, downOf, overlaps, type Space } from './footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import { acrossOf, cellsOf, centerOf, covers, downOf, overlaps } from './footprint.ts'
 import { blocksSight } from './sight.ts'
 
 /** The points a square is measured at, four by four. */
@@ -26,12 +28,6 @@ function looksFrom(space: Space): Vec[] {
   const [left, top, right, bottom] = [space.at.x + INSIDE, space.at.y + INSIDE, space.at.x + acrossOf(space) - INSIDE, space.at.y + downOf(space) - INSIDE]
   return [centerOf(space), { x: left, y: top }, { x: right, y: top }, { x: left, y: bottom }, { x: right, y: bottom }]
 }
-
-/**
- * How much of a square is cut off from a point: the share of lines, 0 to 1, that what blocks sight cuts off, and the share
- * that other creatures' bodies do, each by itself, for a game system to weigh each as its rules say.
- */
-export type Cover = { blocked: number; bodies: number }
 
 /** No cover. */
 export const OPEN: Cover = { blocked: 0, bodies: 0 }

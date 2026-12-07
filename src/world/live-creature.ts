@@ -10,7 +10,8 @@ import type { ActorView } from '../types/protocol.ts'
 import type { Holder } from './events.ts'
 import { heightView, lyingView, type Body, type Place } from './places.ts'
 import type { Fighter } from './verbs.ts'
-import { centerOf, type Space } from '../utils/footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import { centerOf } from '../utils/footprint.ts'
 
 /**
  * What a creature is doing: walking up to a player's character or a creature (to within so many

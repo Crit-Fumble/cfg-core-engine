@@ -6,7 +6,8 @@
  * it walks up to it, a beat at a time, and Dashes when it has no movement left to get there.
  */
 import type { Verb } from '../types/actions.ts'
-import { shapeOf, squaresApart, type Space } from '../utils/footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import { shapeOf, squaresApart } from '../utils/footprint.ts'
 import { foes, type Present } from './encounters.ts'
 import type { Place } from './places.ts'
 import type { Seer } from './vision.ts'

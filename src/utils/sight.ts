@@ -7,7 +7,8 @@
  */
 import type { Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'
-import { centerOf, covers, type Space } from './footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import { centerOf, covers } from './footprint.ts'
 import { tilesAt } from './map.ts'
 
 /** How finely the line between two squares is walked, in squares: fine enough to touch every square it crosses but a corner. */

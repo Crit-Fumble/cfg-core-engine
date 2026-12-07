@@ -18,14 +18,15 @@
  * A player may say or try something only so often (improvised.ts asks too).
  */
 import { randomUUID } from 'node:crypto'
-import type { RollMode } from '../config/chat.ts'
+import type { RollMode } from '../types/chat.ts'
+import type { Rng } from '../types/dice.ts'
+import type { RollData } from '../types/formula.ts'
 import { SAY_MAX } from '../config/protocol.ts'
 import type { RollView, ServerMessage } from '../types/protocol.ts'
 import { parseChat } from '../utils/chat-commands.ts'
 import { directs } from '../utils/roles.ts'
 import { parseSafeHtml, textOf } from '../utils/safe-html.ts'
-import type { Rng } from '../utils/dice.ts'
-import { rollFormula, type RollData } from '../utils/formula.ts'
+import { rollFormula } from '../utils/formula.ts'
 import { cleanChat, cleanSaid, escapeHtml } from '../utils/text.ts'
 import type { ChatLog } from './chat-log.ts'
 import type { Creatures } from './creatures.ts'

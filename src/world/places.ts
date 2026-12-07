@@ -5,7 +5,7 @@
  * player for a line kept for later.
  */
 import { cellsOf } from '../utils/footprint.ts'
-import type { RollMode } from '../config/chat.ts'
+import type { RollMode } from '../types/chat.ts'
 import type { ChosenAction, MovementAction } from '../types/movement.ts'
 import type { Facing, Terrain, Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'

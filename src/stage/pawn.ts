@@ -5,7 +5,8 @@
  * its address; until it has, or when it cannot, the ring stands empty.
  */
 import { CanvasTexture, ConeGeometry, CylinderGeometry, Group, Mesh, MeshLambertMaterial, SRGBColorSpace, Sprite, SpriteMaterial } from 'three'
-import { drawnStyle, type DrawnStyle } from '../types/token.ts'
+import { drawnStyle } from '../utils/token.ts'
+import { type DrawnStyle } from '../types/token.ts'
 import type { Character } from './art.ts'
 
 /**

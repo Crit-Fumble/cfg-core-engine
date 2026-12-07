@@ -22,7 +22,7 @@ import { appUrl } from '../dom/url.ts'
 import { LOOK_BODIES, LOOK_SKINS } from '../config/look.ts'
 import type { Look } from '../types/creation.ts'
 import { pawn } from './pawn.ts'
-import { drawnStyle } from '../types/token.ts'
+import { drawnStyle } from '../utils/token.ts'
 import { cellPoint } from './cells.ts'
 
 const FEET_PER_SQUARE = 5

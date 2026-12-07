@@ -20,14 +20,14 @@
  */
 import { randomUUID } from 'node:crypto'
 import type { Disposition } from '../types/disposition.ts'
-import type { SoundId } from '../config/sounds.ts'
+import type { SoundId } from '../types/sounds.ts'
+import type { Rng } from '../types/dice.ts'
 import { directs } from '../utils/roles.ts'
 import type {
   CallAnswer, CallView, Comparison, EventCommand, EventCondition, EventControl, EventPage, EventTrigger, GameEvent, GmChoice, HolderEvents, KeptEvents,
   VisualEffect,
 } from '../types/events.ts'
 import type { GameSystem, Logged } from '../types/system/system.ts'
-import type { Rng } from '../utils/dice.ts'
 import { roleIn, type Place, type Player } from './places.ts'
 
 /** The most commands a run does before it waits for the next round to go on. */

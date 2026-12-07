@@ -8,7 +8,7 @@
  * map, away, as a Foundry token stays (owner, 2026-11-27); a character deleted leaves the table for good.
  */
 import { randomUUID } from 'node:crypto'
-import type { RollMode } from '../config/chat.ts'
+import type { RollMode } from '../types/chat.ts'
 import { NORTH } from '../config/grid.ts'
 import { ROLE_LABEL } from '../config/roles.ts'
 import type { Look, SheetView } from '../types/creation.ts'

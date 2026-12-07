@@ -5,7 +5,9 @@
  * it marked drawn, and a copy of it, by the same id, goes where it was dealt; passed on from a hand or a pile, it leaves.
  * The preset deck is Kenney's Playing Cards Pack (CC0, PlayTable's browser/public/kenney/playing-cards/).
  */
+import type { DrawMode } from '../types/cards.ts'
 import type { WorldDocument } from '../types/documents.ts'
+import type { EveryOf } from '../types/lists.ts'
 import { isFileLink } from './files.ts'
 
 export type CardFace = { name?: string; img?: string | null; text?: string }
@@ -24,9 +26,8 @@ export type Card = {
 }
 export const STACK_TYPES = ['deck', 'hand', 'pile'] as const
 export type StackType = (typeof STACK_TYPES)[number]
-/** Where cards are taken from a deck, as Foundry's CARD_DRAW_MODES: its top, its bottom, or at random. */
-export const DRAW_MODES = ['top', 'bottom', 'random'] as const
-export type DrawMode = (typeof DRAW_MODES)[number]
+const drawModes = ['top', 'bottom', 'random'] as const
+export const DRAW_MODES: EveryOf<DrawMode, typeof drawModes> = drawModes
 /** The most cards one deal, draw or pass moves. */
 export const MOST_MOVED = 200
 

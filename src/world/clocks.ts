@@ -8,7 +8,7 @@
  * cannot lie down itself. A character on the road (journeys.ts) counts as resting does, and arrives when the clock skips.
  */
 import type { GameSystem, Logged } from '../types/system/system.ts'
-import type { Rng } from '../utils/dice.ts'
+import type { Rng } from '../types/dice.ts'
 import type { Fighter } from './verbs.ts'
 import type { Player } from './places.ts'
 

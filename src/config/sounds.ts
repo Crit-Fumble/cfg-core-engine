@@ -1,3 +1,5 @@
+import type { SoundId } from '../types/sounds.ts'
+
 /**
  * The sounds the game plays (owner, 2026-11-27: Kenney's CC0 audio, PlayTable's browser/public/kenney/): each its
  * name and its file there, and whether it is a loop an ambient sound placed on a level plays over and
@@ -18,9 +20,8 @@ export const SOUNDS = {
   'sad-descent': { label: 'Music: Sad Descent', file: 'music-loops/loops/Sad Descent.ogg', loop: true },
   'night': { label: 'Music: Night at the Beach', file: 'music-loops/loops/Night at the Beach.ogg', loop: true },
   'stroll': { label: 'Music: Mischief Stroll', file: 'music-loops/loops/Mishief Stroll.ogg', loop: true },
-} as const satisfies Record<string, { label: string; file: string; loop?: true }>
+} as const satisfies Readonly<Record<SoundId, { label: string; file: string; loop?: true }>>
 
-export type SoundId = keyof typeof SOUNDS
 const SOUND_IDS = Object.keys(SOUNDS) as SoundId[]
 /** The sounds an ambient sound placed on a level or a scene's music may play: the loops. */
 export const LOOPS = SOUND_IDS.filter(id => 'loop' in SOUNDS[id])

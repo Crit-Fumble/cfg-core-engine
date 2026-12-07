@@ -4,10 +4,10 @@
  * places things take in a square crowd it as creatures do, and when they take every place nothing
  * can enter it.
  */
-import { SQUARE_PLACES } from '../config/map.ts'
+import { SQUARE_PLACES, SURFACE_KEYS } from '../config/map.ts'
 import { GROUND_LEVEL, LEVEL_FEET } from '../config/space.ts'
 import type { Terrain, Vec } from '../types/grid.ts'
-import { SURFACE_KEYS, type Floor, type GameMap, type Placed, type Surface, type Thing, type Tile, type Way } from '../types/map.ts'
+import { type Floor, type GameMap, type Placed, type Surface, type Thing, type Tile, type Way } from '../types/map.ts'
 import type { GridRules } from '../types/system.ts'
 import { key } from './grid.ts'
 import { hexesApart } from './cells.ts'

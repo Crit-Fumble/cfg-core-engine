@@ -12,11 +12,12 @@
  * the surface comes up to it.
  */
 import type { Vec } from '../types/grid.ts'
-import { JUMP, MOVEMENT_ACTIONS, type ChosenAction, type JumpReach, type MovementAction } from '../types/movement.ts'
+import { JUMP, MOVEMENT_ACTIONS } from '../config/movement.ts'
+import type { Rng } from '../types/dice.ts'
+import { type ChosenAction, type JumpReach, type MovementAction } from '../types/movement.ts'
 import type { ServerMessage, WayPaces } from '../types/protocol.ts'
 import { floorAt, isOpenAir, reach, wayInto, waysFrom, type Paces, type Reached } from '../utils/height.ts'
 import type { GameSystem, Logged } from '../types/system/system.ts'
-import type { Rng } from '../utils/dice.ts'
 import { heightView, type Place, type Player } from './places.ts'
 import { TURN_STEP_MS } from './turns.ts'
 

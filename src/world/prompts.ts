@@ -14,7 +14,7 @@
  */
 import type { ServerMessage } from '../types/protocol.ts'
 import type { GameSystem } from '../types/system/system.ts'
-import type { Rng } from '../utils/dice.ts'
+import type { Rng } from '../types/dice.ts'
 import type { Place } from './places.ts'
 import type { Fighter } from './verbs.ts'
 

@@ -2,7 +2,8 @@
  * What a sound placed on a level or a scene's music plays (owner, 2026-11-28: Foundry's AmbientSound `path`): one of the
  * game's loops by its file (constants/sounds.ts), or one of a member's sound files by its link.
  */
-import { LOOPS, SOUNDS, type SoundId } from '../config/sounds.ts'
+import type { SoundId } from '../types/sounds.ts'
+import { LOOPS, SOUNDS } from '../config/sounds.ts'
 import { fileNameOf, isFileLink } from './files.ts'
 
 /** A loop of the game's, by its path among the app's files. */

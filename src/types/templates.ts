@@ -5,8 +5,7 @@
  * and the member who placed it. A cone opens 53.13 degrees, as wide at its end as it is long, as
  * Foundry's 5e defaults are, and a ray is 5 feet wide.
  */
-export const TEMPLATE_KINDS = ['circle', 'cone', 'rect', 'ray'] as const
-export type TemplateKind = (typeof TEMPLATE_KINDS)[number]
+export type TemplateKind = 'circle' | 'cone' | 'rect' | 'ray'
 
 export type MeasuredTemplate = { id: string; t: TemplateKind; x: number; y: number; distance: number; direction: number; author: string }
 

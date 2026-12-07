@@ -2,8 +2,8 @@
  * The shape check for what a client sends on /ws. The message types live in models/protocol.ts;
  * the schema here must accept exactly those.
  */
-import { CHOSEN_ACTIONS } from '../types/movement.ts'
-import { TEMPLATE_KINDS } from '../types/templates.ts'
+import { CHOSEN_ACTIONS } from '../config/movement.ts'
+import { TEMPLATE_KINDS } from '../config/templates.ts'
 import { z } from 'zod'
 import { isFacing } from '../utils/facing.ts'
 import type { Facing } from '../types/grid.ts'

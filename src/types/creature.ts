@@ -11,10 +11,9 @@ import type { TokenStyle } from './token.ts'
 import type { Disposition } from './disposition.ts'
 import type { GameEvent } from './events.ts'
 import type { OwnSpeeds } from './movement.ts'
-import type { CREATURE_KINDS } from '../config/creatures.ts'
 import type { Facing } from './grid.ts'
 
-export type CreatureKind = (typeof CREATURE_KINDS)[number]
+export type CreatureKind = 'npc' | 'animal' | 'monster'
 
 export type CreatureDef = {
   /** Unique on its map. */

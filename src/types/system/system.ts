@@ -9,10 +9,12 @@
  * movement lets it and takes its verbs at once, one for each cost. What a turn or a round means for a
  * character is the system's.
  */
-import type { Cover } from '../../utils/cover.ts'
+import type { Cover } from '../cover.ts'
+import type { Space } from '../footprint.ts'
+import type { Rng } from '../dice.ts'
+import type { RollData } from '../formula.ts'
 import type { JumpReach, MovementAction, OwnSpeeds } from '../movement.ts'
 import type { Vec } from '../grid.ts'
-import type { Space } from '../../utils/footprint.ts'
 import type { Cost, EffectView, FighterStatus, StatusView, Verb } from '../actions.ts'
 import type { CharacterPart, CreationAnswers, CreationIssue, SheetView, TokenBar } from '../creation.ts'
 import type { Side } from '../encounter.ts'
@@ -23,8 +25,6 @@ import type { CompendiumEntry, CompendiumKind, GridRules, OptionField, Options, 
 import type { SettingField } from '../settings.ts'
 import type { TravelPace } from '../travel.ts'
 import type { GridPreset } from '../scale.ts'
-import type { Rng } from '../../utils/dice.ts'
-import type { RollData } from '../../utils/formula.ts'
 import type { Collection, WorldDocument } from '../documents.ts'
 
 /**
@@ -71,9 +71,6 @@ export type Situation = {
   /** Its world's game time now, in seconds (each world's clock, as Foundry's world time; owner, 2026-11-29). */
   time?: number
 }
-
-/** How things stand for one taking a verb with nobody about. */
-export const NOBODY_ABOUT: Situation = { id: '', selected: [], hidden: false, seen: false, hiding: [], side: 'neutral', closeFoe: false, moved: null }
 
 /**
  * What a verb did that the engine carries out on the map: the one taking it is hidden (with the

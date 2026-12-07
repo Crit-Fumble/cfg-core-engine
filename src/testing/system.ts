@@ -1,5 +1,5 @@
 /** A stand-in game system for engine tests: it has no rule the 5e system has, so a test that passes with it proves the engine needs none. */
-import { MOVEMENT_LABEL } from '../types/movement.ts'
+import { MOVEMENT_LABEL } from '../config/movement.ts'
 import type { ServerMessage } from '../types/protocol.ts'
 import { TEST_GRID } from './rules.ts'
 import type { GameSystem } from '../types/system/system.ts'

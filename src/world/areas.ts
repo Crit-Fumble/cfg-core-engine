@@ -20,7 +20,8 @@
  * round of the world's clock ends. The rounds each has spent in each region are kept with the table, so a
  * hazard's hours go on counting though one steps out and back, or the table closes and opens again.
  */
-import { cellsOf, type Space } from '../utils/footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import { cellsOf } from '../utils/footprint.ts'
 import type { GameMap, Region, Thing } from '../types/map.ts'
 import type { HazardAt } from '../types/system/system.ts'
 import type { Events, Holder } from './events.ts'

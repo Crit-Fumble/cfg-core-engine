@@ -91,7 +91,6 @@ export type Tile = {
  * soil are.
  */
 export type Surface = Pick<Tile, 'climbable' | 'liquid' | 'soil' | 'chasm'>
-export const SURFACE_KEYS = ['climbable', 'liquid', 'soil', 'chasm'] as const satisfies readonly (keyof Surface)[]
 
 /** A tile placed in a cell, turned clockwise by `turn` degrees, and what this one does in place of its kind's. */
 export type Placed = { tile: string; turn?: number } & Surface
@@ -123,8 +122,7 @@ export type Thing = {
 export type HeldItem = { name: string; count: number }
 
 /** How a character does something with a thing, as 5e names it: the Utilize, Search or Study action, or the free object interaction. */
-export const INTERACTION_KINDS = ['utilize', 'interact', 'search', 'study'] as const
-export type InteractionKind = (typeof INTERACTION_KINDS)[number]
+export type InteractionKind = 'utilize' | 'interact' | 'search' | 'study'
 
 /**
  * Something a character beside a thing may do with it, as a Game Master sets it: its id on the thing,
@@ -188,8 +186,7 @@ export type Way =
   | { id: string; kind: 'edge'; name?: string; level: number; side: Side; to: Destination }
 
 /** How lit a place is, as the SRD's Vision and Light has it: Bright Light, Dim Light or Darkness. */
-export const LIGHT_LEVELS = ['dark', 'dim', 'bright'] as const
-export type LightLevel = (typeof LIGHT_LEVELS)[number]
+export type LightLevel = 'dark' | 'dim' | 'bright'
 
 /**
  * A light placed on a level, as Foundry's AmbientLight document (owner, 2026-11-28), in squares and feet: its id on the

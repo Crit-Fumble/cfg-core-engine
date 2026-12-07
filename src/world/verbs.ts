@@ -13,14 +13,15 @@
  * (turns.ts). A hostile verb taken on a target is told, as it starts a fight. The world asks here
  * for the verbs a character's pace follows.
  */
-import type { Cover } from '../utils/cover.ts'
-import { centerOf, shapeOf, squaresApart, type Space } from '../utils/footprint.ts'
+import type { Cover } from '../types/cover.ts'
+import type { Space } from '../types/footprint.ts'
+import type { Rng } from '../types/dice.ts'
+import { centerOf, shapeOf, squaresApart } from '../utils/footprint.ts'
 import type { Verb } from '../types/actions.ts'
 import type { Side } from '../types/encounter.ts'
 import type { Vec } from '../types/grid.ts'
 import type { ServerMessage } from '../types/protocol.ts'
 import type { Aimed, GameSystem, Logged, Outcome, Situation } from '../types/system/system.ts'
-import type { Rng } from '../utils/dice.ts'
 import { chosenVerb, optionVerbs } from '../utils/verbs.ts'
 
 /**

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { RING_COLORS, drawnStyle } from './token.ts'
+import { RING_COLORS } from '../config/token.ts'
+import { drawnStyle } from './token.ts'
 
 test('a token\'s ring is on by default for a 1-Bit Pack actor and off for any other picture, as Foundry\'s; its settings win', () => {
   const sprite = 'kenney/1-bit-pack/actors/horse.png'

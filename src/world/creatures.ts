@@ -22,7 +22,9 @@
  * The world owns the players and the places; it hands the creatures what they need of it, and nothing here knows a rule
  * of any game system.
  */
-import { covers, fitsOn, squaresApart, standsOn, takenOn, type Space } from '../utils/footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import type { Rng } from '../types/dice.ts'
+import { covers, fitsOn, squaresApart, standsOn, takenOn } from '../utils/footprint.ts'
 import { KIND_PICTURE } from '../config/sprites.ts'
 import type { Look } from '../types/creation.ts'
 import type { CreatureDef } from '../types/creature.ts'
@@ -34,7 +36,6 @@ import { facingOfCellStep } from '../utils/cells.ts'
 import { floorAt, wayInto } from '../utils/height.ts'
 import { directs } from '../utils/roles.ts'
 import type { GameSystem, Logged } from '../types/system/system.ts'
-import type { Rng } from '../utils/dice.ts'
 import type { Heading } from './behavior.ts'
 import { Driving } from './driving.ts'
 import { Minds } from './minds.ts'

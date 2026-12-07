@@ -1,0 +1,16 @@
+/** A sound the game plays (config/sounds.ts). */
+export type SoundId =
+  | 'door-open'
+  | 'door-close'
+  | 'creak'
+  | 'latch'
+  | 'coins'
+  | 'book'
+  | 'footsteps'
+  | 'blade'
+  | 'chop'
+  | 'pot'
+  | 'descent'
+  | 'sad-descent'
+  | 'night'
+  | 'stroll'

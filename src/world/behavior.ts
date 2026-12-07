@@ -7,7 +7,8 @@
  */
 import { cellsBeside } from '../utils/cells.ts'
 import { key, squares } from '../utils/grid.ts'
-import { squaresApart, type Space } from '../utils/footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import { squaresApart } from '../utils/footprint.ts'
 import type { Terrain, Vec } from '../types/grid.ts'
 
 /**

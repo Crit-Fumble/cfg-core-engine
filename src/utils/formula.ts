@@ -15,12 +15,10 @@
  * A formula is refused, never rolled in part, past its limits: so long a text, so many dice in a
  * term or rolled in all (rerolls and explosions counted), so many faces, so many terms, so deep.
  */
-import type { Rng } from './dice.ts'
+import type { RollData } from '../types/formula.ts'
+import type { Rng } from '../types/dice.ts'
 
 export const FORMULA_LIMITS = { length: 200, diceInTerm: 100, diceRolled: 300, faces: 1000, terms: 50, depth: 8 } as const
-
-/** The values `@path` reads: numbers, formulas as text, and objects of more. */
-export type RollData = { readonly [key: string]: number | string | RollData | undefined }
 
 /** A die rolled: its face, and whether it counts (not dropped or rerolled away). */
 type DieResult = { result: number; active: boolean }

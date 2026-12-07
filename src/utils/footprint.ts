@@ -3,16 +3,11 @@
  * Grid): a square block `size` squares across, `at` its north-west square, as a Foundry token's x and y are its top-left.
  * One square for Medium and smaller, 2 for Large, 3 for Huge, 4 for Gargantuan. Plain functions.
  */
+import type { Space } from '../types/footprint.ts'
 import type { Terrain, Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'
 import type { GridRules } from '../types/system.ts'
 import { isOpen } from './map.ts'
-
-/**
- * A creature's space: its north-west square and how many squares across. Squeezed into an opening (`takenOn`), the squares
- * it takes up are fewer: `width` across and `height` down, where either is less than its size.
- */
-export type Space = { at: Vec; size: number; width?: number; height?: number }
 
 /** How many squares across and down a space is. */
 export const acrossOf = (space: Space): number => space.width ?? space.size

@@ -1,8 +1,6 @@
 /** Dice. Every roll in the game goes through an Rng, so a test can script the faces. */
+import type { Rng } from '../types/dice.ts'
 import { randomInt } from 'node:crypto'
-
-/** Returns a face from 1 to `sides`. */
-export type Rng = (sides: number) => number
 
 export const cryptoRng: Rng = sides => randomInt(1, sides + 1)
 

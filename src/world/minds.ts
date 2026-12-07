@@ -4,7 +4,8 @@
  * follow, go home), walked a step at a time as its pace and the crowd allow (behavior.ts), or leapt. A creature in an
  * encounter walks only on its turns (turns.ts), toward where its events send it. Nothing here knows a rule of any game system.
  */
-import { cellsOf, centerOf, shapeOf, spaceCost, squaresApart, terrainFor, type Space } from '../utils/footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import { cellsOf, centerOf, shapeOf, spaceCost, squaresApart, terrainFor } from '../utils/footprint.ts'
 import { HEARING_SQUARES, KEEP_AWAY_SQUARES } from '../config/creatures.ts'
 import type { Disposition } from '../types/disposition.ts'
 import type { Vec } from '../types/grid.ts'

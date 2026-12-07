@@ -3,11 +3,10 @@
  * field naming the message. The server checks what arrives against its socket route's schemas.
  */
 
-import type { ChatView } from './chat.ts'
+import type { ChatView, RollMode } from './chat.ts'
 import type { Collection } from './documents.ts'
-import type { DrawMode } from '../utils/cards.ts'
-import type { RollMode } from '../config/chat.ts'
-import type { SoundId } from '../config/sounds.ts'
+import type { DrawMode } from './cards.ts'
+import type { SoundId } from './sounds.ts'
 import type { Disposition } from './disposition.ts'
 import type { MeasuredTemplate, TemplatePlaced } from './templates.ts'
 import type { CallAnswer, CallView, EventControl, HolderEvents, VisualEffect } from './events.ts'

@@ -1,4 +1,5 @@
 import type { EventCommand, EventTrigger, VisualEffect } from '../types/events.ts'
+import type { EveryOf } from '../types/lists.ts'
 
 /**
  * How much an event may hold: events on a holder, pages to an event, commands in a list, lists within lists, choices asking the
@@ -55,3 +56,6 @@ export const COMMAND_LABEL: Readonly<Record<EventCommand['do'], string>> = {
 export const EFFECT_LABEL: Readonly<Record<VisualEffect, string>> = {
   sparks: 'sparks', flame: 'a burst of flame', smoke: 'a puff of smoke', frost: 'frost', flash: 'a flash of light', mist: 'mist',
 }
+
+const visualEffects = ['sparks', 'flame', 'smoke', 'frost', 'flash', 'mist'] as const
+export const VISUAL_EFFECTS: EveryOf<VisualEffect, typeof visualEffects> = visualEffects

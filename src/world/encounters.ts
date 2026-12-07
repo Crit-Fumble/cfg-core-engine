@@ -19,10 +19,10 @@
  * timer stopped, until everyone in it is back or one who directs the scene goes on with it (turns.ts).
  */
 import type { CombatantView, EncounterView, Side } from '../types/encounter.ts'
-import type { Space } from '../utils/footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import type { Rng } from '../types/dice.ts'
 import type { ServerMessage } from '../types/protocol.ts'
 import type { GameSystem, Logged } from '../types/system/system.ts'
-import type { Rng } from '../utils/dice.ts'
 import type { KeptFight } from './kept.ts'
 import type { Place } from './places.ts'
 import { seer, type Notices } from './tactics.ts'

@@ -5,8 +5,10 @@
  * privately everyone sees was made, and only those it is whispered to, and its author unless it is
  * blind, see what it came to.
  */
-import type { RollMode } from '../config/chat.ts'
 import type { RollView } from './protocol.ts'
+
+/** Foundry's dice roll modes (CONST.DICE_ROLL_MODES), each a chat command of its own (config/chat.ts). */
+export type RollMode = 'publicroll' | 'gmroll' | 'blindroll' | 'selfroll'
 
 /** How a message was said: out of character, in it, as an emote, or a roll (Foundry's CHAT_MESSAGE_STYLES, a roll apart). */
 export type ChatStyle = 'ooc' | 'ic' | 'emote' | 'roll'

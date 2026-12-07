@@ -5,11 +5,11 @@
  * play does not open until someone mends it. Files kept by the party and solo tables before play was shared are not
  * read (owner, 2026-11-29: start fresh).
  */
-import { TEMPLATE_KINDS } from '../types/templates.ts'
+import { TEMPLATE_KINDS } from '../config/templates.ts'
+import { MOVEMENT_ACTIONS } from '../config/movement.ts'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { z } from 'zod'
-import { MOVEMENT_ACTIONS } from '../types/movement.ts'
 import { isFacing } from '../utils/facing.ts'
 import { isBuildTable, SHARED_PLAY, TABLE_ID_SHAPE } from '../utils/table-ids.ts'
 import { NOTHING_KEPT, type TableKept } from './kept.ts'

@@ -4,7 +4,8 @@
  * say. Pure, with no three.js and no DOM.
  */
 import { flood, key, trace } from './grid.ts'
-import { acrossOf, centerOf, downOf, squaresApart, type Space } from './footprint.ts'
+import type { Space } from '../types/footprint.ts'
+import { acrossOf, centerOf, downOf, squaresApart } from './footprint.ts'
 import type { Terrain, Vec } from '../types/grid.ts'
 
 /**
