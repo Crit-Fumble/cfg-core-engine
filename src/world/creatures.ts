@@ -81,8 +81,6 @@ export type CreatureHost = {
 /** How often a commanded creature may say or do something it is sent: as often as a player may speak. */
 const SAY_LIMIT = { count: 5, withinMs: 10_000 }
 
-export { EARLY_STEP_MS } from './driving.ts'
-
 export class Creatures {
   readonly #host: CreatureHost
   readonly #all = new Map<string, Creature>()
