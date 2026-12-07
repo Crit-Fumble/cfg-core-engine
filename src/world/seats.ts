@@ -33,12 +33,6 @@ import { landOn, playerView, roleIn, standing, type Body, type Place, type Playe
 import type { Scenes } from './scenes.ts'
 
 /**
- * The character a Player comes in as: its id, its name and look, and the game system's state for it,
- * rested; a mark of the sheet that state is made from, so what play made of one whose sheet changed is
- * carried onto its new state (GameSystem.carry); and the sheet as the game system shows it, which one
- * who directs the scene may read (by-hand.ts).
- */
-/**
  * A character as it comes into play: its id, name and look, its state as its sheet makes it and the mark of that sheet, the
  * sheet as shown, and its Actor's data where that was changed since play last wrote it, read over its state.
  */
