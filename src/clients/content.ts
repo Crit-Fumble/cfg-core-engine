@@ -23,10 +23,12 @@ import { onLayout } from '../utils/scale.ts'
 import { landingOf, type Landing } from '../utils/ways.ts'
 import { tokenOfThing } from '../content/props.ts'
 import { sceneFrom, sceneText, type ThingFor, type TokenFor } from '../content/scene-file.ts'
-import { ContentError, MAP_ID_SHAPE, firstIssue, mapFile, parseJson, tilesFile, worldFile } from '../content/schemas.ts'
+import { MAP_ID_SHAPE } from '../content/schemas/shapes.ts'
+import { ContentError, firstIssue, mapFile, parseJson, tilesFile, worldFile } from '../content/schemas/schemas.ts'
 import { actorOf, NO_ACTORS, tokenOf, type ActorLookup } from '../content/tokens.ts'
 
-export { ContentError, MAP_ID_SHAPE } from '../content/schemas.ts'
+export { ContentError } from '../content/schemas/schemas.ts'
+export { MAP_ID_SHAPE } from '../content/schemas/shapes.ts'
 export { NO_ACTORS, type ActorLookup } from '../content/tokens.ts'
 
 

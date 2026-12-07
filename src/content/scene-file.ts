@@ -23,7 +23,7 @@ import { floorOf, isOpen, mapSize, nearestOpenCell, placedAt } from '../utils/ma
 import { checkOptions } from '../utils/options.ts'
 import { inProvincialTile, sceneSuperTiles, superTilesOf } from '../utils/space.ts'
 import { landingOf, type Landing } from '../utils/ways.ts'
-import { ContentError, firstIssue, mapFile } from './schemas.ts'
+import { ContentError, firstIssue, mapFile } from './schemas/schemas.ts'
 import { isPropToken, thingOfToken, thingThrough, tokenOfThing } from './props.ts'
 import { actorOf, creatureOf, NO_ACTORS, tokenOf, type ActorLookup } from './tokens.ts'
 

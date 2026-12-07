@@ -17,7 +17,7 @@ import type { SheetView } from '../types/creation.ts'
 import { PROP_TYPE, PROPS_PACK, propFlags, propLook, propTile } from '../utils/props.ts'
 import type { DocumentPack } from '../types/system/system.ts'
 import { stableId } from '../utils/ids.ts'
-import { eventsShape, interactionsShape } from './schemas.ts'
+import { eventsShape, interactionsShape } from './schemas/events.ts'
 
 /** How far a prop's middle stands from its token's top-left corner each way, in squares; and how finely its place is kept. */
 const HALF = 0.5
