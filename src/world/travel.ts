@@ -8,11 +8,11 @@
 import type { Vec } from '../types/grid.ts'
 import type { GameMap, Way } from '../types/map.ts'
 import type { ServerMessage } from '../types/protocol.ts'
-import type { GridRules } from '../types/system.ts'
+import type { GridRules } from '../types/system/info.ts'
 import { cellsApart } from '../utils/cells.ts'
 import { wayOn } from '../utils/map.ts'
 import { landingOf, wayName, type Landing } from '../utils/ways.ts'
-import type { Logged } from '../types/system/system.ts'
+import type { Logged } from '../types/system/actions.ts'
 import type { Creatures } from './creatures.ts'
 import { landOn, playerView, type Place, type Player } from './places.ts'
 

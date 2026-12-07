@@ -6,7 +6,8 @@
  */
 import type { ServerMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
-import type { GameSystem, Logged } from '../types/system/system.ts'
+import type { Logged } from '../types/system/actions.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import type { Fights } from './fights.ts'
 import type { Player } from './places.ts'
 import type { Fighter } from './verbs.ts'

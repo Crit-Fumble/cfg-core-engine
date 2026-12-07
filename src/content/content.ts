@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, watch, writeFileSync } from 'node:fs'
 import { join, sep } from 'node:path'
 import type { Destination, GameMap, MapFile, Tile, WorldInfo } from '../types/map.ts'
-import type { OptionField } from '../types/system.ts'
+import type { OptionField } from '../types/system/info.ts'
 import { hexKey } from '../utils/hex.ts'
 import { floorOf, isOpen, sceneKey } from '../utils/map.ts'
 import { sceneSuperTiles } from '../utils/space.ts'

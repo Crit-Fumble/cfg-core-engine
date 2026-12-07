@@ -21,7 +21,8 @@ import type { Verb } from '../types/actions.ts'
 import type { Side } from '../types/encounter.ts'
 import type { Vec } from '../types/grid.ts'
 import type { ServerMessage } from '../types/protocol.ts'
-import type { Aimed, GameSystem, Logged, Outcome, Situation } from '../types/system/system.ts'
+import type { Aimed, Logged, Outcome, Situation } from '../types/system/actions.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import { chosenVerb, optionVerbs } from '../utils/verbs.ts'
 
 /**

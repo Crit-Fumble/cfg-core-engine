@@ -3,9 +3,9 @@
  * server judges with what its system states here, and sends the same to the browser, which
  * uses it to draw a step at its true cost and to choose a route.
  */
-import type { CreatureKind } from './creature.ts'
-import type { OwnSpeeds } from './movement.ts'
-import type { ScaleId } from './scale.ts'
+import type { CreatureKind } from '../creature.ts'
+import type { OwnSpeeds } from '../movement.ts'
+import type { ScaleId } from '../scale.ts'
 
 /** The game system the server plays, and the license text a client must show for its content. */
 export type SystemInfo = { id: string; label: string; attribution: string }

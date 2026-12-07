@@ -20,7 +20,7 @@ import type { CreatureDef, CreatureKind } from './creature.ts'
 import type { Vec } from './grid.ts'
 import type { SceneGrid } from './scale.ts'
 import type { Hex, SceneAt } from './space.ts'
-import type { Options } from './system.ts'
+import type { Options } from './system/info.ts'
 
 /**
  * How a tile is drawn: a model from a Kenney pack, sized one of two ways. Kit pieces that tile

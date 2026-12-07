@@ -10,7 +10,7 @@
 import type { Verb } from '../types/actions.ts'
 import type { HeldItem, Interaction, InteractionKind, Thing } from '../types/map.ts'
 import type { ServerMessage, ThingChange } from '../types/protocol.ts'
-import type { GridRules } from '../types/system.ts'
+import type { GridRules } from '../types/system/info.ts'
 import type { Space } from '../types/footprint.ts'
 import { squaresApart } from '../utils/footprint.ts'
 import { cellOf, floorKey, terrainOf, thingName, thingsChanged } from '../utils/map.ts'

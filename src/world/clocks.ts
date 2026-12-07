@@ -7,7 +7,8 @@
  * running down meanwhile; every character there whose player is away rests too and gets the same rest's benefit, as it
  * cannot lie down itself. A character on the road (journeys.ts) counts as resting does, and arrives when the clock skips.
  */
-import type { GameSystem, Logged } from '../types/system/system.ts'
+import type { Logged } from '../types/system/actions.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import type { Rng } from '../types/dice.ts'
 import type { Fighter } from './verbs.ts'
 import type { Player } from './places.ts'

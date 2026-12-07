@@ -9,7 +9,7 @@
  */
 import type { Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'
-import type { GridRules } from '../types/system.ts'
+import type { GridRules } from '../types/system/info.ts'
 import { cellsOf, fitsOn } from './footprint.ts'
 import { same, squares } from './grid.ts'
 import { chasmAt, clutterAt, isOpen, tilesAt } from './map.ts'

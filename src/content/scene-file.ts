@@ -16,7 +16,7 @@ import type {
   TokenFile,
 } from '../types/map.ts'
 import type { Hex } from '../types/space.ts'
-import type { OptionField, Options } from '../types/system.ts'
+import type { OptionField, Options } from '../types/system/info.ts'
 import { commandsOf } from '../utils/events.ts'
 import { sameHex } from '../utils/hex.ts'
 import { floorOf, isOpen, mapSize, nearestOpenCell, placedAt } from '../utils/map.ts'

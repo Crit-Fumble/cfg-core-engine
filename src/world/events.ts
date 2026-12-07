@@ -27,7 +27,8 @@ import type {
   CallAnswer, CallView, Comparison, EventCommand, EventCondition, EventControl, EventPage, EventTrigger, GameEvent, GmChoice, HolderEvents, KeptEvents,
   VisualEffect,
 } from '../types/events.ts'
-import type { GameSystem, Logged } from '../types/system/system.ts'
+import type { Logged } from '../types/system/actions.ts'
+import type { GameSystem } from '../types/system/system.ts'
 import { roleIn, type Place, type Player } from './places.ts'
 
 /** The most commands a run does before it waits for the next round to go on. */

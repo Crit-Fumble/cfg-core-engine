@@ -6,7 +6,7 @@
 import type { Space } from '../types/footprint.ts'
 import type { Terrain, Vec } from '../types/grid.ts'
 import type { GameMap } from '../types/map.ts'
-import type { GridRules } from '../types/system.ts'
+import type { GridRules } from '../types/system/info.ts'
 import { isOpen } from './map.ts'
 
 /** How many squares across and down a space is. */

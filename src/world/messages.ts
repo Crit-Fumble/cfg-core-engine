@@ -10,7 +10,7 @@
  */
 import type { LogMessage, PersonView, ServerMessage } from '../types/protocol.ts'
 import { directs } from '../utils/roles.ts'
-import type { Logged } from '../types/system/system.ts'
+import type { Logged } from '../types/system/actions.ts'
 import { History, type KeptLine } from './kept.ts'
 import { keptName, type Place, type Player } from './places.ts'
 
