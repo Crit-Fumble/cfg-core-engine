@@ -46,17 +46,25 @@ A module exports only what it holds, never a name from another module, so each n
 
 ## Tests
 
-A test sits beside the file it tests: `foo.ts` is tested by `foo.test.ts`, and by `foo.<aspect>.test.ts` when it has
-more than one. A test that plays the world through `testing/world.ts` sits beside the world file that holds what it
-tests, named for its aspect (`travel.ways.test.ts`); one that spans the whole world is `world.<aspect>.test.ts`.
+Each kind of test has one home, and reaches only as far as its home allows.
 
-`npm test` runs the layout check (below), then `node --test` over `src/**/*.test.ts` and the check's own test. The build
-leaves every test out of `dist/`, so none is published.
+- **A unit test** proves one file. It sits beside it: `foo.ts` is tested by `foo.test.ts`, and by `foo.<aspect>.test.ts`
+  when it has more than one. It imports what `foo.ts` may import, its own layer and the layers below, and `testing/`: a
+  test that plays the world through `testing/world.ts` sits beside the world file that holds what it tests, named for its
+  aspect (`travel.ways.test.ts`), and one that spans the whole world is `world.<aspect>.test.ts`.
+- **An integration test** proves several files together, through the highest of them. It sits beside that file, named
+  `foo.integration.test.ts` (or `foo.<aspect>.integration.test.ts`).
+- **End-to-end tests** drive a running process as its user does. The engine runs in no process of its own: a game that
+  plays it tests it end to end.
+
+`npm test` runs the layout check (below), then `node --test` over `src/**/*.test.ts`, integration tests included (they
+need nothing outside the process), and the check's own test. The build leaves every test out of `dist/`, so none is
+published.
 
 ## How it is enforced
 
 - `scripts/check-layer-order.mjs` reads every file in `src/` and fails on:
-  - an import that points up a layer (a test may import `testing/`);
+  - an import that points up a layer, a test's included (a test may import `testing/`);
   - a util that does I/O, uses the DOM or three.js, imports above `utils/` or holds module state;
   - a `process.env` read anywhere;
   - a module that exports a name another module holds;

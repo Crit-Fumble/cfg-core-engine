@@ -5,7 +5,8 @@
  * `src/` is one package, and its top-level folders are its layers (LAYERS, below). An import may point sideways or down
  * a layer, never up: an upward import welds a layer to everything above it. Beside the layer order this checks the rest
  * of docs/layout.md that a file's own text shows:
- *   upwardImports      an import that points up a layer (a test may import testing/, and is not checked for it)
+ *   upwardImports      an import that points up a layer, a test's included: a test imports what the file beside it may,
+ *                      and testing/ (the stand-in game system and test world)
  *   impureUtils        a utils/ file with I/O, the DOM, module state, or an import above utils
  *   envReads           a `process.env` read anywhere: the engine reads no environment
  *   reExports          a module that exports what another module holds, so its importers depend on both
@@ -221,10 +222,10 @@ for (const from of files) {
       continue
     }
     internalImports += 1
-    // A test may use the stand-in game system and test world (testing/), the layer above everything it tests.
-    if (test) continue
+    // A test imports what the file beside it may import, and the stand-in game system and test world (testing/) too.
+    if (test && headOf(hit.to) === 'testing') continue
     if (layerOf(hit.to) > layerOf(from)) found.upwardImports.add(`${from} -> ${hit.to}`)
-    if (head === 'utils' && !UTILS_MAY_IMPORT.has(headOf(hit.to))) impure = true
+    if (head === 'utils' && !test && !UTILS_MAY_IMPORT.has(headOf(hit.to))) impure = true
   }
   if (impure) found.impureUtils.add(from)
   if (test) continue
@@ -268,7 +269,8 @@ if (!unclassified.length && internalImports < MIN_EXPECTED_IMPORTS) {
 }
 const ADVICE = {
   upwardImports:
-    'Move the imported file down to the layer of its lowest consumer, or pass the value in from above.\n' +
+    'Move the imported file down to the layer of its lowest consumer, or pass the value in from above. A test that goes\n' +
+    'through a higher layer belongs beside the highest file it goes through (docs/layout.md, Tests).\n' +
     `Layers, lowest first: ${LAYERS.map((names) => names.join(', ')).join(' < ')}`,
   impureUtils: 'utils/ holds pure functions: move I/O to clients/, the DOM to dom/ or stage/, and state to the layer that owns it.',
   envReads: 'The engine reads no environment: take the value as an option from the game that uses the engine.',

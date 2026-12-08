@@ -77,6 +77,17 @@ describe('check-layer-order: the layer order', () => {
     assert.equal(runChecker(CLEAN).code, 0)
   })
 
+  test('fails on a test that imports above the file beside it', () => {
+    const reaching = `import { at } from './grid.ts'\nimport { World } from '../world/world.ts'\nat({ x: 0, y: 0 }); new World()\n`
+    failsNaming({ ...CLEAN, 'utils/grid.world.test.ts': reaching }, 'utils/grid.world.test.ts -> world/world.ts')
+  })
+
+  test('passes the same test as an integration test beside the highest file it goes through', () => {
+    const through = `import { World } from './world.ts'\nimport { at } from '../utils/grid.ts'\nat({ x: 0, y: 0 }); new World()\n`
+    const { code, out } = runChecker({ ...CLEAN, 'world/world.grid.integration.test.ts': through })
+    assert.equal(code, 0, out)
+  })
+
   test('ignores packages and paths that leave src/', () => {
     const version = `import pkg from '../../package.json'\nimport { z } from 'zod'\nexport const all = [pkg, z]\n`
     const { code, out } = runChecker({ ...CLEAN, 'config/version.ts': version })
