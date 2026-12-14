@@ -26,7 +26,7 @@ test('a player arrives on the start map at its spawn facing north, is told how t
       t: 'travel',
       travel: {
         group: ofType(ada.inbox, 'travel')[0]?.travel?.group ?? '', name: 'ada\'s character', paces: [...testSystem().travel!.paces], pace: 'normal',
-        moving: 'normal', forcedBy: null, members: ['ada\'s character'], mounts: [], party: false, canSet: true, riding: false,
+        moving: 'normal', forcedBy: null, members: ['ada\'s character'], mounts: [], party: false, canSet: true, riding: false, road: false,
         hard: { on: false, may: false, why: 'Every member must ride a mount.' },
       },
     },

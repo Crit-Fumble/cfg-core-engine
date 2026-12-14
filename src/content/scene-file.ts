@@ -13,7 +13,7 @@ import { GROUND_LEVEL, LEVEL_FEET, OUTSIDE_SCENE } from '../config/space.ts'
 import type { CreatureDef } from '../types/creature.ts'
 import type { LightFile, MapFile, RegionFile, SoundFile, TileFile, TokenFile } from '../types/map/files.ts'
 import type {
-  Floor, GameMap, Placed, PlacedLight, PlacedSound, Region, SceneTile, Spot, Thing, Tile,
+  Floor, GameMap, Placed, PlacedLight, PlacedSound, Region, RoadEncounters, SceneTile, Spot, Thing, Tile,
 } from '../types/map/map.ts'
 import type { Hex } from '../types/space.ts'
 import type { OptionField, Options } from '../types/system/info.ts'
@@ -176,6 +176,7 @@ export function sceneFrom(json: unknown, path: string, { catalog, world, startFi
     ...arrivalFloor!, id: file.id, world: world.id, name: file.name, grid, at, start, legend, tiles, levels: floors,
     ways: file.ways ?? [], regions: file.regions ?? [], events: file.events ?? [], arrival, rev, ...(file.music ? { music: file.music } : {}),
     ...(file.instance ? { instance: true } : {}),
+    ...(hasEncounters(file.encounters) ? { encounters: file.encounters } : {}),
     ...(file.folder ? { folder: file.folder } : {}),
     ...(file.sort ? { sort: file.sort } : {}),
   }
@@ -286,13 +287,17 @@ export type TokenFor = (creature: CreatureDef) => TokenFile
 /** A prop as its scene's file keeps it: a token, written with what it holds apart from its prop Actor, if any (props.ts). */
 export type ThingFor = (thing: Thing) => TokenFile
 
+/** Whether a map's encounters on the way name any table, the map's or a country's. */
+const hasEncounters = (encounters: RoadEncounters | undefined): encounters is RoadEncounters =>
+  !!encounters && (!!encounters.tables?.length || Object.values(encounters.countries ?? {}).some(tables => tables.length > 0))
+
 /**
  * A scene file as it is written: its creatures and props as Foundry's tokens, PlayTable's extras on its tokens and regions, and its
  * own events, under its flags.
  */
 function withFlags(
   file: MapFile, tokenFor: TokenFor, thingFor: ThingFor,
-): MapFile & { flags?: { playtable: { events?: unknown[]; music?: string; instance?: true } } } {
+): MapFile & { flags?: { playtable: { events?: unknown[]; music?: string; instance?: true; encounters?: RoadEncounters } } } {
   type Lists = {
     things?: Thing[]; creatures?: CreatureDef[]; tokens?: TokenFile[]; sceneTiles?: SceneTile[]; lights?: (PlacedLight | LightFile)[]
     sounds?: (PlacedSound | SoundFile)[]
@@ -305,8 +310,11 @@ function withFlags(
     const lists = { ...(tokens.length ? { tokens } : {}), ...(tiles.length ? { tiles } : {}), ...(lit.length ? { lights: lit } : {}) }
     return { ...each, ...lists, ...(heard.length ? { sounds: heard } : {}) } as L
   }
-  const { events, music, instance, ...rest } = level(file)
-  const flags = { ...(events?.length ? { events } : {}), ...(music ? { music } : {}), ...(instance ? { instance: true as const } : {}) }
+  const { events, music, instance, encounters, ...rest } = level(file)
+  const flags = {
+    ...(events?.length ? { events } : {}), ...(music ? { music } : {}), ...(instance ? { instance: true as const } : {}),
+    ...(hasEncounters(encounters) ? { encounters } : {}),
+  }
   return {
     ...rest, ...(file.levels ? { levels: file.levels.map(level) } : {}),
     ...(file.regions ? { regions: file.regions.map(each => ('_id' in each ? each : regionFileOf(each))) } : {}),

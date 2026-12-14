@@ -47,6 +47,8 @@ export type TravelView = {
   canSet: boolean
   /** On a map travelers cross, whether the character rides its group's token (world/riding.ts). */
   riding: boolean
+  /** Whether the character is away from the road in an encounter on the way, and may go back to the hex it left (world/roads.ts). */
+  road: boolean
   /**
    * Riding hard, where the game system has it (owner, 2026-11-30): whether it was chosen, whether the group may now (every member
    * there mounted, no mount tired), and why not; null for a system without it.

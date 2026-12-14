@@ -3,7 +3,8 @@
  * door, a teleporter or an elevator it uses), off a level's edge by an exit, or up or down a level
  * as a flyer or a fall goes. It comes out where the way leads, or in the nearest square with room
  * to it. Everyone on the place it leaves sees it go, and everyone on the one it comes to sees it
- * arrive; by a way, it goes in both places' logs.
+ * arrive; by a way, it goes in both places' logs. On a map travelers cross, a party's token taken by a way takes everyone
+ * riding it, each its own token where it comes out (owner, 2026-12-12: a hex linked to a scene).
  */
 import type { Vec } from '../types/grid.ts'
 import type { GameMap, Way } from '../types/map/map.ts'
@@ -29,6 +30,8 @@ type TravelHost = {
   placesOf(state: unknown, place: Place): number
   /** Brings a character down to what holds it up where it lands (heights.ts). */
   land(player: Player): void
+  /** Those riding a token a player leads with it, who go where it takes them (riding.ts); none for one who does not lead one. */
+  riders(player: Player): Player[]
   /** A character came into another world: its Actor is carried there (WorldOptions.carried). */
   carried(player: Player, world: string): void
   send(playerId: string, message: ServerMessage): void
@@ -79,10 +82,12 @@ export class Travel {
   /**
    * Moves a character to another place: onto the square it lands on, or the nearest one with room when that has none.
    * Into another world only where its player may be (Player.reach: owner, 2026-11-29, a party goes only where its Game
-   * Master's grant takes it, a solo player where their own reaches).
+   * Master's grant takes it, a solo player where their own reaches). Those riding a token it leads go with it, each as its own
+   * token beside where it lands, unless `carry` says not.
    */
-  transfer(player: Player, landing: Landing, by: Way | null): void {
+  transfer(player: Player, landing: Landing, by: Way | null, carry = true): void {
     const { body } = player
+    const riders = carry ? this.#host.riders(player) : []
     const place = this.#host.placeFor(player, landing.world, landing.scene, landing.level)
     if (!body || !place) return this.#host.send(player.id, { t: 'notice', text: 'That way leads nowhere now.' })
     if (!player.reach.has(landing.world)) return this.#host.send(player.id, { t: 'notice', text: 'That way leads into a world you may not enter.' })
@@ -100,6 +105,7 @@ export class Travel {
     this.#host.creatures.followers.bring(player, from)
     this.#host.sendZone(player.id)
     if (by) this.#host.tellOthers(player, { t: 'log', id: player.id, text: 'arrives.' })
+    for (const each of riders) this.transfer(each, { ...landing, at: { ...body.at } }, null, false)
   }
 
   /** Uses a door, a teleporter or an elevator the player's character stands on or beside: with an elevator, to go to `level`. */

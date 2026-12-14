@@ -45,6 +45,8 @@ type StepHost = {
   journeyMs(player: Player, into?: Vec): number | null
   /** A step's journey took so long, for the player's character and those riding with it (5e's Extended Travel). */
   journeyed(player: Player, ms: number): void
+  /** A step's journey on a map travelers cross that took no way passed on the road, where encounters come (roads.ts). */
+  onRoad(player: Player, ms: number): void
   /** The party's tokens on maps travelers cross (riding.ts). */
   riding: Riding
   leaps: Leaps
@@ -176,7 +178,8 @@ export class Steps {
     // A step off the level goes on where its exit leads; one onto stairs, where they lead.
     if (exit) return this.#host.travel.transfer(player, exit, null)
     const stairs = body.elevation === 0 && place.map.ways.find(way => way.kind === 'stairs' && wayOn(way, place.map.level) && same(way.at, to))
-    if (stairs) this.#host.travel.takeWay(player, stairs, null)
+    if (stairs) return this.#host.travel.takeWay(player, stairs, null)
+    if (journey !== null && reached) this.#host.onRoad(player, journey)
   }
 
   /** A leap by a player's character, across to a square or straight up (leaps.ts): its player is shown where it lands, everyone else told. */

@@ -38,6 +38,7 @@ import type { Areas } from '../areas.ts'
 import type { Clocks } from '../clocks.ts'
 import type { Groups } from '../groups.ts'
 import type { Riding } from '../riding.ts'
+import type { Roads } from '../roads.ts'
 import type { Journeys } from '../journeys.ts'
 import { MemoryDocuments, type DocumentStore } from '../documents.ts'
 import type { Resets } from '../resets.ts'
@@ -71,7 +72,7 @@ import type { Fighter } from '../verbs.ts'
 import { byHandFor, fightsFor, lootFor, musterFor, promptsFor } from './fighting.ts'
 import { areasFor, clocksFor, creaturesFor, eventsFor } from './happenings.ts'
 import { resetsFor, scenesFor, templatesFor, visionFor, zonesFor } from './maps.ts'
-import { groupsFor, heightsFor, journeysFor, leapsFor, mountsFor, ridingFor, stepsFor, travelFor } from './moving.ts'
+import { groupsFor, heightsFor, journeysFor, leapsFor, mountsFor, ridingFor, roadsFor, stepsFor, travelFor } from './moving.ts'
 import { Rounds } from './rounds.ts'
 import { chatFor, improvisedFor } from './talking.ts'
 import type { Wiring } from './wiring.ts'
@@ -132,6 +133,8 @@ export class World {
   readonly groups: Groups
   /** The party's tokens on maps travelers cross (riding.ts). */
   readonly riding: Riding
+  /** Encounters on the way, on maps travelers cross (roads.ts). */
+  readonly roads: Roads
   /** Each world's documents, where its Group actors are kept. */
   readonly documents: DocumentStore
   readonly #presence: Presence
@@ -197,6 +200,7 @@ export class World {
     this.heights = heightsFor(wiring)
     this.travel = travelFor(wiring)
     this.riding = ridingFor(wiring)
+    this.roads = roadsFor(wiring)
     this.steps = stepsFor(wiring)
     this.scenes = scenesFor(wiring)
     this.prompts = promptsFor(wiring)

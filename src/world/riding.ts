@@ -76,6 +76,11 @@ export class Riding {
     this.#set(player, { id: group._id, name: group.name })
   }
 
+  /** Those riding a player's token with it, it not among them; none for one walking its own. */
+  aboard(player: Player): Player[] {
+    return player.riding ? this.#riders(player.place, player.riding.id).filter(each => each !== player) : []
+  }
+
   /** A rider steps off, to walk its own token on the map until it boards again or leaves it. */
   stepOff(player: Player): void {
     if (!player.riding) return

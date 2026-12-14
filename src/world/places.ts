@@ -121,6 +121,8 @@ export type Player = {
    */
   riding: { id: string; name: string } | null
   alone: boolean
+  /** Away from the road in an encounter on the way (roads.ts), the hex it left, to go back to; null for one on no such encounter. */
+  road: Landing | null
 }
 
 /** How many of a cell's places the characters and creatures standing in it take. */

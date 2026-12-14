@@ -119,6 +119,18 @@ const MOST_HOARD_TABLES = 10
 /** The world's Rollable Tables a container's hoard rolls on as it is first opened, by their ids. */
 export const hoardTables = z.array(z.string().regex(DOCUMENT_ID_SHAPE)).min(1).max(MOST_HOARD_TABLES)
 
+/** The most Rollable Tables a map's, or one country's, encounters on the way roll on, and the most countries given tables of their own. */
+const MOST_ROAD_TABLES = 10
+const MOST_ROAD_COUNTRIES = 32
+
+const roadTables = z.array(z.string().regex(DOCUMENT_ID_SHAPE)).max(MOST_ROAD_TABLES)
+
+/** A map's encounters on the way (types/map/map.ts RoadEncounters): its tables, and each country's in their place. */
+export const roadEncounters = z.object({
+  tables: roadTables.optional(),
+  countries: z.record(z.string().regex(TERRAIN_SHAPE), roadTables).refine(each => Object.keys(each).length <= MOST_ROAD_COUNTRIES).optional(),
+}).strict()
+
 export const height = z.number().int().min(LOWEST_LEVEL_FEET).max(TALLEST_LEVEL_FEET)
 
 /** A picture laid on a level: one of a member's pictures, by its link. */

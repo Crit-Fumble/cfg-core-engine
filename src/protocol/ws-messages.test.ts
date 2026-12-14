@@ -59,6 +59,8 @@ const EVERY_KIND: { [T in ClientMessage['t']]: Extract<ClientMessage, { t: T }> 
   reactions: { t: 'reactions', mode: 'auto' },
   'group.leave': { t: 'group.leave' },
   'group.split': { t: 'group.split' },
+  'road.back': { t: 'road.back' },
+  'road.encounter': { t: 'road.encounter', id: 'someone' },
   'choice.mode': { t: 'choice.mode', choice: 'luck', mode: 'always' },
   'encounter.order': { t: 'encounter.order', ids: ['a', 'b'] },
   'rest': { t: 'rest', id: 'someone', kind: 'long' },

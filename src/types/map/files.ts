@@ -4,8 +4,8 @@ import type { GameEvent } from '../events.ts'
 import type { CreatureDef, CreatureKind } from '../creature.ts'
 import type { Vec } from '../grid.ts'
 import type {
-  Floor, GameMap, HeldItem, Interaction, LightLevel, Placed, PlacedLight, PlacedSound, Region, SceneTexture, SceneTile, StartScene,
-  Surface, Thing, Way,
+  Floor, GameMap, HeldItem, Interaction, LightLevel, Placed, PlacedLight, PlacedSound, Region, RoadEncounters, SceneTexture, SceneTile,
+  StartScene, Surface, Thing, Way,
 } from './map.ts'
 
 /** A light as a scene's file keeps it, Foundry's AmbientLight document in squares: `x` and `y` its middle, its reach under `config`. */
@@ -85,6 +85,8 @@ export type MapFile = Pick<GameMap, 'id' | 'name' | 'grid' | 'at' | 'ground' | '
   music?: string
   /** Whether each party and each solo player plays a copy of its own (owner, 2026-11-29); kept under `flags.playtable`. */
   instance?: boolean
+  /** On a map travelers cross, the Rollable Tables its encounters on the way roll on; kept under `flags.playtable`. */
+  encounters?: RoadEncounters
   /** The folder of the Scenes directory it is in, by id; none, or null, for none. */
   folder?: string | null
   /** Where it is placed among the scenes of its folder, as Foundry's Scene `sort`; none for 0. */

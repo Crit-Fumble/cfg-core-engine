@@ -197,6 +197,20 @@ test('PlayTable\'s own extras are written under Foundry\'s flags.playtable, read
   assert.deepEqual([bare.levels[0]!.creatures[0]!.events, bare.regions[0]!.events, bare.events], [[], [], []])
 })
 
+test('a scene\'s tables for encounters on the way, its own and each country\'s, are kept under flags.playtable; none set, none written', () => {
+  const encounters = { tables: ['wildsTable00001'], countries: { swamp: ['bogTable0000001'] } }
+  const dir = yardFolder({ ...GOOD_SCENE, flags: { playtable: { encounters } } })
+  const content = loadContent(dir, RULES)
+  assert.deepEqual(content.scenes.get(sceneKey('yards', 'yard'))!.encounters, encounters)
+  const fileOf = () => JSON.parse(readFileSync(join(dir, 'worlds', 'yards', 'scenes', 'yard.json'), 'utf8'))
+  saveScene(content, 'yards', { ...GOOD_SCENE, encounters })
+  assert.deepEqual(fileOf().flags.playtable.encounters, encounters)
+  saveScene(content, 'yards', { ...GOOD_SCENE, encounters: { tables: [], countries: {} } })
+  assert.equal(fileOf().flags?.playtable?.encounters, undefined)
+  assert.equal(loadContent(dir, RULES).scenes.get(sceneKey('yards', 'yard'))!.encounters, undefined)
+  assert.throws(() => saveScene(content, 'yards', { ...GOOD_SCENE, encounters: { tables: Array(11).fill('t') } }), ContentError, 'at most ten tables')
+})
+
 /** Ada's world Actors: a goblin brought in from the pack, and an innkeeper of the world's own. */
 const GOBLIN_UUID = 'Compendium.srd52.monsters.Actor.GoblinGoblinGobli'
 const GOBLIN = {

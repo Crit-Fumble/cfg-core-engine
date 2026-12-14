@@ -163,6 +163,12 @@ export type ClientMessage =
   /** On a map travelers cross, the player's character steps off its group's token, or splits off with a group of its own (world/riding.ts). */
   | { t: 'group.leave' }
   | { t: 'group.split' }
+  /**
+   * Encounters on the way (world/roads.ts): the player's character goes back on the road from one, to the hex it left; one who
+   * directs the scene starts one for the token a character rides or walks, by its id.
+   */
+  | { t: 'road.back' }
+  | { t: 'road.encounter'; id: string }
   /** How the player's character makes one of its choices (world/prompts.ts): asking each time, or every time. */
   | { t: 'choice.mode'; choice: string; mode: 'ask' | 'always' }
   /** One who directs the scene grants a player's character a rest, of a kind the game system names (5e: short or long). */

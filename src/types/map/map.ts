@@ -184,6 +184,12 @@ export type WayKind = 'stairs' | 'teleporter' | 'elevator' | 'edge'
  * choose. An edge takes one who walks off its side of the level's box. A way is named to players
  * by its name, or by its kind.
  */
+/**
+ * The encounters on the way of a map travelers cross (owner, 2026-12-12): the world's Rollable Tables, by id, rolled as each hour
+ * of a journey passes, the map's own and, for a country the game's catalog names (`travel.terrain`), that country's in their place.
+ */
+export type RoadEncounters = { tables?: string[]; countries?: Record<string, string[]> }
+
 export type Way =
   | { id: string; kind: 'stairs' | 'teleporter'; name?: string; at: Spot; to: Destination }
   | { id: string; kind: 'elevator'; name?: string; at: Vec; levels: number[] }
@@ -301,6 +307,8 @@ export type GameMap = Floor & {
   music?: string
   /** An instance (owner, 2026-11-29): each party, and each solo player, plays a copy of its own; none for one everyone shares. */
   instance?: boolean
+  /** On a map travelers cross, the Rollable Tables its encounters on the way roll on (world/roads.ts); none for none. */
+  encounters?: RoadEncounters
   /** The folder of the Scenes directory it is in, by id, as Foundry's Scene `folder`; none for none. */
   folder?: string
   /** Where it is placed among the scenes of its folder, as Foundry's Scene `sort`; none for 0. */

@@ -159,7 +159,7 @@ export class Groups {
       group: group._id, name: group.name, paces: [...rules.paces], pace, moving, forcedBy,
       members: group.system.members.map(member => names.get(member.actor) ?? 'A character'), party: Boolean(player.party),
       mounts: inPlay.filter(each => each.riding?.id === group._id).flatMap(each => this.#host.mountName(each) ?? []),
-      canSet: level >= OWNERSHIP.owner || directs(player.role), riding: player.riding !== null,
+      canSet: level >= OWNERSHIP.owner || directs(player.role), riding: player.riding !== null, road: player.road !== null,
       hard: this.#hardView(group, this.#membersAt(group, player)),
     }
   }

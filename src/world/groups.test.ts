@@ -32,7 +32,8 @@ test('a party has a Group actor in each world it plays in, as dnd5e keeps one, o
   }, 'its Game Master owns it and a Player observes it')
   assert.deepEqual(travelOf(ada.inbox), {
     group: group._id, name: 'The Delvers', paces: [{ id: 'slow', label: 'Slow' }, { id: 'normal', label: 'Normal' }, { id: 'fast', label: 'Fast' }],
-    pace: 'normal', moving: 'normal', forcedBy: null, members: ['ada\'s character', 'bo\'s character'], mounts: [], party: true, canSet: true, riding: false,
+    pace: 'normal', moving: 'normal', forcedBy: null, members: ['ada\'s character', 'bo\'s character'], mounts: [], party: true, canSet: true,
+    riding: false, road: false,
     hard: { on: false, may: false, why: 'Every member must ride a mount.' },
   })
   assert.equal(travelOf(bo.inbox)?.canSet, false)

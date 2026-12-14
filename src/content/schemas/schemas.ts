@@ -18,7 +18,7 @@ import {
   artSource, background, cell, COLOR_SHAPE, CREATURE_ID_SHAPE, DEGREES, depth, DOCUMENT_ID_SHAPE, feet, height,
   heldItems, hex, hoardTables, MAP_ID_SHAPE, MAX_NAME, MAX_SIDE, MODEL_SHAPE, MOST_CELL_DISTANCE, MOST_CREATURES, MOST_HEXES,
   MOST_IN_A_CELL, MOST_INTERACTIONS, MOST_LIGHTS, MOST_REGIONS, MOST_THINGS, MOST_TILES, MOST_WAYS, PACK_SHAPE,
-  quarterTurn, surface, TERRAIN_SHAPE, THING_ID_SHAPE, TILE_ID_SHAPE, TILE_SIZE, tileId, unflagged, within,
+  quarterTurn, roadEncounters, surface, TERRAIN_SHAPE, THING_ID_SHAPE, TILE_ID_SHAPE, TILE_SIZE, tileId, unflagged, within,
 } from './shapes.ts'
 import { interaction, events } from './events.ts'
 import { creature, token } from './tokens.ts'
@@ -253,6 +253,7 @@ export const mapFile = unflagged(z.object({
   sounds: sounds.optional(),
   music: loopSource.optional(),
   instance: z.boolean().optional(),
+  encounters: roadEncounters.optional(),
   folder: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/).nullable().optional(),
   sort: z.number().int().safe().optional(),
   background: background.optional(),

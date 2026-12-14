@@ -1,6 +1,6 @@
 /**
  * Moving, made for the world (world.ts) from its wiring (wiring.ts): journeys between scenes, riding and mounts, leaps,
- * heights, travel, each step, and how each party and solo character travels.
+ * heights, travel, each step, encounters on the way, and how each party and solo character travels.
  */
 import { Groups } from '../groups.ts'
 import { Heights } from '../heights.ts'
@@ -8,6 +8,7 @@ import { Journeys } from '../journeys.ts'
 import { Leaps } from '../leaps.ts'
 import { Mounts } from '../mounts.ts'
 import { Riding } from '../riding.ts'
+import { Roads } from '../roads.ts'
 import { Steps } from '../steps.ts'
 import { Travel } from '../travel.ts'
 import type { Wiring } from './wiring.ts'
@@ -70,6 +71,7 @@ export function travelFor(wiring: Wiring): Travel {
     placeFor: (each, worldId, scene, level) => world.scenes.placeFor(each, worldId, scene, level),
     scene: (worldId, scene) => world.scenes.scene(worldId, scene),
     land: each => world.heights.land(each),
+    riders: each => (world.riding.refusal(each) === null ? world.riding.aboard(each) : []),
     carried: (each, worldId) => { if (each.character) options.carried?.(each.character.id, worldId) },
   })
 }
@@ -87,7 +89,19 @@ export function stepsFor(wiring: Wiring): Steps {
   return new Steps({
     system, now, send, player, others, placesOf, sendPace, tellOthers, journeyMs: (each, into) => wiring.journeys().journeyMs(each, into), riding: world.riding,
     journeyed: (each, ms) => wiring.journeys().journeyed(each, ms),
+    onRoad: (each, ms) => world.roads.journeyed(each, ms),
     creatures: world.creatures, fights: world.fights, heights: world.heights, travel: world.travel, leaps: world.leaps, mounts: world.mounts,
+  })
+}
+
+export function roadsFor(wiring: Wiring): Roads {
+  const { world, now, send, players, player, log } = wiring
+  return new Roads({
+    now, send, players, player, log, scene: (worldId, scene) => world.scenes.scene(worldId, scene),
+    traveling: each => wiring.journeys().journeyMs(each) !== null, aboard: each => world.riding.aboard(each),
+    transfer: (each, landing) => world.travel.transfer(each, landing, null, false),
+    fighting: each => world.fights.combat.inEncounter(each.place, each.id), show: each => world.groups.show(each),
+    reset: (worldId, scene) => void world.resets.scene(worldId, scene),
   })
 }
 

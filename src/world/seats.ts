@@ -334,7 +334,8 @@ export class Seats {
       character: playing ? characterOf(playing, this.#host.system.movement.drawnScale(state)) : null,
       place, body, state, selected: {}, target: null, verbsSent: '',
       step: { endsAt: this.#host.now(), cost: 1, dashable: false, dashed: false },
-      paceSent: '', spokeAt: [], controlling: null, mount: null, riding: null, alone: false, reactions: playing && this.#autoReactions.has(id) ? 'auto' : 'ask',
+      paceSent: '', spokeAt: [], controlling: null, mount: null, riding: null, alone: false, road: null,
+      reactions: playing && this.#autoReactions.has(id) ? 'auto' : 'ask',
       choices: playing ? this.#choices.get(id) ?? {} : {}, rollMode: 'publicroll',
       away: false, driver: null,
     }

@@ -15,11 +15,11 @@ import type { World } from './world/world.ts'
  * What only one who directs the scene may ask: to put one in combat, begin a fight, end one or go on with a held one, bring a
  * character back, set a status, put one on a square or send a creature walking to one, hide a creature or show it, read a character's
  * sheet, change one by hand, call for a check, clear the chat, set the table's flags and variables, answer an event's call, or run,
- * hold or reset events.
+ * hold or reset events, or start an encounter on the way.
  */
 const DIRECTING: ReadonlySet<ClientMessage['t']> = new Set([
   'combat', 'combat.surprised', 'encounter.begin', 'encounter.end', 'encounter.resume', 'revive', 'status', 'place', 'sheet', 'bar', 'give',
-  'improvised.check', 'chat.clear', 'flag', 'variable', 'call.answer', 'event.control', 'go.to', 'hidden', 'reset',
+  'improvised.check', 'chat.clear', 'flag', 'variable', 'call.answer', 'event.control', 'go.to', 'hidden', 'reset', 'road.encounter',
 ])
 
 /** What a game does of what a player asks that the engine does not, for a player who is here. */
@@ -118,6 +118,12 @@ function handleNow<W extends World>(world: W, playerId: string, message: ClientM
       break
     case 'group.split':
       world.riding.split(player)
+      break
+    case 'road.back':
+      world.roads.back(player)
+      break
+    case 'road.encounter':
+      world.roads.start(player, message.id)
       break
     case 'reactions':
       seats.takeReactions(player, message.mode)

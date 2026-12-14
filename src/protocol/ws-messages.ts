@@ -86,6 +86,8 @@ const clientMessage = z.discriminatedUnion('t', [
   z.object({ t: z.literal('reactions'), mode: z.enum(['ask', 'auto']) }),
   z.object({ t: z.literal('group.leave') }),
   z.object({ t: z.literal('group.split') }),
+  z.object({ t: z.literal('road.back') }),
+  z.object({ t: z.literal('road.encounter'), id: z.string().min(1).max(ID_MAX) }),
   z.object({ t: z.literal('choice.mode'), choice: z.string().min(1).max(ID_MAX), mode: z.enum(['ask', 'always']) }),
   z.object({ t: z.literal('encounter.order'), ids: z.array(z.string().min(1).max(ID_MAX)).max(MOST_IN_ORDER) }),
   z.object({ t: z.literal('equip'), id: z.string().min(1).max(ID_MAX), item: z.string().min(1).max(ID_MAX), place: z.string().min(1).max(ID_MAX).nullable() }),
