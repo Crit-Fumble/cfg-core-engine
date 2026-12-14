@@ -85,14 +85,14 @@ export const isPropToken = (token: TokenFile): boolean => token.flags?.playtable
 
 /** A placed prop from its token, read through its Actor. */
 export function thingOfToken(token: TokenFile, actor: WorldDocument | null): Thing {
-  const { tile = '', interactions, events, climbable, liquid, soil, standing, container, items } = token.flags?.playtable ?? {}
+  const { tile = '', interactions, events, climbable, liquid, soil, standing, container, items, hoard } = token.flags?.playtable ?? {}
   const { scaleX: scale, src } = token.texture ?? {}
   const thing: Thing = {
     id: token._id, tile, x: token.x + HALF, y: token.y + HALF, ...(src ? { src, ...(standing ? { standing } : {}) } : {}),
     ...(token.rotation ? { turn: token.rotation } : {}), ...(scale !== undefined && scale !== 1 ? { scale } : {}),
     ...(token.actorId ? { actorId: token.actorId } : {}), ...(interactions ? { interactions } : {}), ...(events ? { events } : {}),
     ...(climbable === undefined ? {} : { climbable }), ...(liquid === undefined ? {} : { liquid }), ...(soil === undefined ? {} : { soil }),
-    ...(container === undefined ? {} : { container }), ...(items?.length ? { items } : {}),
+    ...(container === undefined ? {} : { container }), ...(items?.length ? { items } : {}), ...(hoard?.length ? { hoard } : {}),
   }
   return thingThrough(thing, actor)
 }
@@ -106,6 +106,7 @@ export function tokenOfThing(thing: Thing, actor: WorldDocument | null, name: st
     tile: thing.tile, ...(kept.interactions ? { interactions: kept.interactions } : {}), ...(kept.events ? { events: kept.events } : {}),
     ...(source ? { source } : {}), ...(kept.standing ? { standing: true } : {}), ...surface,
     ...(thing.container === undefined ? {} : { container: thing.container }), ...(thing.items?.length ? { items: thing.items } : {}),
+    ...(thing.hoard?.length ? { hoard: thing.hoard } : {}),
   }
   const scaled = thing.scale !== undefined && thing.scale !== 1
   const texture = { ...(kept.src ? { src: kept.src } : {}), ...(scaled ? { scaleX: thing.scale, scaleY: thing.scale } : {}) }

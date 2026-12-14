@@ -115,6 +115,11 @@ export type Thing = {
    * name and how many. A character beside one takes what it holds; what play makes of it is its table's (world/loot.ts).
    */
   container?: boolean; items?: HeldItem[]
+  /**
+   * The world's Rollable Tables a container's hoard rolls on as it is first opened in play, by their ids, each drawn once and
+   * a table named twice drawn twice; what they draw is put in it with what it holds as built (world/loot.ts).
+   */
+  hoard?: string[]
 } & Surface
 
 /** An Item held on the map, as gear is carried: by its name, as the game system names it, and how many. */

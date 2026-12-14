@@ -5,7 +5,9 @@
  *
  * A character beside one is offered Take, each Item it holds an option, as the SRD's object interaction: the free one, and
  * in turns, once that is spent, the Utilize action. A container its events have locked (its self flag `locked`) offers
- * nothing until they unlock it. An Item put down on the ground goes as its last Item is taken.
+ * nothing until they unlock it. An Item put down on the ground goes as its last Item is taken. A container with a hoard
+ * (its `hoard` of the world's Rollable Tables) is offered Open the same way, until it is first opened: the game rolls its
+ * tables (`hoards`, which the game sets) and puts what they draw in it, and it offers Take from then on, until a reset.
  *
  * An Item is dropped on the map from the world's Items by one who directs the scene, anywhere, or from what a character
  * carries by its player, beside it, leaving its Inventory: on a character's or a creature's token, given to it, a creature
@@ -31,6 +33,8 @@ import type { Fighter } from './verbs.ts'
 
 const TAKE = 'take:'
 const TAKE_UTILIZE = 'take-utilize:'
+const OPEN = 'open:'
+const OPEN_UTILIZE = 'open-utilize:'
 /** The most different Items one thing holds. */
 const MOST_HELD = 50
 
@@ -44,25 +48,39 @@ type LootHost = {
   /** Gives a fighter something to carry, or takes some away below 0, saying `said` in the game log (null: the system's words). Returns why not. */
   carry(fighter: Fighter, item: string, count: number, said: readonly Logged[] | null): string | null
   send(playerId: string, message: ServerMessage): void
+  /** Tells the game log what a fighter did. */
+  log(fighter: Fighter, line: Logged): void
   /** What those on a map may take changed: each is told what it may do now. */
   offer(place: Place): void
 }
+
+/** Rolls a hoard's tables of a place's world, by their ids, for the one opening the container named: the Items they draw. */
+export type HoardRoller = (place: Place, tables: readonly string[], opener: Fighter, container: string) => HeldItem[]
 
 /** An Item as Take lists it: "Dagger", or "4 × Dagger" for more than one; and as the game log tells of it, "the Dagger". */
 const itemLabel = (item: HeldItem): string => (item.count === 1 ? item.name : `${item.count} × ${item.name}`)
 const itemWords = (item: HeldItem): string => (item.count === 1 ? `the ${item.name}` : itemLabel(item))
 
+const sameName = (a: HeldItem, b: HeldItem): boolean => a.name.toLowerCase() === b.name.toLowerCase()
+
 /** What a thing holds with an Item added, those of a name put together. */
 function withItem(held: readonly HeldItem[], item: HeldItem): HeldItem[] {
-  const same = held.find(each => each.name.toLowerCase() === item.name.toLowerCase())
+  const same = held.find(each => sameName(each, item))
   return same ? held.map(each => (each === same ? { ...each, count: each.count + item.count } : each)) : [...held, item]
 }
 
 export class Loot {
   readonly #host: LootHost
+  /** What rolls a container's hoard as it is first opened; with none, a hoard is never rolled and its container holds what it was built with. */
+  hoards: HoardRoller | null = null
 
   constructor(host: LootHost) {
     this.#host = host
+  }
+
+  /** Whether a thing's hoard waits to be rolled as it is first opened. */
+  #unopened(place: Place, thing: Thing & { id: string }): boolean {
+    return Boolean(this.hoards && thing.hoard?.length && !this.#host.things.opened(place, thing.id))
   }
 
   /** Whether a thing holds Items: a container, or Items put down on the ground. */
@@ -70,28 +88,42 @@ export class Loot {
     return thing.tile === ITEM_TILE || holdsItems(thing, place.map.tiles)
   }
 
-  /** Take, for each thing beside a space that holds Items and is not locked, each Item an option. */
+  /**
+   * For each thing beside a space that holds Items and is not locked: Open, while its hoard waits to be rolled; else Take, each
+   * Item it holds an option.
+   */
   verbs(place: Place, space: Space): Verb[] {
     const { actions } = this.#host.system
     const [free, utilize] = [actions.interactionCost('interact'), actions.interactionCost('utilize')]
-    return place.map.things.flatMap(thing => {
-      if (!thing.id || !this.holds(place, thing) || squaresApart(space, { at: cellOf(thing), size: 1 }) > 1) return []
-      const held = this.#host.things.held(place, thing as Thing & { id: string })
-      if (!held.length || this.#host.locked(place, thing.id)) return []
+    return place.map.things.flatMap(each => {
+      if (!each.id || !this.holds(place, each) || squaresApart(space, { at: cellOf(each), size: 1 }) > 1) return []
+      const thing = each as Thing & { id: string }
+      if (this.#host.locked(place, thing.id)) return []
       const name = this.#host.things.nameOf(place, thing)
-      const options = held.map((item, index) => ({ id: String(index), label: itemLabel(item) }))
-      const take = (id: string, label: string, short: string, cost: string): Verb => ({
-        id, label, short, icon: 'card_lift', cost, target: 'none', repeats: false, source: name, options,
+      const verb = (id: string, label: string, short: string, cost: string, options?: Verb['options']): Verb => ({
+        id, label, short, icon: 'card_lift', cost, target: 'none', repeats: false, source: name, ...(options ? { options } : {}),
       })
-      return [
-        take(`${TAKE}${thing.id}`, `Take (${name})`, 'Take', free),
-        ...(utilize === free ? [] : [take(`${TAKE_UTILIZE}${thing.id}`, `Take with the Utilize action (${name})`, 'Take (Utilize)', utilize)]),
+      const both = (prefix: string, utilizing: string, does: string, options?: Verb['options']): Verb[] => [
+        verb(`${prefix}${thing.id}`, `${does} (${name})`, does, free, options),
+        ...(utilize === free ? [] : [verb(`${utilizing}${thing.id}`, `${does} with the Utilize action (${name})`, `${does} (Utilize)`, utilize, options)]),
       ]
+      if (this.#unopened(place, thing)) return both(OPEN, OPEN_UTILIZE, 'Open')
+      const held = this.#host.things.held(place, thing)
+      if (!held.length) return []
+      return both(TAKE, TAKE_UTILIZE, 'Take', held.map((item, index) => ({ id: String(index), label: itemLabel(item) })))
     })
   }
 
-  /** A fighter takes an Item from a thing beside it, by a Take verb's id with its option; false for a verb that is none. */
+  /**
+   * A fighter opens a thing beside it whose hoard waits, or takes an Item from one, by an Open or Take verb's id with its
+   * option; false for a verb that is neither.
+   */
   take(place: Place, verb: string, fighter: Fighter): boolean {
+    const opening = verb.startsWith(OPEN) ? OPEN : verb.startsWith(OPEN_UTILIZE) ? OPEN_UTILIZE : null
+    if (opening) {
+      this.#open(place, verb.slice(opening.length), fighter)
+      return true
+    }
     const prefix = verb.startsWith(TAKE) ? TAKE : verb.startsWith(TAKE_UTILIZE) ? TAKE_UTILIZE : null
     if (!prefix) return false
     const [thingId = '', index = ''] = verb.slice(prefix.length).split('/')
@@ -148,6 +180,19 @@ export class Loot {
     if (pile) return this.#keep(place, pile as Thing & { id: string }, withItem(this.#host.things.held(place, pile as Thing & { id: string }), item))
     const thing = { id: `item-${randomUUID().slice(0, 8)}`, tile: ITEM_TILE, x: to.at.x + 0.5, y: to.at.y + 0.5, name: item.name, items: [item] }
     this.#host.things.add(place, thing)
+    this.#host.offer(place)
+  }
+
+  /** Opens a thing whose hoard waits: its tables rolled, what they draw put in it with what it holds, and the game log told what is in it. */
+  #open(place: Place, thingId: string, fighter: Fighter): void {
+    const thing = place.map.things.find(each => each.id === thingId) as (Thing & { id: string }) | undefined
+    if (!thing?.hoard || !this.hoards || !this.#unopened(place, thing)) return
+    const name = this.#host.things.nameOf(place, thing).toLowerCase()
+    const drawn = this.hoards(place, thing.hoard, fighter, name)
+    const held = drawn.reduce((all, item) => (all.length < MOST_HELD || all.some(each => sameName(each, item)) ? withItem(all, item) : all),
+      this.#host.things.held(place, thing))
+    this.#host.things.open(place, thing.id, held)
+    this.#host.log(fighter, { text: held.length ? `opens the ${name}: ${held.map(itemLabel).join(', ')}.` : `opens the ${name}: it is empty.` })
     this.#host.offer(place)
   }
 

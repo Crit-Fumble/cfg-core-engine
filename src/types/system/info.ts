@@ -7,8 +7,11 @@ import type { CreatureKind } from '../creature.ts'
 import type { OwnSpeeds } from '../movement.ts'
 import type { ScaleId } from '../scale.ts'
 
-/** The game system the server plays, and the license text a client must show for its content. */
-export type SystemInfo = { id: string; label: string; attribution: string }
+/**
+ * The game system the server plays, the license text a client must show for its content, and the Item a character carries its
+ * coins as, by name, which a container holds and gives as any other Item (world/loot.ts); with none, the system names no coins.
+ */
+export type SystemInfo = { id: string; label: string; attribution: string; coins?: string }
 
 /** How a system moves a character on a grid of squares. */
 export type GridRules = {

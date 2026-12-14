@@ -48,7 +48,7 @@ export type TokenFile = {
     playtable: {
       events?: GameEvent[]; hireable?: boolean; rideable?: boolean; trained?: boolean; figure?: 'model'; source?: string; kind?: CreatureKind
       statBlock?: string
-      tile?: string; interactions?: Interaction[]; standing?: boolean; container?: boolean; items?: HeldItem[]
+      tile?: string; interactions?: Interaction[]; standing?: boolean; container?: boolean; items?: HeldItem[]; hoard?: string[]
     } & Surface
   }
 }

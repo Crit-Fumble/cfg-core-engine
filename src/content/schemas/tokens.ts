@@ -11,7 +11,7 @@ import { type EventCommand, type GameEvent } from '../../types/events.ts'
 import type { Facing } from '../../types/grid.ts'
 import { isFacing } from '../../utils/facing.ts'
 import {
-  artSource, cell, COLOR_SHAPE, CREATURE_ID_SHAPE, DEGREES, DOCUMENT_ID_SHAPE, heldItems, MAX_NAME,
+  artSource, cell, COLOR_SHAPE, CREATURE_ID_SHAPE, DEGREES, DOCUMENT_ID_SHAPE, heldItems, hoardTables, MAX_NAME,
   MAX_SIDE, MOST_INTERACTIONS, MOST_TOKEN_SQUARES, speed, STAT_BLOCK_SHAPE, surface, tileId, unflagged,
 } from './shapes.ts'
 import { interaction, trigger, events } from './events.ts'
@@ -104,7 +104,7 @@ export const token = z.object({
       source: z.string().max(MAX_NAME).optional(),
       kind: z.enum(CREATURE_KINDS).optional(), statBlock: z.string().regex(STAT_BLOCK_SHAPE).optional(),
       tile: tileId.optional(), interactions: z.array(interaction).max(MOST_INTERACTIONS).optional(), standing: z.boolean().optional(), ...surface,
-      container: z.boolean().optional(), items: heldItems.optional(),
+      container: z.boolean().optional(), items: heldItems.optional(), hoard: hoardTables.optional(),
     }).strict(),
   }).strict().optional(),
 }).strict()

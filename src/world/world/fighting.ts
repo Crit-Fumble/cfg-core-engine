@@ -69,6 +69,7 @@ export function lootFor(wiring: Wiring): Loot {
     system, things: world.fights.things, present: place => world.fights.present(place), send,
     locked: (place, thing) => world.events.flags.selfFlag(thingHolderId(place.map, thing), 'locked'),
     carry: (fighter, item, count, said) => world.byHand.carry(fighter, item, count, said),
+    log: (fighter, line) => world.fights.log(fighter, line),
     offer: place => world.fights.present(place).forEach(each => world.fights.verbs.send(each.fighter)),
   })
 }

@@ -113,6 +113,12 @@ export const unflagged = <T extends z.ZodType>(shape: T) => z.preprocess(read =>
 export const heldItems = z.array(z.object({ name: z.string().trim().min(1).max(MAX_NAME), count: z.number().int().min(1).max(MOST_HELD_COUNT) }).strict())
   .max(MOST_HELD_ITEMS)
 
+/** The most Rollable Tables a container's hoard rolls on. */
+const MOST_HOARD_TABLES = 10
+
+/** The world's Rollable Tables a container's hoard rolls on as it is first opened, by their ids. */
+export const hoardTables = z.array(z.string().regex(DOCUMENT_ID_SHAPE)).min(1).max(MOST_HOARD_TABLES)
+
 export const height = z.number().int().min(LOWEST_LEVEL_FEET).max(TALLEST_LEVEL_FEET)
 
 /** A picture laid on a level: one of a member's pictures, by its link. */

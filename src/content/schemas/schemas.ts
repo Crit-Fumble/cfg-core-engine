@@ -16,7 +16,7 @@ import { type Region, type Way } from '../../types/map/map.ts'
 import type { ScaleId } from '../../types/scale.ts'
 import {
   artSource, background, cell, COLOR_SHAPE, CREATURE_ID_SHAPE, DEGREES, depth, DOCUMENT_ID_SHAPE, feet, height,
-  heldItems, hex, MAP_ID_SHAPE, MAX_NAME, MAX_SIDE, MODEL_SHAPE, MOST_CELL_DISTANCE, MOST_CREATURES, MOST_HEXES,
+  heldItems, hex, hoardTables, MAP_ID_SHAPE, MAX_NAME, MAX_SIDE, MODEL_SHAPE, MOST_CELL_DISTANCE, MOST_CREATURES, MOST_HEXES,
   MOST_IN_A_CELL, MOST_INTERACTIONS, MOST_LIGHTS, MOST_REGIONS, MOST_THINGS, MOST_TILES, MOST_WAYS, PACK_SHAPE,
   quarterTurn, surface, TERRAIN_SHAPE, THING_ID_SHAPE, TILE_ID_SHAPE, TILE_SIZE, tileId, unflagged, within,
 } from './shapes.ts'
@@ -74,6 +74,7 @@ const thing = unflagged(z.object({
   events: events.optional(),
   container: z.boolean().optional(),
   items: heldItems.optional(),
+  hoard: hoardTables.optional(),
   // Placed from a prop Actor (props.ts): which of the world's, and its name as read through it.
   actorId: z.string().regex(DOCUMENT_ID_SHAPE).optional(),
   name: z.string().trim().min(1).max(MAX_NAME).optional(),

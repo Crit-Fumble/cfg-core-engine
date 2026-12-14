@@ -164,9 +164,9 @@ export class Chat {
     this.#post(player, 'emote', `${player.who.name ?? keptName(player)} ${text}`)
   }
 
-  /** A rollable table's draw card for a player (roll-tables.ts), in their roll mode, as Foundry's draw posts one. */
-  card(player: Player, card: { content: string; flavor: string; rolls?: RollView[]; table: string }): void {
-    this.#post(player, 'roll', card.content, { ...inMode(player, player.rollMode), ...card })
+  /** A rollable table's draw card for a player (roll-tables.ts), in their roll mode or the one given, as Foundry's draw posts one. */
+  card(player: Player, card: { content: string; flavor: string; rolls?: RollView[]; table: string }, mode: RollMode = player.rollMode): void {
+    this.#post(player, 'roll', card.content, { ...inMode(player, mode), ...card })
   }
 
   /** A whisper, to members at the table by name, those who direct a scene, the other players, or whoever whispered last. */

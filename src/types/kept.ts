@@ -99,8 +99,8 @@ export type KeptChat = {
 
 /**
  * What play made of a thing, as its table keeps it: its tile now, or null for gone (none for as built); a thing play put
- * down where the map had none, whole; and what it holds now, where that is not what it was built holding (world/loot.ts).
- * A table kept before things held Items keeps a thing's tile alone.
+ * down where the map had none, whole; what it holds now, where that is not what it was built holding; and whether its
+ * hoard has been opened and rolled (world/loot.ts). A table kept before things held Items keeps a thing's tile alone.
  */
-export type KeptThing = { tile?: string | null; thing?: Thing; items?: HeldItem[] }
+export type KeptThing = { tile?: string | null; thing?: Thing; items?: HeldItem[]; opened?: true }
 export type KeptThings = Record<string, string | null | KeptThing>

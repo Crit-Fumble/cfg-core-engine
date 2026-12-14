@@ -92,6 +92,17 @@ export class Things {
     this.#of(place).set(id, { ...was, items: [...items] })
   }
 
+  /** Whether a thing's hoard has been opened in play (loot.ts), since its table kept it or its scene was last reset. */
+  opened(place: Place, id: string): boolean {
+    return this.#changed.get(place)?.get(id)?.opened === true
+  }
+
+  /** A thing's hoard is opened, holding `items` now: kept with its table, so it rolls no more until its scene is reset. */
+  open(place: Place, id: string, items: readonly HeldItem[]): void {
+    const was = this.#of(place).get(id)
+    this.#of(place).set(id, { ...was, items: [...items], opened: true })
+  }
+
   /** A map, given again or first made: what became of its things is put back, and how it is walked is worked out again. */
   apply(place: Place): void {
     const changes = this.changes(place)
@@ -103,7 +114,7 @@ export class Things {
 
   /** What became of every thing, by its level's floorKey and its id, for its table to keep (kept.ts): a tile changed alone, as that tile. */
   keep(): Record<string, KeptThings> {
-    const kept = (each: KeptThing): KeptThings[string] => (each.thing || each.items ? each : (each.tile ?? null))
+    const kept = (each: KeptThing): KeptThings[string] => (each.thing || each.items || each.opened ? each : (each.tile ?? null))
     return Object.fromEntries([...this.#changed].map(([{ map }, changed]) => [
       floorKey(map.world, map.id, map.level), Object.fromEntries([...changed].map(([id, each]) => [id, kept(each)])),
     ]))

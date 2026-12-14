@@ -6,11 +6,14 @@ import { testMap } from '../testing/maps.ts'
 import { ofType, type Inbox } from '../testing/system.ts'
 import { GM, ROUND_MS, contentOf, eventOf, makeWorld } from '../testing/world.ts'
 
-/** A corridor with a chest holding two Sticks beside where characters arrive, and a crate further on that holds nothing as built. */
-function corridor(events: GameEvent[] = [], kept?: Parameters<typeof makeWorld>[2]) {
+/**
+ * A corridor with a chest holding two Sticks beside where characters arrive, its hoard rolling on the tables named, and a crate
+ * further on that holds nothing as built.
+ */
+function corridor(events: GameEvent[] = [], kept?: Parameters<typeof makeWorld>[2], hoard?: string[]) {
   const things: Thing[] = [
     {
-      id: 'chest', tile: 'chest', x: 2.5, y: 1.5, container: true, items: [{ name: 'Stick', count: 2 }], events,
+      id: 'chest', tile: 'chest', x: 2.5, y: 1.5, container: true, items: [{ name: 'Stick', count: 2 }], events, ...(hoard ? { hoard } : {}),
       interactions: [{ id: 'lock', name: 'Lock', kind: 'utilize' }],
     },
     { id: 'crate', tile: 'crate', x: 5.5, y: 1.5, container: true },
@@ -104,4 +107,66 @@ test('what things hold is kept by the table, and Reset Scene puts it back as bui
   gm.say({ t: 'reset', what: 'scene', id: 'corridor' })
   const cy = again.join('cy')
   assert.deepEqual(takes(cy.inbox).map(verb => verb.options?.map(option => option.label)), [['2 × Stick']], 'back as built')
+})
+
+/** The corridor with the chest's hoard rolling on the world's `gems` table twice, and a roller that gives a Ruby for each table. */
+function hoarded(kept?: Parameters<typeof makeWorld>[2]) {
+  const made = corridor([], kept, ['gems', 'gems'])
+  const rolled: { tables: readonly string[]; opener: string; container: string }[] = []
+  made.world.loot.hoards = (_place, tables, opener, container) => {
+    rolled.push({ tables, opener: opener.id, container })
+    return tables.map(() => ({ name: 'Ruby', count: 1 }))
+  }
+  return { ...made, rolled }
+}
+
+const opens = (inbox: Inbox) => (ofType(inbox, 'verbs').at(-1)?.verbs ?? []).filter(verb => verb.id.startsWith('open'))
+
+test('a container with a hoard offers Open until it is opened: its tables roll once, what they draw joins what it holds', () => {
+  const { join, round, rolled } = hoarded()
+  const ada = join('ada')
+  const bo = join('bo')
+  assert.deepEqual(opens(ada.inbox).map(verb => [verb.id, verb.label]), [['open:chest', 'Open (Chest)']])
+  assert.deepEqual(takes(ada.inbox), [], 'nothing is taken from it before it is opened')
+  ada.say({ t: 'select', cost: 'go', verb: 'open:chest' })
+  round()
+  assert.deepEqual(rolled, [{ tables: ['gems', 'gems'], opener: ada.id, container: 'chest' }], 'each table named is rolled, once')
+  assert.ok(ofType(bo.inbox, 'log').some(line => line.id === ada.id && line.text === 'opens the chest: 2 × Stick, 2 × Ruby.'))
+  assert.deepEqual(opens(ada.inbox), [], 'opened, it offers Open no more')
+  assert.deepEqual(takes(ada.inbox).map(verb => verb.options?.map(option => option.label)), [['2 × Stick', '2 × Ruby']])
+  ada.say({ t: 'select', cost: 'go', verb: 'take:chest/1' })
+  round()
+  assert.equal(rolled.length, 1, 'taking from it rolls nothing more')
+})
+
+test('an opened hoard is kept by the table; Reset Scene closes it again, to roll afresh as it is next opened', () => {
+  const first = hoarded()
+  const ada = first.join('ada')
+  ada.say({ t: 'select', cost: 'go', verb: 'open:chest' })
+  first.round()
+  const kept = first.world.keep()
+  assert.deepEqual(kept.things['test/corridor@0']?.chest, { items: [{ name: 'Stick', count: 2 }, { name: 'Ruby', count: 2 }], opened: true })
+  const again = hoarded(kept)
+  const bo = again.join('bo')
+  assert.deepEqual(opens(bo.inbox), [], 'still open')
+  assert.equal(takes(bo.inbox).length, 1, 'and what it held is there to take')
+  again.join('gm', GM).say({ t: 'reset', what: 'scene', id: 'corridor' })
+  const cy = again.join('cy')
+  assert.deepEqual(opens(cy.inbox).map(verb => verb.id), ['open:chest'], 'closed again, as built')
+})
+
+test('with no roller, a container\'s hoard is never rolled and it offers what it holds as built; locked, it offers nothing', () => {
+  const plain = corridor([], undefined, ['gems'])
+  const ada = plain.join('ada')
+  assert.deepEqual(opens(ada.inbox), [])
+  assert.equal(takes(ada.inbox).length, 1)
+  const locked = corridor([eventOf('locks', { on: 'used', interaction: 'lock' }, [{ do: 'set-self', flag: 'locked', to: true }])], undefined, ['gems'])
+  locked.world.loot.hoards = () => [{ name: 'Ruby', count: 1 }]
+  const bo = locked.join('bo')
+  assert.equal(opens(bo.inbox).length, 1, 'unlocked, it may be opened')
+  bo.say({ t: 'select', cost: 'go', verb: 'thing:chest:lock' })
+  locked.round()
+  bo.step(2, 1, 2)
+  locked.wait(1000)
+  assert.deepEqual(opens(bo.inbox), [])
 })
