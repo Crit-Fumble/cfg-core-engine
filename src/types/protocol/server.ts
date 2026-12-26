@@ -84,6 +84,9 @@ export type ThingChange = { id: string; tile: string | null; thing?: Thing }
 /** A creature that follows a player's character, as its player's hand shows it. */
 export type FollowerView = { id: string; name: string; kind: CreatureKind }
 
+/** What a commanded creature means to do next (world/fights/plans.ts): its name, in words, "Shortbow at Ava", and who it is taken on, by their id. */
+export type Meaning = { name: string; text: string; target: string | null }
+
 /**
  * A roll of the dice as the game log shows it: what it was for, the dice and what is added, each
  * face rolled, the total, and the number it had to reach and whether it did, where it had one.
@@ -201,6 +204,10 @@ export type ServerMessage =
   | { t: 'cue'; actor: string; why: string; by: string | null }
   /** The creatures the player commands now, each time that changes. */
   | { t: 'commanding'; ids: string[] }
+  /** What a creature the player commands may do now, as they take command of it and each time it changes: what a `take` intent chooses from. */
+  | { t: 'offers'; actor: string; verbs: Verb[] }
+  /** What a commanded creature on the map means to do next, for those who direct the scene, or null once it does it or no longer means to. */
+  | { t: 'means'; id: string; means: Meaning | null }
   /** Something the server tells the player alone. */
   | { t: 'notice'; text: string }
   /** A world document changed in play (a table's results drawn): a window open on it reads it again. */

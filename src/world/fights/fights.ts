@@ -24,8 +24,7 @@
 import { SETTING } from '../../config/settings.ts'
 import type { Vec } from '../../types/grid.ts'
 import type { ServerMessage } from '../../types/protocol/server.ts'
-import { coverOf } from '../../utils/cover.ts'
-import { covers, squaresApart } from '../../utils/footprint.ts'
+import { squaresApart } from '../../utils/footprint.ts'
 import { directs } from '../../utils/roles.ts'
 import type { Logged, Urged } from '../../types/system/actions.ts'
 import type { GameSystem } from '../../types/system/system.ts'
@@ -43,6 +42,7 @@ import { Verbs, type Fighter } from '../verbs.ts'
 import { Combat } from './combat.ts'
 import { Foresight } from './foresight.ts'
 import { Outcomes } from './outcomes.ts'
+import { Plans } from './plans.ts'
 import { Tokens } from './tokens.ts'
 
 export type FightHost = {
@@ -109,6 +109,8 @@ export class Fights {
   readonly #outcomes: Outcomes
   /** What verbs would come to, for those who direct the scene. */
   readonly foresight: Foresight
+  /** What commanded creatures mean to do. */
+  readonly plans: Plans
 
   constructor(host: FightHost) {
     this.#host = host
@@ -149,7 +151,7 @@ export class Fights {
     })
     this.verbs = new Verbs({
       system: host.system, rng: host.rng, send: host.send,
-      driverOf: fighter => this.#roster.driverOf(fighter),
+      driverOf: fighter => this.#roster.driverOf(fighter), commanderOf: fighter => this.#roster.commanderOf(fighter),
       spaceOf: fighter => {
         const where = this.#roster.where(fighter)
         return where ? this.#roster.takes(fighter, where) : null
@@ -164,21 +166,9 @@ export class Fights {
       sendPace: fighter => this.#sendPace(fighter),
       struck: fighter => this.#hostility.struck(fighter),
       situationOf: fighter => this.#outcomes.situationOf(fighter),
-      standingOn: (fighter, squaresOn, origin) => {
-        const where = this.#roster.where(fighter)
-        if (!where) return []
-        // One is in an area when any square of its space is (owner, 2026-11-28).
-        return this.present(where.place).flatMap(each => (squaresOn.some(at => covers(each, at)) ? [{
-          id: each.fighter.id, name: each.name, state: each.fighter.state, selected: this.verbs.selectedOf(each.fighter), hidden: each.hidden,
-          side: each.side, squares: squaresApart(this.#roster.takes(fighter, where), each),
-          cover: coverOf(where.place.map, origin, each, this.#roster.bodies(where.place, [each.fighter.id])),
-        }] : []))
-      },
+      standingOn: (fighter, squaresOn, origin) => this.#outcomes.standingOn(fighter, squaresOn, origin),
       carryOut: (fighter, target, outcomes) => this.#outcomes.carryOut(fighter, target, outcomes),
-      thingVerbs: fighter => {
-        const where = this.#roster.where(fighter)
-        return where && host.system.actions.status(fighter.state) === 'up' ? this.things.verbs(where.place, this.#roster.takes(fighter, where)) : []
-      },
+      thingVerbs: fighter => this.#outcomes.thingVerbs(fighter),
       useThing: (fighter, verb) => this.#outcomes.useThing(fighter, verb),
       resolve: (fighter, run, done) => host.resolve(fighter, run, done),
     })
@@ -186,7 +176,7 @@ export class Fights {
       ...host, roster: this.#roster, verbs: this.verbs, encounters: this.encounters, present: place => this.present(place),
       log: (fighter, line) => this.log(fighter, line), sendPace: fighter => this.#sendPace(fighter), settle: () => this.settle(),
       show: player => this.show(player), calm: ids => this.#hostility.calm(ids), hidden: id => this.#hidden.has(id),
-      fighterOf: player => this.fighterOf(player),
+      fighterOf: player => this.fighterOf(player), plans: () => this.plans,
     })
     this.#hostility = new Hostility({
       creatures: host.creatures, encounters: this.encounters, turns: this.combat.turns, verbs: this.verbs,
@@ -197,6 +187,11 @@ export class Fights {
       notices: (place, viewer, target) => this.#roster.notices(place, viewer, target),
       present: place => this.present(place),
       hidden: id => this.#hidden.has(id),
+    })
+    this.plans = new Plans({
+      system: host.system, creatures: host.creatures, roster: this.#roster, verbs: this.verbs, players: () => host.players(), send: host.send,
+      situationOf: fighter => this.#outcomes.situationOf(fighter), holds: fighter => this.combat.turns.holds(fighter),
+      select: (fighter, cost, verb) => this.select(fighter, cost, verb),
     })
   }
 
@@ -237,6 +232,7 @@ export class Fights {
     this.#host.send(player.id, { t: 'encounter', encounter: this.encounters.view(player.place) })
     if (fighter) this.combat.turns.resend(fighter)
     this.#hidden.show(player)
+    this.plans.show(player)
   }
 
   /** Whether a fighter hides from a player, who is told nothing of it (hiding.ts). */
@@ -327,12 +323,14 @@ export class Fights {
     const order = this.#roster.fighters().filter(fighter => !this.combat.turns.holds(fighter))
       .sort((a, b) => actions.initiative(b.state) - actions.initiative(a.state) || a.id.localeCompare(b.id))
     this.verbs.endRound(order)
+    this.plans.roundEnded(order)
     this.settle()
   }
 
   /** As the clock passes: hostile creatures notice who is near, and those on turns go on with them (turns.ts). */
   tick(now: number): void {
     this.#hostility.look()
+    this.plans.tick()
     this.combat.reactions.tick(now)
     this.combat.turns.tick(now)
   }
@@ -391,5 +389,4 @@ export class Fights {
   spoke(fighter: Fighter): void {
     if (this.#host.system.actions.heardAloud && this.#hidden.has(fighter.id)) this.#outcomes.carryOut(fighter, null, [{ revealed: true }])
   }
-
 }

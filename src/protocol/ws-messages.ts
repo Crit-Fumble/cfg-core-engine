@@ -162,6 +162,9 @@ const clientMessage = z.discriminatedUnion('t', [
       z.object({ do: z.enum(['approach', 'flee']), target: z.string().min(1).max(ID_MAX) }).strict(),
       z.object({ do: z.enum(['go-home', 'stay']) }).strict(),
       z.object({ do: z.enum(['say', 'emote']), text: z.string().trim().min(1).max(SAY_MAX) }).strict(),
+      z.object({
+        do: z.literal('take'), cost: z.string().min(1).max(ID_MAX), verb: z.string().min(1).max(ID_MAX), target: z.string().min(1).max(ID_MAX).nullable(),
+      }).strict(),
     ]),
   }),
 ]) satisfies z.ZodType<ClientMessage>

@@ -64,6 +64,8 @@ type VerbHost = {
   send(playerId: string, message: ServerMessage): void
   /** Who drives a fighter now, by their player id, to be told what it may do; null for nobody. */
   driverOf(fighter: Fighter): string | null
+  /** Who commands a creature nobody drives, by their player id, to be told what it may be sent to do (fights/plans.ts); null for nobody. */
+  commanderOf(fighter: Fighter): string | null
   /** The squares a fighter takes up where it stands (utils/footprint.ts), or null for one not on a map. */
   spaceOf(fighter: Fighter): Space | null
   /** Puts a line about a fighter in the game log, for everyone on its map. */
@@ -165,19 +167,23 @@ export class Verbs {
     }
   }
 
-  /** Tells whoever drives a fighter something, as a notice. */
+  /** Tells whoever drives a fighter, or commands it, something, as a notice. */
   notify(fighter: Fighter, text: string): void {
     this.#tell(fighter, { t: 'notice', text })
   }
 
-  /** Tells whoever drives a fighter what it may do, what they have selected for it and its target, when any of it has changed. */
+  /**
+   * Tells whoever drives a fighter what it may do, what they have selected for it and its target, when any of it has changed; or
+   * whoever commands a creature nobody drives, what it may do.
+   */
   send(fighter: Fighter): void {
     const driver = this.#host.driverOf(fighter)
-    if (!driver) return
+    const told = driver ?? this.#host.commanderOf(fighter)
+    if (!told) return
     const { actions } = this.#host.system
     const verbs = this.#offered(fighter)
     const aim = this.#host.foreseen(fighter, verbs)
-    const message: ServerMessage = {
+    const message: ServerMessage = !driver ? { t: 'offers', actor: fighter.id, verbs } : {
       t: 'verbs', verbs, selected: { ...fighter.selected }, targets: targetsOf(fighter),
       effects: actions.effects(fighter.state),
       status: actions.status(fighter.state),
@@ -186,7 +192,7 @@ export class Verbs {
     const sent = JSON.stringify(message)
     if (sent === fighter.verbsSent) return
     fighter.verbsSent = sent
-    this.#host.send(driver, message)
+    this.#host.send(told, message)
   }
 
   /** What a fighter may do now: its game system's verbs, and what it may do with things beside it. */
@@ -199,8 +205,8 @@ export class Verbs {
   }
 
   #tell(fighter: Fighter, message: ServerMessage): void {
-    const driver = this.#host.driverOf(fighter)
-    if (driver) this.#host.send(driver, message)
+    const told = this.#host.driverOf(fighter) ?? this.#host.commanderOf(fighter)
+    if (told) this.#host.send(told, message)
   }
 
   /** Takes one selected verb at a round's end: on its target when it needs one in reach and alive, skipped for a round with none. */

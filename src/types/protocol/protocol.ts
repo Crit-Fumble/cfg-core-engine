@@ -222,7 +222,7 @@ export type ClientMessage =
    * persona plays creatures this way, headless.
    */
   | { t: 'command'; id: string; on: boolean }
-  /** What a commanded creature does next: walks up to or keeps away from a player's character, goes home, stays, or says or does something. */
+  /** What a commanded creature does next: walks up to or keeps away from a player's character, goes home, stays, says or does something, or takes a verb. */
   | { t: 'intent'; actor: string; intent: Intent }
 
 /**
@@ -236,5 +236,10 @@ export type TurnView = {
   steed?: { id: string; verbs: Verb[]; selected: Record<string, string> }
 }
 
-/** An intent for a creature: the same deeds its rules can do, chosen by whoever commands it. */
-export type Intent = { do: 'approach' | 'flee'; target: string } | { do: 'go-home' | 'stay' } | { do: 'say' | 'emote'; text: string }
+/**
+ * An intent for a creature, chosen by whoever commands it: the same deeds its rules can do, or a verb it is offered (`offers`), for one
+ * of the game system's costs, with who it is taken on by their id, or null for one that needs no target (world/fights/plans.ts).
+ */
+export type Intent =
+  | { do: 'approach' | 'flee'; target: string } | { do: 'go-home' | 'stay' } | { do: 'say' | 'emote'; text: string }
+  | { do: 'take'; cost: string; verb: string; target: string | null }

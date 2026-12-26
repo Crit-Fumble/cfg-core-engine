@@ -3,8 +3,11 @@
  * carried out (types/system/actions.ts `Outcome`), and a thing beside it used.
  */
 import type { Vec } from '../../types/grid.ts'
+import type { Verb } from '../../types/actions.ts'
 import type { Logged, Outcome, Situation, Urged } from '../../types/system/actions.ts'
-import { awayFrom, squaresApart } from '../../utils/footprint.ts'
+import type { GameSystem } from '../../types/system/system.ts'
+import { coverOf } from '../../utils/cover.ts'
+import { awayFrom, covers, squaresApart } from '../../utils/footprint.ts'
 import { foes, type Present } from '../encounters.ts'
 import type { Hiding } from '../hiding.ts'
 import type { Place } from '../places.ts'
@@ -12,10 +15,11 @@ import type { Roster } from '../roster.ts'
 import { seer } from '../tactics.ts'
 import type { Things } from '../things.ts'
 import type { Turns } from '../turns/turns.ts'
-import type { Fighter } from '../verbs.ts'
+import type { Aim, Fighter } from '../verbs.ts'
 import type { Seer } from '../vision.ts'
 
 type OutcomesHost = {
+  system: GameSystem
   roster: Roster
   hidden: Hiding
   things: Things
@@ -61,6 +65,25 @@ export class Outcomes {
       closeFoe: Boolean(closeFoe), ...(closeFoe ? { closeFoeName: closeFoe.name } : {}),
       moved: this.#host.turns().isTurnOf(fighter) ? this.#host.turns().movement.moved(fighter) : null, time: where ? this.#host.time(where.place.map.world) : 0,
     }
+  }
+
+  /** Those standing on some squares of a fighter's map, each as a verb's target is: those in an area of effect. One is in it when any square of its space is (owner, 2026-11-28). */
+  standingOn(fighter: Fighter, squaresOn: readonly Vec[], origin: Vec): (Omit<Aim, 'at'> & { squares: number })[] {
+    const { roster } = this.#host
+    const where = roster.where(fighter)
+    if (!where) return []
+    return this.#host.present(where.place).flatMap(each => (squaresOn.some(at => covers(each, at)) ? [{
+      id: each.fighter.id, name: each.name, state: each.fighter.state, selected: this.#host.selectedOf(each.fighter), hidden: each.hidden,
+      side: each.side, squares: squaresApart(roster.takes(fighter, where), each),
+      cover: coverOf(where.place.map, origin, each, roster.bodies(where.place, [each.fighter.id])),
+    }] : []))
+  }
+
+  /** What a fighter up may do with the things beside it, as verbs. */
+  thingVerbs(fighter: Fighter): Verb[] {
+    const { roster, system, things } = this.#host
+    const where = roster.where(fighter)
+    return where && system.actions.status(fighter.state) === 'up' ? things.verbs(where.place, roster.takes(fighter, where)) : []
   }
 
   /** Carries out what a verb a fighter took did on the map (see above). */

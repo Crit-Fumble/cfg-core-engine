@@ -144,8 +144,8 @@ export class Followers {
     if (creature && creature.place === player.place && !creature.controller && directs(player.role)) creature.goal = { kind: 'go-to', at: to }
   }
 
-  /** What a commanded creature does next, as its commander says: the same deeds its rules can do. */
-  intent(player: Player, id: string, intent: Intent): void {
+  /** What a commanded creature does next, as its commander says: the same deeds its rules can do. A verb it takes is a plan (fights/plans.ts). */
+  intent(player: Player, id: string, intent: Exclude<Intent, { do: 'take' }>): void {
     const creature = this.#host.creature(id)
     if (!creature || creature.commander !== player.id || creature.controller) return
     if (intent.do === 'say' || intent.do === 'emote') {

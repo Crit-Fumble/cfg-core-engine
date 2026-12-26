@@ -1,5 +1,5 @@
 /** The socket protocol's version (types/protocol/), which a client names in its hello. */
-export const PROTOCOL_VERSION = 29
+export const PROTOCOL_VERSION = 30
 
 /** The longest thing a character can say at once, in characters. */
 export const SAY_MAX = 200

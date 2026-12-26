@@ -104,6 +104,12 @@ export class Roster {
     return this.#host.creatures.fighting(fighter.id)?.driver ?? null
   }
 
+  /** Who commands a creature nobody drives, by their player id; null for nobody. */
+  commanderOf(fighter: Fighter): string | null {
+    const creature = this.#host.creatures.fighting(fighter.id)
+    return creature && !creature.driver ? creature.commander : null
+  }
+
   /** Where a fighter is: its place, and its body there. */
   where(fighter: Fighter): { place: Place; body: Body } | null {
     const player = this.#host.player(fighter.id)

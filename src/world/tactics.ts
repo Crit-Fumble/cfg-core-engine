@@ -8,12 +8,13 @@
 import type { Verb } from '../types/actions.ts'
 import type { Space } from '../types/footprint.ts'
 import { shapeOf, squaresApart } from '../utils/footprint.ts'
+import { chosenVerb } from '../utils/verbs.ts'
 import { foes, type Present } from './encounters.ts'
 import type { Place } from './places.ts'
 import type { Seer } from './vision.ts'
 
 /** What a creature does next on its turn: strikes a foe with a verb, walks toward one until within reach of it, or nothing more. */
-type Beat = { take: Verb; target: string } | { toward: string; around: Space; within: number } | null
+type Beat = { take: Verb; target: string | null } | { toward: string; around: Space; within: number } | null
 
 /** Whether one on a map notices another, by its own senses (encounters.ts). */
 export type Notices = (place: Place, viewer: Seer, target: Seer) => boolean
@@ -39,9 +40,25 @@ export function beat(place: Place, me: Present, others: readonly Present[], verb
   return { toward: foe.fighter.id, around: shapeOf(foe), within: hostile[0]!.reach ?? 1 }
 }
 
-/** The verb that gives a creature more movement this turn (5e's Dash) and that it may still take, sparing the cost of its first hostile verb if it can. */
-export function moreMovement(verbs: readonly Verb[], spent: ReadonlySet<string>): Verb | null {
-  const striking = verbs.find(verb => verb.hostile && !verb.unavailable)?.cost
+/** What a creature is meant to take on its turn: a verb for one of the system's costs, and who on, by their id (fights/plans.ts). */
+export type Planned = { cost: string; verb: string; target: string | null }
+
+/**
+ * What a creature does next to take what it is meant to: takes it, its target within reach, or walks toward its target; null once
+ * it cannot, the verb offered no longer or its cost spent, or its target gone.
+ */
+export function planned(me: Present, others: readonly Present[], verbs: readonly Verb[], spent: ReadonlySet<string>, plan: Planned): Beat {
+  const verb = chosenVerb(verbs, plan.verb, plan.cost)
+  if (!verb || verb.unavailable || spent.has(verb.cost)) return null
+  const target = plan.target === null ? null : others.find(other => other.fighter.id === plan.target)
+  if (target === undefined) return null
+  if (!target || verb.reach === undefined || squaresApart(me, target) <= verb.reach) return { take: verb, target: plan.target }
+  return { toward: target.fighter.id, around: shapeOf(target), within: verb.reach }
+}
+
+/** The verb that gives a creature more movement this turn (5e's Dash) and that it may still take, sparing a cost if it can: its first hostile verb's, unless one is named. */
+export function moreMovement(verbs: readonly Verb[], spent: ReadonlySet<string>, sparing?: string): Verb | null {
+  const striking = sparing ?? verbs.find(verb => verb.hostile && !verb.unavailable)?.cost
   const open = verbs.filter(verb => verb.moves && !verb.unavailable && !spent.has(verb.cost))
   return open.find(verb => verb.cost !== striking) ?? open[0] ?? null
 }

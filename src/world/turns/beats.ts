@@ -1,6 +1,7 @@
 /**
- * A creature nobody drives playing its own turn (turns.ts, tactics.ts), a beat at a time so everyone sees it: it gets up, strikes,
- * steps, leaps or Dashes, or goes where its events send it and ends its turn there.
+ * A creature nobody drives playing its own turn (turns.ts, tactics.ts), a beat at a time so everyone sees it: it gets up, takes
+ * what its commander means it to (fights/plans.ts), strikes, steps, leaps or Dashes, or goes where its events send it and ends its
+ * turn there.
  */
 import { MOVEMENT_ACTIONS } from '../../config/movement.ts'
 import type { Verb } from '../../types/actions.ts'
@@ -11,7 +12,7 @@ import { arrived, nextMove, type Heading } from '../behavior.ts'
 import type { Encounter, Present } from '../encounters.ts'
 import type { Leaps } from '../leaps.ts'
 import type { Body, Place } from '../places.ts'
-import { beat, moreMovement, type Notices } from '../tactics.ts'
+import { beat, moreMovement, planned, type Notices, type Planned } from '../tactics.ts'
 import type { Fighter } from '../verbs.ts'
 import type { MovementHost, TurnMovement } from './movement.ts'
 
@@ -29,6 +30,10 @@ export type BeatsHost = Pick<MovementHost, 'system' | 'where' | 'offered'> & {
   stepCreature(fighter: Fighter, to: Vec, ms: number): void
   /** Where a creature's events send it (creatures.ts), which its turn follows before it fights by its tactic; null for none. */
   headingOf(fighter: Fighter): Heading | null
+  /** What its commander means a creature to take on its turn, before anything else; null for nothing. */
+  planOf(fighter: Fighter): Planned | null
+  /** What a creature was meant to take is taken, or cannot be. */
+  dropPlan(fighter: Fighter): void
   /** Whether a fighter waits on reactions its step drew (reactions.ts). */
   waiting(fighter: Fighter): boolean
 }
@@ -93,22 +98,28 @@ export class Beats {
     // A square is free for its space where no one else's space shares a square with it there.
     const size = this.#host.system.movement.space(fighter.state)
     const free = (at: Vec): boolean => !present.some(each => each.fighter !== fighter && overlaps({ at, size }, each))
+    const plan = this.#host.planOf(fighter)
+    const meant = plan && me ? planned(me, present, verbs, spent, plan) : null
+    // What it was meant to take and cannot, it does not: it does the next thing it would by itself.
+    if (plan && !meant) this.#host.dropPlan(fighter)
     // Where its events send it (owner, 2026-11-27: creatures' events run in fights), it goes, in place of its tactic; there, its turn ends.
-    const sent = this.#host.headingOf(fighter)
+    const sent = meant ? null : this.#host.headingOf(fighter)
     if (sent) this.#sent.add(fighter.id)
     else if (this.#sent.has(fighter.id)) return this.#turns.end(fighter)
-    const next = !sent && me ? beat(where.place, me, present, verbs, spent, this.#host.notices) : null
+    const next = meant ?? (!sent && me ? beat(where.place, me, present, verbs, spent, this.#host.notices) : null)
     const heading: Heading | null = sent ?? (next && 'toward' in next ? { toward: next.around.at, within: next.within, around: next.around } : null)
     if (next && 'take' in next) {
       this.#host.aim(fighter, next.target)
-      if (this.#turns.take(fighter, next.take)) return
+      const took = this.#turns.take(fighter, next.take)
+      if (meant) this.#host.dropPlan(fighter)
+      if (took || meant) return
     } else if (heading && !arrived(where.body.at, heading, size)) {
       const leaping = this.#turns.leaps()?.plan(fighter, where.place) ?? null
       const terrain = avoidingChasms(terrainFor(where.place.terrain, where.place.map, size, this.#host.system.grid.squeezes), where.place.map)
       const move = nextMove(terrain, where.body.at, heading, free, size, leaping)
       if (move && 'leap' in move && this.#turns.leaps()?.leapFor(fighter.id, move.leap)) return
       if (move && 'step' in move && this.#stepCreature(fighter, where, move.step)) return
-      const dash = moreMovement(verbs, spent)
+      const dash = moreMovement(verbs, spent, meant ? plan!.cost : undefined)
       if (dash && this.#turns.take(fighter, dash)) return
     }
     if (this.#turns.isTurnOf(fighter)) this.#turns.end(fighter)

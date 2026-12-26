@@ -304,8 +304,9 @@ export class Turns {
     this.#host.finished(encounter.place, ids)
   }
 
-  /** A fighter's turn is over: its leader's player gives a follower back, and its driver is told. */
+  /** A fighter's turn is over: what it meant to do on it with it, its leader's player gives a follower back, and its driver is told. */
   #close(fighter: Fighter): void {
+    this.#host.dropPlan(fighter)
     this.movement.close(fighter)
     const driver = this.#host.driverOf(fighter)
     this.#lent.get(fighter.id)?.()

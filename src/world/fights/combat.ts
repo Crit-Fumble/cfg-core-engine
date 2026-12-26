@@ -21,6 +21,7 @@ import type { Roster } from '../roster.ts'
 import { Turns } from '../turns/turns.ts'
 import type { Fighter, Verbs } from '../verbs.ts'
 import type { Seer } from '../vision.ts'
+import type { Plans } from './plans.ts'
 
 /** What the fights give fighting in an encounter: what their host gives them, and the parts they hold. */
 export type CombatHost = {
@@ -47,6 +48,8 @@ export type CombatHost = {
   calm(ids: readonly string[]): void
   hidden(id: string): boolean
   fighterOf(player: Player): Fighter | null
+  /** What commanded creatures mean to do. */
+  plans(): Plans
 }
 
 export class Combat {
@@ -94,6 +97,8 @@ export class Combat {
       finished: (_place, ids) => host.calm(ids),
       started: host.turnStarted,
       headingOf: fighter => host.creatures.headingOf(fighter.id),
+      planOf: fighter => host.plans().of(fighter),
+      dropPlan: fighter => host.plans().drop(fighter.id),
       waiting: fighter => this.reactions.waiting(fighter) || host.asking(fighter),
     })
     this.reactions = new Reactions({

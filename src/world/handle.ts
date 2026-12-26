@@ -224,9 +224,10 @@ function handleNow<W extends World>(world: W, playerId: string, message: ClientM
     }
     case 'command':
       creatures.followers.command(player, message.id, message.on)
+      fights.plans.offer(player, message.id)
       break
     case 'intent':
-      creatures.followers.intent(player, message.actor, message.intent)
+      fights.plans.intent(player, message.actor, message.intent)
       break
     case 'reset': {
       // Only in the world one directs: a creature's is the one its id names; anything else the world they are in.
