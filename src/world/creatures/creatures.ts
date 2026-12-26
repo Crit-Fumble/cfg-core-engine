@@ -71,6 +71,8 @@ export type CreatureHost = {
   stepped(id: string, place: Place, from: Vec): void
   /** Whether a creature goes by its turns in an encounter now. */
   onTurns(fighter: Fighter): boolean
+  /** A creature spoke aloud, which may give it away where it hides (Fights.spoke). */
+  spoke(fighter: Fighter): void
   /** Judges a step a creature on turns takes: null for one moving in real time; else how long it takes, or why it may not (turns.ts). */
   turnStep(fighter: Fighter, way: MovementAction, to: Vec, onTheSpot: boolean): { ms: number } | { refused: string } | null
   events(): Events
@@ -93,12 +95,13 @@ export class Creatures {
     this.#minds = new Minds({
       ...host, all: () => this.#all.values(), creature: id => this.#all.get(id), holderOf: creature => this.#holderOf(creature),
       spaceOf: creature => this.#spaceOf(creature), takes: creature => this.#takes(creature), log: (creature, line) => this.#log(creature, line),
-      turn: (id, disposition) => this.turn(id, disposition), driving: this.driving,
+      says: (creature, text) => this.#says(creature, text), turn: (id, disposition) => this.turn(id, disposition), driving: this.driving,
     })
     this.followers = new Followers({
       ...host, all: () => this.#all.values(), creature: id => this.#all.get(id), takes: creature => this.#takes(creature),
       spaceOf: creature => this.#spaceOf(creature), roomAt: (place, at, except, size) => this.#roomAt(place, at, except, size),
-      view: creature => this.#view(creature), log: (creature, line) => this.#log(creature, line), driving: this.driving,
+      view: creature => this.#view(creature), log: (creature, line) => this.#log(creature, line),
+      says: (creature, text) => this.#says(creature, text), driving: this.driving,
     })
     this.#spawns = new Spawns({
       ...host, all: () => this.#all.values(), creature: id => this.#all.get(id), has: id => this.#all.has(id),
@@ -359,8 +362,14 @@ export class Creatures {
   sayAs(player: Player, text: string): boolean {
     const creature = player.controlling ? this.#all.get(player.controlling) : undefined
     if (!creature) return false
-    this.#log(creature, { text: `says, "${text}"` })
+    this.#says(creature, text)
     return true
+  }
+
+  /** A creature says something aloud, which may give it away where it hides. */
+  #says(creature: Creature, text: string): void {
+    this.#log(creature, { text: `says, "${text}"` })
+    this.#host.spoke(creature.fighter)
   }
 
   hear(player: Player, text: string): void {

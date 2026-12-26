@@ -186,10 +186,10 @@ export type ServerMessage =
   /** What a character or a creature carries, holds and wears, sent when it changes to those who see its bars. */
   | { t: 'gear'; id: string; gear: GearView }
   /**
-   * A character or a creature on the player's map hides, drawn faint for this player ('faint') or not
-   * at all ('gone'), or with null is seen again.
+   * A character or a creature on the player's map hides, drawn faint for this player, who may see it, or with null hides no
+   * longer. One hidden from the player is no longer on their map at all (`actor.remove`).
    */
-  | { t: 'actor.hidden'; id: string; hidden: 'faint' | 'gone' | null }
+  | { t: 'actor.hidden'; id: string; hidden: 'faint' | null }
   /** A character or a creature on the player's map falls down, or with false gets up. */
   | { t: 'actor.down'; id: string; down: boolean; fallen: boolean }
   /** The conditions a character or a creature on the player's map has now, by id, as its token shows them. */

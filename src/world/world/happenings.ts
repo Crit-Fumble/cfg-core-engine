@@ -25,6 +25,7 @@ export function creaturesFor(wiring: Wiring): Creatures {
     places: placesOf,
     stepped: (id, place, from) => world.fights.stepped(id, place, from),
     onTurns: fighter => world.fights.combat.turns.holds(fighter),
+    spoke: fighter => world.fights.spoke(fighter),
     turnStep: (fighter, way, to, onTheSpot) => world.fights.combat.turnStep(fighter, way, to, onTheSpot),
     events: () => world.events,
     leaps: () => world.leaps,

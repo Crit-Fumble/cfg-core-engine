@@ -6,7 +6,9 @@
  * how well, and which they have explored, to draw the rest dark or fogged as Foundry does, and of those
  * seen or explored in part, point by point (utils/sight.ts); what each character explored is
  * kept with the table, point by point. One who directs a scene sees everything, as Foundry's
- * Game Master does.
+ * Game Master does; one who looks on with no character sees everyone but those hidden from them.
+ *
+ * One a Game Master hid, or a foe that hides (hiding.ts), is hidden from players: they are sent nothing of it, whoever looks.
  *
  * What a player sees is worked out again only as something it depends on changes: where the eyes
  * stand, what lights shine and where, and the map itself.
@@ -45,6 +47,8 @@ type VisionHost = {
   onLevel(place: Place): OnLevel[]
   /** The creatures following a player's character, by id. */
   followers(player: Player): readonly string[]
+  /** Whether one that hides is hidden from a player (Hiding.from). */
+  hiddenFrom(player: Player, id: string): boolean
   /** Sends a player a message as it is, past Vision. */
   deliver(playerId: string, message: ServerMessage): void
   /** Ones have come into a player's sight: what everyone else was told of them (their bars, their conditions), told them too. */
@@ -74,21 +78,12 @@ export class Vision {
     for (const [id, levels] of Object.entries(kept)) this.#explored.set(id, new Map(Object.entries(levels)))
   }
 
-  /**
-   * A message to a player, as Vision lets it through: null for one about someone out of their sight. One a Game Master hid is
-   * told only to those who direct the scene (owner, 2026-11-28), whoever else is looking.
-   */
+  /** A message to a player, as Vision lets it through: null for one about someone they do not see. One who directs the scene sees everyone. */
   pass(playerId: string, message: ServerMessage): ServerMessage | null {
     const player = this.#host.player(playerId)
-    if (player && !player.body && !directs(player.role)) {
-      if (message.t === 'zone') return { ...message, actors: message.actors.filter(actor => !actor.hidden) }
-      if (message.t === 'actor.add' && message.actor.hidden) return null
-    }
-    if (!player || !limited(player)) return message
+    if (!player || directs(player.role)) return message
     if (message.t === 'zone') {
-      const seen = this.#look(player)
-      const known = new Set([player.id, ...this.#host.followers(player)])
-      for (const each of this.#host.onLevel(player.place)) if (this.#spots(seen, each)) known.add(each.view.id)
+      const known = new Set(this.#visible(player).map(each => each.view.id))
       this.#known.set(player.id, known)
       this.#told.delete(player.id)
       return { ...message, actors: message.actors.filter(actor => known.has(actor.id)) }
@@ -96,48 +91,41 @@ export class Vision {
     const known = this.#known.get(player.id)
     if (!known) return message
     if (message.t === 'actor.add') {
-      const seen = this.#seen.get(player.id)
       const one = this.#host.onLevel(player.place).find(each => each.view.id === message.actor.id)
-      const spotted = seen?.map === player.place.map && (one ? this.#spots(seen, one) : seenAt(seen, message.actor))
-      if (message.actor.id !== player.id && !spotted) return null
+      const visible = one ? this.#sees(player, one) : !message.actor.hidden && this.#seesPoint(player, message.actor)
+      if (message.actor.id !== player.id && !visible) return null
       known.add(message.actor.id)
       return message
     }
     if (message.t === 'actor.remove') return known.delete(message.id) ? message : null
     if (ABOUT_ONE.has(message.t) && !known.has((message as { id: string }).id)) return null
-    if (message.t === 'effect') {
-      const seen = this.#seen.get(player.id)
-      return seen?.map === player.place.map && seenAt(seen, message) ? message : null
-    }
+    if (message.t === 'effect') return this.#seesPoint(player, message) ? message : null
     return message
   }
 
-  /** As the clock ticks: each player who plays a character is told what came into their sight and what left it, and what they see. */
+  /** As the clock ticks: each player is told what came into their sight and what left it, and what they see. */
   tick(): void {
-    for (const player of this.#host.players()) {
-      if (player.away || !limited(player)) continue
-      const seen = this.#look(player)
-      const known = this.#known.get(player.id)
-      if (!known) continue
-      const always = new Set([player.id, ...this.#host.followers(player)])
-      const visible = new Set<string>()
-      let added = false
-      for (const each of this.#host.onLevel(player.place)) {
-        if (!always.has(each.view.id) && !this.#spots(seen, each)) continue
-        visible.add(each.view.id)
-        if (known.has(each.view.id)) continue
-        known.add(each.view.id)
-        this.#host.deliver(player.id, { t: 'actor.add', actor: each.view })
-        added = true
-      }
-      for (const id of [...known]) {
-        if (visible.has(id)) continue
-        known.delete(id)
-        this.#host.deliver(player.id, { t: 'actor.remove', id })
-      }
-      if (added) this.#host.shown(player)
-      this.#tell(player, seen)
+    for (const player of this.#host.players()) if (!player.away) this.refresh(player)
+  }
+
+  /** Works out again whom a player sees, telling them of those come into sight and gone from it, and which squares they see. */
+  refresh(player: Player): void {
+    const known = this.#known.get(player.id)
+    if (!known || directs(player.role)) return
+    const visible = this.#visible(player)
+    const coming = visible.filter(each => !known.has(each.view.id))
+    for (const each of coming) {
+      known.add(each.view.id)
+      this.#host.deliver(player.id, { t: 'actor.add', actor: each.view })
     }
+    const seen = new Set(visible.map(each => each.view.id))
+    for (const id of [...known]) {
+      if (seen.has(id)) continue
+      known.delete(id)
+      this.#host.deliver(player.id, { t: 'actor.remove', id })
+    }
+    if (coming.length) this.#host.shown(player)
+    if (limited(player)) this.#tell(player, this.#seen.get(player.id)!)
   }
 
   /** Forgets what every character has explored of a scene, as Foundry's Reset Fog of War does; what each sees now is explored again. */
@@ -192,12 +180,32 @@ export class Vision {
     return { ...each.space, senses: { darkvision: darkvision / feet, blindsight: blindsight / feet, truesight: truesight / feet, blinded } }
   }
 
-  /** Whether a player's eyes, as last worked out, see one on their level: on any square they see of those it takes up, and seen if it is invisible. */
-  #spots(seen: Seen, each: OnLevel): boolean {
+  /** Everyone on a player's level they see: their own character and those following it always. */
+  #visible(player: Player): OnLevel[] {
+    const always = new Set([player.id, ...this.#host.followers(player)])
+    if (limited(player)) this.#look(player)
+    return this.#host.onLevel(player.place).filter(each => always.has(each.view.id) || this.#sees(player, each))
+  }
+
+  /**
+   * Whether a player sees one on their level: never one hidden from them; else, with a character, by its eyes as last worked
+   * out, on any square they see of those it takes up, and seen if it is invisible.
+   */
+  #sees(player: Player, each: OnLevel): boolean {
+    if (each.view.hidden || this.#host.hiddenFrom(player, each.view.id)) return false
+    if (!limited(player)) return true
     const squares = cellsOf(each.space)
-    if (each.view.hidden || !squares.some(cell => seenAt(seen, cell))) return false
+    if (!squares.some(cell => this.#seesPoint(player, cell))) return false
     if (!this.#host.system.senses.invisible(each.state)) return true
+    const seen = this.#seen.get(player.id)!
     return seen.eyes.some(eye => squares.some(cell => seenBy(seen.map, seen.light, eye, cell, true) > 0))
+  }
+
+  /** Whether a player sees a point of their level: every one of them, looking on; with a character, by its eyes as last worked out. */
+  #seesPoint(player: Player, at: { x: number; y: number }): boolean {
+    if (!limited(player)) return true
+    const seen = this.#seen.get(player.id)
+    return seen?.map === player.place.map && seenAt(seen, at)
   }
 
   /** What a player sees now, worked out again if anything it depends on changed; what they see is explored. */

@@ -74,6 +74,8 @@ export type FightHost = {
   locked(place: Place, thing: string): boolean
   /** How well one on a map sees another, or a square, by light and its own senses (vision.ts): 0 not, 1 dimly, 2 clearly. */
   sees(place: Place, viewer: Seer, target: Seer): number
+  /** Works out again whom a player sees, at once (Vision.refresh). */
+  refreshSight(player: Player): void
   /** Every one of the world's settings for a map, the engine's and the game system's, set or by default. */
   settings(place: Place): Readonly<Record<string, string>>
   /** The character one who directs the scene plays for its away player, if they play one. */
@@ -111,6 +113,7 @@ export class Fights {
     this.#hidden = new Hiding({
       players: () => host.players(),
       send: host.send,
+      refreshSight: host.refreshSight,
       whereIs: id => {
         const fighter = this.#roster.fighters().find(each => each.id === id)
         const where = fighter && this.#roster.where(fighter)
@@ -226,6 +229,11 @@ export class Fights {
     this.#host.send(player.id, { t: 'encounter', encounter: this.encounters.view(player.place) })
     if (fighter) this.combat.turns.resend(fighter)
     this.#hidden.show(player)
+  }
+
+  /** Whether a fighter hides from a player, who is told nothing of it (hiding.ts). */
+  hiddenFrom(player: Player, id: string): boolean {
+    return this.#hidden.from(player, id)
   }
 
   endEncounter(place: Place): void {

@@ -26,6 +26,7 @@ type FollowersHost = CreatureHost & {
   roomAt(place: Place, at: Vec, except: unknown, size: number): Vec
   view(creature: Creature): ActorView
   log(creature: Creature, line: Logged): void
+  says(creature: Creature, text: string): void
   driving: Driving
 }
 
@@ -152,7 +153,7 @@ export class Followers {
       creature.spokeAt = creature.spokeAt.filter(at => now - at < SAY_LIMIT.withinMs)
       if (creature.spokeAt.length >= SAY_LIMIT.count) return this.#host.send(player.id, { t: 'notice', text: `${creature.def.name} is talking too fast.` })
       creature.spokeAt.push(now)
-      return this.#host.log(creature, { text: intent.do === 'say' ? `says, "${intent.text}"` : intent.text })
+      return intent.do === 'say' ? this.#host.says(creature, intent.text) : this.#host.log(creature, { text: intent.text })
     }
     if (!('target' in intent)) return void (creature.goal = intent.do === 'go-home' ? { kind: 'go-home' } : null)
     const target = this.#host.player(intent.target)

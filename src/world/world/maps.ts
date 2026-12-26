@@ -53,6 +53,7 @@ export function visionFor(wiring: Wiring): Vision {
     onLevel: place => wiring.presence().onLevel(place),
     followers: each => world.creatures.followers.followersOf(each).map(follower => follower.id),
     deliver: (playerId, message) => world.away.deliver(playerId, message),
+    hiddenFrom: (each, id) => world.fights.hiddenFrom(each, id),
     shown: each => world.fights.show(each),
   }, kept.explored)
 }

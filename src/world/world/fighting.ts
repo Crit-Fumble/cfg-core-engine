@@ -29,6 +29,7 @@ export function fightsFor(wiring: Wiring): Fights {
     setting: (place, key) => world.scenes.settingsOn(place)[key] ?? '',
     settings: place => world.scenes.settingsOn(place),
     sees: (place, viewer, target) => world.vision.seesFrom(place, viewer, target),
+    refreshSight: each => world.vision.refresh(each),
     used: (place, thing, interaction, by) => {
       const holder = world.areas.holder(thingHolderId(place.map, thing))
       const named = (trigger: EventTrigger): boolean => trigger.on === 'used' && (trigger.interaction ?? interaction) === interaction

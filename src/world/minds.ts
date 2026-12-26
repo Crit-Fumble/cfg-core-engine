@@ -28,6 +28,7 @@ type MindHost = CreatureHost & {
   spaceOf(creature: Creature): Space
   takes(creature: Creature): Space
   log(creature: Creature, line: Logged): void
+  says(creature: Creature, text: string): void
   turn(id: string, disposition: Disposition): void
   driving: Driving
 }
@@ -88,7 +89,7 @@ export class Minds {
   deed(holder: Holder, deed: Deed, by: Player | null): void {
     const creature = this.#host.creature(holder.id)
     if (!creature) return
-    if (deed.do === 'say') return this.#host.log(creature, { text: `says, "${deed.text}"` })
+    if (deed.do === 'say') return this.#host.says(creature, deed.text)
     if (deed.do === 'emote') return this.#host.log(creature, { text: deed.text })
     // A step that asks wakes its commander; with none, it does nothing.
     if (deed.do === 'ask') {

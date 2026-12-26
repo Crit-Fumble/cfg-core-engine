@@ -123,7 +123,8 @@ test('the rules ask how one sees by its own senses, not those of another on its 
     { view: { id: 'ghost' } as ActorView, at: { x: 3, y: 2 }, space: { at: { x: 3, y: 2 }, size: 1 }, state: { invisible: true } },
   ]
   const vision = new Vision({
-    system: testSystem(), players: () => [], player: () => undefined, onLevel: () => onLevel, followers: () => [], deliver: () => {}, shown: () => {},
+    system: testSystem(), players: () => [], player: () => undefined, onLevel: () => onLevel, followers: () => [], hiddenFrom: () => false,
+    deliver: () => {}, shown: () => {},
   })
   const place = { map: hall() } as Place
   const rat = { id: 'rat', at: { x: 4, y: 2 } }
