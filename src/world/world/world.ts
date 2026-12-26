@@ -310,9 +310,9 @@ export class World {
     return [...this.seats.players()].some(each => !each.away && each.who.userId === userId && directs(each.reach.get(world) ?? 'player'))
   }
 
-  /** Whether a creature, by its id, follows the character of a member connected now. */
-  leads(userId: string, id: string): boolean {
-    return this.seats.leads(userId, id)
+  /** A creature, by its id, that a member connected now may drive: one following their character, or one of a world whose scenes they direct. */
+  creatureFor(userId: string, id: string): Fighter | null {
+    return this.seats.creatureFor(userId, id)
   }
 
   /** Puts a changed or new scene in the world, keeping what play made of it (Scenes.replaceMap). */

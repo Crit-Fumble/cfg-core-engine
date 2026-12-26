@@ -24,6 +24,7 @@ import type { Roles } from './roles.ts'
 import type { Away } from './away.ts'
 import type { Creatures } from './creatures/creatures.ts'
 import type { Fights } from './fights/fights.ts'
+import type { Fighter } from './verbs.ts'
 import type { Heights } from './heights.ts'
 import type { ImprovisedActions } from './improvised.ts'
 import type { KeptCharacter, KeptWhere } from '../types/kept.ts'
@@ -230,13 +231,13 @@ export class Seats {
     return this.#players.get(playerId)?.mode ?? null
   }
 
-  /** Whether a creature, by its id, follows the character of a member connected now. */
-  leads(userId: string, id: string): boolean {
-    const creatures = this.#host.creatures()
-    for (const player of this.#players.values()) {
-      if (!player.away && player.who.userId === userId && creatures.followers.followersOf(player).some(follower => follower.id === id)) return true
-    }
-    return false
+  /** A creature, by its id, that a member connected now may drive: it follows their character, or they direct its world's scenes; null for none. */
+  creatureFor(userId: string, id: string): Fighter | null {
+    const creature = this.#host.creatures().fighting(id)
+    if (!creature) return null
+    const theirs = [...this.#players.values()].filter(player => !player.away && player.who.userId === userId)
+    const may = theirs.some(player => creature.leader === player.id || directs(roleIn(player, creature.place.map.world)))
+    return may ? this.#host.creatures().fighters().find(each => each.id === id) ?? null : null
   }
 
   /** What its table keeps of each character now (kept.ts): its state, where it stands, and what was selected and aimed for it. */

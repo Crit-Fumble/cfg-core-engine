@@ -150,6 +150,18 @@ test('a Game Master gives a player a follower, which walks after their character
   assert.ok(keeper && Math.max(Math.abs(keeper.x - 4), Math.abs(keeper.y - 1)) <= 1, `it walked up beside her, to ${JSON.stringify(keeper)}`)
 })
 
+test('a member may drive a creature that follows their character, or any on a map whose scenes they direct, while they are here', () => {
+  const { world, join } = hallWithCreatures()
+  const [ada, gm] = [join('ada'), join('gm', GM)]
+  gm.say({ t: 'follow', id: 'test/hall/keeper', leader: ada.id })
+  assert.equal(world.creatureFor('ada', 'test/hall/keeper')?.id, 'test/hall/keeper')
+  assert.equal(world.creatureFor('ada', 'test/hall/wolf'), null, 'one that does not follow her')
+  assert.equal(world.creatureFor('gm', 'test/hall/wolf')?.id, 'test/hall/wolf')
+  assert.equal(world.creatureFor('gm', 'test/hall/nobody'), null)
+  world.disconnect(gm.id)
+  assert.equal(world.creatureFor('gm', 'test/hall/wolf'), null, 'nor one away')
+})
+
 test('a player hires only a hireable creature that follows nobody, from beside it', () => {
   const { world, join, hall, wait } = hallWithCreatures()
   world.replaceMap({ ...hall, rev: 2, creatures: hall.creatures.map(each => (each.id === 'keeper' ? { ...each, hireable: true } : each)) })
