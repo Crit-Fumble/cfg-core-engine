@@ -9,9 +9,11 @@ import { z } from 'zod'
 import { FLAG_SHAPE } from '../../config/events.ts'
 import { LIGHT_LEVELS, LIGHT_STEP_FEET, MOST_LIGHT_FEET, SQUARE_PLACES, THING_SCALE } from '../../config/map.ts'
 import { MOST_SOUND_FEET, SOUND_STEP_FEET } from '../../config/sounds.ts'
+import { commandsOf } from '../../utils/events.ts'
 import { isLoopSource } from '../../utils/sounds.ts'
 import { SCALES, TILES_ACROSS } from '../../config/scale.ts'
 import { MOST_LEVELS } from '../../config/space.ts'
+import type { GameEvent } from '../../types/events.ts'
 import { type Region, type Way } from '../../types/map/map.ts'
 import type { ScaleId } from '../../types/scale.ts'
 import {
@@ -20,10 +22,13 @@ import {
   MOST_IN_A_CELL, MOST_INTERACTIONS, MOST_LIGHTS, MOST_REGIONS, MOST_THINGS, MOST_TILES, MOST_WAYS, PACK_SHAPE,
   quarterTurn, roadEncounters, surface, TERRAIN_SHAPE, THING_ID_SHAPE, TILE_ID_SHAPE, TILE_SIZE, tileId, unflagged, within,
 } from './shapes.ts'
-import { interaction, events } from './events.ts'
+import { interaction, interactionsShape, events } from './events.ts'
 import { creature, token } from './tokens.ts'
 
 export class ContentError extends Error {}
+
+/** How far a part of a model is turned or tipped, in degrees, either way. */
+const swing = z.number().min(-DEGREES / 2).max(DEGREES / 2)
 
 const art = z.object({
   pack: z.string().regex(PACK_SHAPE),
@@ -34,6 +39,9 @@ const art = z.object({
   varies: z.boolean().optional(),
   joins: z.boolean().optional(),
   lone: z.string().regex(MODEL_SHAPE).optional(),
+  moved: z.object({
+    part: z.string().regex(MODEL_SHAPE), turn: swing.optional(), tip: swing.optional(), raise: feet.optional(),
+  }).strict().optional(),
 }).strict().refine(given => (given.feetPerUnit === undefined) !== (given.feet === undefined), 'gives its size as feetPerUnit or as feet, one of the two')
 
 const tileFile = z.object({
@@ -51,12 +59,37 @@ const tileFile = z.object({
   color: z.string().regex(COLOR_SHAPE).optional(),
   travel: z.object({ terrain: z.string().regex(TERRAIN_SHAPE).optional(), road: z.boolean().optional() }).strict().optional(),
   art: art.optional(),
+  interactions: interactionsShape.optional(),
+  events: events.optional(),
+  openOf: tileId.optional(),
 }).strict().refine(
   tile => tile.places === undefined || (!tile.blocks && !tile.floor),
   'a thing takes places in a square; it neither blocks a cell nor floors it',
 ).refine(tile => !tile.unbuilt || tile.blocks === true, 'an unbuilt tile is solid ground: it blocks')
 
-export const tilesFile = z.record(z.string().regex(TILE_ID_SHAPE), tileFile)
+type Bag = Record<string, unknown>
+const isBag = (value: unknown): value is Bag => typeof value === 'object' && value !== null && !Array.isArray(value)
+
+/** A catalog as written, each open thing (`openOf`) filled in from the one it is: all that one is, but for what it says itself. */
+const withOpen = (read: unknown): unknown => (!isBag(read) ? read : Object.fromEntries(Object.entries(read).map(([id, tile]) => {
+  const closed = isBag(tile) && typeof tile.openOf === 'string' && Object.hasOwn(read, tile.openOf) ? read[tile.openOf] : null
+  if (!isBag(tile) || !isBag(closed)) return [id, tile]
+  return [id, { ...closed, ...tile, ...(isBag(closed.art) ? { art: { ...closed.art, ...(isBag(tile.art) ? tile.art : {}) } } : {}) }]
+})))
+
+export const tilesFile = z.preprocess(withOpen, z.record(z.string().regex(TILE_ID_SHAPE), tileFile).superRefine((tiles, check) => {
+  const isThing = (id: string): boolean => Object.hasOwn(tiles, id) && tiles[id]!.places !== undefined
+  for (const [id, tile] of Object.entries(tiles)) {
+    const wrong = (message: string): void => check.addIssue({ code: 'custom', path: [id], message })
+    if (tile.places === undefined && (tile.interactions || tile.events || tile.openOf)) wrong('is no thing, so it neither opens nor comes with anything to do')
+    if (tile.openOf !== undefined && (!isThing(tile.openOf) || tiles[tile.openOf]!.openOf !== undefined)) {
+      wrong(`is "${tile.openOf}" open, which is no closed thing`)
+    }
+    for (const command of commandsOf((tile.events ?? []) as GameEvent[])) {
+      if (command.do === 'become' && !isThing(command.tile)) wrong(`becomes "${command.tile}", which is no thing`)
+    }
+  }
+}))
 
 const placedItem = z.union([tileId, z.object({ tile: tileId, turn: quarterTurn.optional(), ...surface }).strict()])
 

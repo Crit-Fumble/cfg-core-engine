@@ -2,8 +2,22 @@
  * Maps for engine tests, written as rows with one tile per character on a ground of plain floor.
  * Each is a scene of the world `test`, and none is checked as content is, so it may be any size.
  */
+import type { GameEvent } from '../types/events.ts'
 import type { GameMap, Tile } from '../types/map/map.ts'
 import { BASE_GRID } from '../utils/scale.ts'
+
+/** An event that makes a thing another tile as one of its interactions is used. */
+const becoming = (interaction: string, tile: string): GameEvent =>
+  ({ id: interaction, name: interaction, pages: [{ conditions: [], trigger: { on: 'used', interaction }, commands: [{ do: 'become', tile }] }] })
+
+/** What a gate that opens and closes comes with, and a box that opens on what it holds. */
+const GATE_USES: Pick<Tile, 'interactions' | 'events'> = {
+  interactions: [{ id: 'open', name: 'Open', kind: 'interact', when: 'closed' }, { id: 'close', name: 'Close', kind: 'interact', when: 'open' }],
+  events: [becoming('open', 'gate-open'), becoming('close', 'gate')],
+}
+const BOX_USES: Pick<Tile, 'interactions' | 'events'> = {
+  interactions: [{ id: 'open', name: 'Open', kind: 'interact', when: 'closed' }], events: [becoming('open', 'box-open')],
+}
 
 export const TEST_TILES = {
   floor: { name: 'Floor' },
@@ -20,6 +34,10 @@ export const TEST_TILES = {
   chest: { name: 'Chest', places: 1 },
   'open-chest': { name: 'Open chest', places: 1 },
   door: { name: 'Door', places: 4 },
+  gate: { name: 'Gate', places: 4, ...GATE_USES },
+  'gate-open': { name: 'Gate', places: 0, openOf: 'gate', ...GATE_USES },
+  box: { name: 'Box', places: 1, container: true, ...BOX_USES },
+  'box-open': { name: 'Box', places: 1, container: true, openOf: 'box', ...BOX_USES },
   chasm: { name: 'Chasm', floor: true, chasm: 10 },
 } satisfies Record<string, Tile>
 

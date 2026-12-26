@@ -34,6 +34,7 @@ export function fightsFor(wiring: Wiring): Fights {
       const named = (trigger: EventTrigger): boolean => trigger.on === 'used' && (trigger.interaction ?? interaction) === interaction
       return holder !== null && world.events.fire(holder, 'used', world.seats.player(by.id) ?? null, named) > 0
     },
+    locked: (place, thing) => world.events.flags.selfFlag(thingHolderId(place.map, thing), 'locked'),
     playedBy: each => world.away.playedBy(each),
     turnStarted: fighter => {
       world.areas.turnStarts(fighter.id)
@@ -67,7 +68,6 @@ export function lootFor(wiring: Wiring): Loot {
   const { world, system, send } = wiring
   return new Loot({
     system, things: world.fights.things, present: place => world.fights.present(place), send,
-    locked: (place, thing) => world.events.flags.selfFlag(thingHolderId(place.map, thing), 'locked'),
     carry: (fighter, item, count, said) => world.byHand.carry(fighter, item, count, said),
     log: (fighter, line) => world.fights.log(fighter, line),
     offer: place => world.fights.present(place).forEach(each => world.fights.verbs.send(each.fighter)),

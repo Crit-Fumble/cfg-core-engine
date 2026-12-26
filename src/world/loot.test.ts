@@ -170,3 +170,69 @@ test('with no roller, a container\'s hoard is never rolled and it offers what it
   locked.wait(1000)
   assert.deepEqual(opens(bo.inbox), [])
 })
+
+/** A box that comes with Open beside where characters arrive, holding two Sticks and rolling a Ruby, unless told otherwise. */
+function boxed(own: Partial<Thing> = {}) {
+  const things: Thing[] = [{ id: 'box', tile: 'box', x: 2.5, y: 1.5, items: [{ name: 'Stick', count: 2 }], hoard: ['gems'], ...own }]
+  const map = testMap({ id: 'corridor', legend: { '.': 'floor', '#': 'wall' }, rows: ['#######', '#.....#', '#######'] })
+  const made = makeWorld(contentOf({ ...map, things, levels: map.levels.map(level => ({ ...level, things })) }))
+  const rolled: string[] = []
+  made.world.loot.hoards = (_place, tables) => {
+    rolled.push(...tables)
+    return tables.map(() => ({ name: 'Ruby', count: 1 }))
+  }
+  const round = (): void => {
+    made.wait(ROUND_MS)
+    made.world.tick()
+  }
+  return { ...made, round, rolled }
+}
+const withBox = (inbox: Inbox) => (ofType(inbox, 'verbs').at(-1)?.verbs ?? []).filter(verb => verb.source === 'Box').map(verb => verb.label)
+
+test('a box that comes with Open offers it once, hoard or none, and Take only once it is opened, its hoard rolled as it is', () => {
+  const { join, round, rolled } = boxed()
+  const ada = join('ada')
+  const bo = join('bo')
+  assert.deepEqual(withBox(ada.inbox), ['Open (Box)'], 'one Open, and nothing to take while it is shut')
+  ada.say({ t: 'select', cost: 'go', verb: 'thing:box:open' })
+  round()
+  assert.deepEqual(rolled, ['gems'])
+  assert.deepEqual(ofType(bo.inbox, 'thing').at(-1), { t: 'thing', id: 'box', tile: 'box-open' }, 'everyone sees its lid up')
+  assert.ok(ofType(bo.inbox, 'log').some(line => line.id === ada.id && line.text === 'opens the box: 2 × Stick, Ruby.'))
+  assert.deepEqual(withBox(ada.inbox), ['Take (Box)'])
+  assert.deepEqual(takes(ada.inbox)[0]?.options?.map(option => option.label), ['2 × Stick', 'Ruby'])
+  const plain = boxed({ hoard: undefined, items: undefined })
+  const cy = plain.join('cy')
+  assert.deepEqual(withBox(cy.inbox), ['Open (Box)'], 'with no hoard, and empty for all anyone can tell')
+  cy.say({ t: 'select', cost: 'go', verb: 'thing:box:open' })
+  plain.round()
+  assert.ok(ofType(cy.inbox, 'log').some(line => line.id === cy.id && line.text === 'opens the box: it is empty.'))
+  assert.deepEqual(withBox(cy.inbox), [])
+})
+
+test('a box that starts open has its hoard rolled as one looks in it; one whose Open is taken away opens as a barrel does', () => {
+  const open = boxed({ tile: 'box-open' })
+  const ada = open.join('ada')
+  assert.deepEqual(withBox(ada.inbox), ['Look in (Box)'])
+  ada.say({ t: 'select', cost: 'go', verb: 'open:box' })
+  open.round()
+  assert.ok(ofType(ada.inbox, 'log').some(line => line.id === ada.id && line.text === 'looks in the box: 2 × Stick, Ruby.'))
+  assert.deepEqual(withBox(ada.inbox), ['Take (Box)'])
+  assert.deepEqual(withBox(boxed({ interactions: [] }).join('bo').inbox), ['Open (Box)'], 'its hoard\'s own')
+  assert.deepEqual(withBox(boxed({ interactions: [], hoard: undefined }).join('cy').inbox), ['Take (Box)'])
+})
+
+test('a player puts nothing in a box that is shut; one who directs the scene may', () => {
+  const { world, join } = boxed({ hoard: undefined })
+  const ada = join('ada')
+  const drop = { t: 'item.drop', item: { name: 'Stick', count: 1 }, to: { thing: 'box' } } as const
+  ada.say({ ...drop, from: ada.id })
+  assert.equal(ofType(ada.inbox, 'notice').at(-1)?.text, 'The box is closed.')
+  assert.equal(sticks(world, ada.id), 1, 'she still has it')
+  join('gm', GM).say({ ...drop, from: null })
+  assert.deepEqual(world.keep().things['test/corridor@0']?.box, { items: [{ name: 'Stick', count: 3 }] })
+  const open = boxed({ tile: 'box-open' })
+  const bo = open.join('bo')
+  bo.say({ ...drop, from: bo.id })
+  assert.equal(sticks(open.world, bo.id), 0, 'open, it takes a player\'s')
+})

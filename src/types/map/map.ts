@@ -41,7 +41,15 @@ export type TileArt = {
   joins?: boolean
   /** The model a joining tile is drawn with where it runs on to no neighbor. */
   lone?: string
+  /** A part of the model moved from where it stands, as a door's leaf or a chest's lid is where it is open. */
+  moved?: MovedPart
 }
+
+/**
+ * A part of a model moved, by the part's name in the file: turned clockwise seen from above, hinged on its east edge; tipped
+ * back about where the model has it hang; both in degrees; or raised so many feet.
+ */
+export type MovedPart = { part: string; turn?: number; tip?: number; raise?: number }
 
 export type Tile = {
   name: string
@@ -82,6 +90,11 @@ export type Tile = {
    */
   travel?: { terrain?: string; road?: boolean }
   art?: TileArt
+  /** What may be done with each thing of it, and what comes of that, where neither the thing nor its Actor says (utils/thing-uses.ts). */
+  interactions?: Interaction[]
+  events?: GameEvent[]
+  /** The tile this is, standing open: a door's or a chest's. A thing becomes it as it is opened, and it is in no list to place from. */
+  openOf?: string
 }
 
 /**
@@ -128,13 +141,16 @@ export type HeldItem = { name: string; count: number }
 /** How a character does something with a thing, as 5e names it: the Utilize, Search or Study action, or the free object interaction. */
 export type InteractionKind = 'utilize' | 'interact' | 'search' | 'study'
 
+/** How a thing that opens stands: open where its tile is another's open one (`openOf`), else closed. */
+export type ThingState = 'closed' | 'open'
+
 /**
- * Something a character beside a thing may do with it, as a Game Master sets it: its id on the thing,
- * its name ("Open"), and how it is done, which says what it costs. What comes of it is the thing's
- * events' to say (owner, 2026-11-27: events do the work, as RPG Maker's): a check, words, the thing
- * becoming another tile or gone.
+ * Something a character beside a thing may do with it, as its tile comes or a Game Master sets it: its id on the thing,
+ * its name ("Open"), how it is done, which says what it costs, and, for one done only to a thing standing closed or open,
+ * which. What comes of it is the thing's events' to say (owner, 2026-11-27: events do the work, as RPG Maker's): a check,
+ * words, the thing becoming another tile or gone.
  */
-export type Interaction = { id: string; name: string; kind: InteractionKind }
+export type Interaction = { id: string; name: string; kind: InteractionKind; when?: ThingState }
 
 /**
  * What makes a scene a Starting Scene: a player may make a character for it and start there, with
@@ -179,7 +195,7 @@ export type WayKind = 'stairs' | 'teleporter' | 'elevator' | 'edge'
 /**
  * A way from where a character stands to somewhere else. Stairs take a character who walks onto
  * them. A teleporter takes one who uses it, standing on or beside it; a door that leads elsewhere is one (owner, 2026-11-27: door ways fold into
- * teleporters, named as the builder likes, and doors that open and shut come back as Foundry's door walls). An elevator
+ * teleporters, named as the builder likes), and one that opens and closes is a thing. An elevator
  * stands on the same square of each of its levels and takes one who uses it to the level they
  * choose. An edge takes one who walks off its side of the level's box. A way is named to players
  * by its name, or by its kind.

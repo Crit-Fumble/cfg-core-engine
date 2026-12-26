@@ -16,7 +16,7 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clone as cloneRigged } from 'three/addons/utils/SkeletonUtils.js'
 import { cellOf, drawnAt, mapSize, placedAt } from '../utils/map.ts'
-import type { GameMap, TileArt } from '../types/map/map.ts'
+import type { GameMap, MovedPart, TileArt } from '../types/map/map.ts'
 import type { Vec } from '../types/grid.ts'
 import { appUrl } from '../dom/url.ts'
 import { LOOK_BODIES, LOOK_SKINS } from '../config/look.ts'
@@ -102,13 +102,34 @@ function scaleFor(model: Object3D, art: TileArt): number {
   return (art.feet ?? FEET_PER_SQUARE) / FEET_PER_SQUARE / Math.max(size.x, size.z)
 }
 
-function pieceOf(model: Object3D, scale: number): Piece {
+const UP = new Vector3(0, 1, 0)
+const RADIANS = Math.PI / 180
+
+/** A model with a part of it moved as its tile's art says, a copy, for the model is shared; itself where nothing moves, or it has no such part. */
+function movedModel(model: Object3D, moved: MovedPart | undefined, scale: number): Object3D {
+  if (!moved || !model.getObjectByName(moved.part)) return model
+  const copy = model.clone()
+  const part = copy.getObjectByName(moved.part)!
+  const alone = part.clone()
+  alone.position.set(0, 0, 0)
+  const hinge = new Vector3(new Box3().setFromObject(alone).max.x, 0, 0)
+  const angle = -(moved.turn ?? 0) * RADIANS
+  part.position.add(hinge).sub(hinge.clone().applyAxisAngle(UP, angle))
+  part.position.y += (moved.raise ?? 0) / FEET_PER_SQUARE / scale
+  part.rotation.y += angle
+  part.rotation.x -= (moved.tip ?? 0) * RADIANS
+  copy.updateMatrixWorld(true)
+  return copy
+}
+
+/** A model's parts, centered on its square as it is with nothing moved, so a door opens where it stood. */
+function pieceOf(model: Object3D, scale: number, moved?: MovedPart): Piece {
   model.updateMatrixWorld(true)
   const box = new Box3().setFromObject(model)
   const center = box.getCenter(new Vector3())
   const toSquare = new Matrix4().makeScale(scale, scale, scale).multiply(new Matrix4().makeTranslation(-center.x, -box.min.y, -center.z))
   const parts: Piece = []
-  model.traverse(part => {
+  movedModel(model, moved, scale).traverse(part => {
     if (part instanceof Mesh) parts.push({ geometry: part.geometry, material: part.material, matrix: toSquare.clone().multiply(part.matrixWorld) })
   })
   return parts
@@ -126,7 +147,6 @@ function instance(piece: Piece, placements: readonly Matrix4[]): InstancedMesh[]
   })
 }
 
-const UP = new Vector3(0, 1, 0)
 /** Where a piece stands: at x, z on the ground, turned `degrees` clockwise seen from above, `lift` squares up, `scale` times its size. */
 const at = (x: number, z: number, degrees = 0, lift = 0, scale = 1): Matrix4 =>
   new Matrix4().compose(new Vector3(x, lift, z), new Quaternion().setFromAxisAngle(UP, (-degrees * Math.PI) / 180), new Vector3(scale, scale, scale))
@@ -226,7 +246,7 @@ async function drawMap(map: GameMap, model: (pack: string, name: string) => Prom
     const art = map.tiles[tile]?.art
     const object = loaded.get(tile)?.[which]
     if (!found && art && object) {
-      found = { piece: pieceOf(object, scaleFor(object, art)), placements: [], cells: [], things: [] }
+      found = { piece: pieceOf(object, scaleFor(object, art), art.moved), placements: [], cells: [], things: [] }
       batches.set(key, found)
     }
     return found ?? null

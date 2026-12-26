@@ -28,6 +28,7 @@ import type { Events, Holder } from './events/events.ts'
 import type { Place, Player } from './places.ts'
 import type { Scenes } from './scenes.ts'
 import { thingName } from '../utils/map.ts'
+import { eventsOf } from '../utils/thing-uses.ts'
 
 type AreasHost = {
   /** Everyone at the table, connected or away. */
@@ -124,14 +125,14 @@ export class Areas {
     for (const holder of this.#present(here)) events.autorun(holder)
   }
 
-  /** The regions on a level, and its scene, as their events know them. */
+  /** The regions on a level, its scene, and its things with events of their own, as their events know them: not one that does only what its tile comes with. */
   holdersOn(place: Place): Holder[] {
     const { map } = place
     const regions = map.regions.filter(region => region.level === map.level)
     const holders = regions.map((region): Holder => ({
       id: regionId(map, region), name: region.name, events: region.events, place, kind: 'region', at: middleOf(region),
     }))
-    return [this.#sceneHolder(map, place), ...holders, ...this.#thingsOn(place)]
+    return [this.#sceneHolder(map, place), ...holders, ...this.#thingsOn(place).filter(({ thing }) => thing.events).map(each => each.holder)]
   }
 
   /**
@@ -228,7 +229,7 @@ export class Areas {
     for (const player of here) {
       const { map } = player.place
       if (map.events.length) holders.set(sceneId(map), this.#sceneHolder(map, player.place))
-      for (const thing of this.#thingsOn(player.place)) holders.set(thing.id, thing)
+      for (const { holder } of this.#thingsOn(player.place)) holders.set(holder.id, holder)
       for (const id of this.#inside.get(player.id) ?? []) {
         const holder = this.holder(id)
         if (holder) holders.set(id, holder)
@@ -242,14 +243,16 @@ export class Areas {
     if (holder) this.#host.events().fire(holder, on, player)
   }
 
-  /** The things on a level that have events, as their events know them. */
-  #thingsOn(place: Place): Holder[] {
-    return place.map.things.flatMap(thing => (thing.id && thing.events?.length ? [this.#thingHolder(place, thing)] : []))
+  /** The things on a level that have events, their own or their tile's, each with itself as its events know it. */
+  #thingsOn(place: Place): { thing: Thing; holder: Holder }[] {
+    const { things, tiles } = place.map
+    return things.flatMap(thing => (thing.id && eventsOf(thing, tiles).length ? [{ thing, holder: this.#thingHolder(place, thing) }] : []))
   }
 
   #thingHolder(place: Place, thing: Thing): Holder {
     const name = thingName(thing, place.map.tiles)
-    return { id: thingHolderId(place.map, thing.id ?? ''), name, events: thing.events ?? [], place, kind: 'thing', at: { x: thing.x, y: thing.y } }
+    const events = [...eventsOf(thing, place.map.tiles)]
+    return { id: thingHolderId(place.map, thing.id ?? ''), name, events, place, kind: 'thing', at: { x: thing.x, y: thing.y } }
   }
 
   #sceneHolder(map: GameMap, place: Place | undefined): Holder {

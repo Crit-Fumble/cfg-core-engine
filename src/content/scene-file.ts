@@ -18,6 +18,7 @@ import type {
 import type { Hex } from '../types/space.ts'
 import type { OptionField, Options } from '../types/system/info.ts'
 import { commandsOf } from '../utils/events.ts'
+import { eventsOf } from '../utils/thing-uses.ts'
 import { sameHex } from '../utils/hex.ts'
 import { floorOf, isOpen, mapSize, nearestOpenCell, placedAt } from '../utils/map.ts'
 import { checkOptions } from '../utils/options.ts'
@@ -152,8 +153,8 @@ export function sceneFrom(json: unknown, path: string, { catalog, world, startFi
       use(placed.tile, `thing ${index}${on}`)
       if (tiles[placed.tile]?.places === undefined) fail(`thing ${index}${on} is "${placed.tile}", which is not a thing but a cell's tile`)
       if (placed.x >= width || placed.y >= long) fail(`thing ${index}${on} stands off the scene`)
-      // What a thing's events make it become is drawn on the scene too, so it is the scene's.
-      for (const command of commandsOf(placed.events ?? [])) {
+      // What a thing's events make it become, its own or its tile's, is drawn on the scene too, so it is the scene's.
+      for (const command of commandsOf(eventsOf(placed, catalog))) {
         if (command.do !== 'become') continue
         use(command.tile, `what thing ${index}${on} becomes`)
         if (tiles[command.tile]?.places === undefined) fail(`thing ${index}${on} becomes "${command.tile}", which is no thing`)

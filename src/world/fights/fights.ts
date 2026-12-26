@@ -70,6 +70,8 @@ export type FightHost = {
   forGm(playerId: string, text: string): void
   /** A fighter did something with a thing, by their ids on a map: the thing's events for it are set off. Returns whether any was. */
   used(place: Place, thing: string, interaction: string, by: Fighter): boolean
+  /** Whether a thing's events have locked it (its self flag `locked`). */
+  locked(place: Place, thing: string): boolean
   /** How well one on a map sees another, or a square, by light and its own senses (vision.ts): 0 not, 1 dimly, 2 clearly. */
   sees(place: Place, viewer: Seer, target: Seer): number
   /** Every one of the world's settings for a map, the engine's and the game system's, set or by default. */
@@ -115,7 +117,7 @@ export class Fights {
         return fighter && where ? { place: where.place, side: this.#roster.sideOf(fighter) } : null
       },
     })
-    this.things = new Things({ system: host.system, grid: host.system.grid, tellPlace: host.tellPlace })
+    this.things = new Things({ system: host.system, grid: host.system.grid, tellPlace: host.tellPlace, locked: host.locked })
     this.#tokens = new Tokens({
       system: host.system, send: host.send, tellPlace: host.tellPlace, players: () => host.players(), fighters: () => this.#roster.fighters(),
       present: place => this.present(place), sees: (player, fighter) => this.#roster.sees(player, fighter),

@@ -17,6 +17,7 @@ import type { SheetView } from '../types/creation.ts'
 import { PROP_TYPE, PROPS_PACK, propFlags, propLook, propTile } from '../utils/props.ts'
 import type { DocumentPack } from '../types/system/system.ts'
 import { stableId } from '../utils/ids.ts'
+import { eventsOf, interactionsOf } from '../utils/thing-uses.ts'
 import { eventsShape, interactionsShape } from './schemas/events.ts'
 
 /** How far a prop's middle stands from its token's top-left corner each way, in squares; and how finely its place is kept. */
@@ -31,11 +32,11 @@ export const propUuid = (tile: string): string => `Compendium.${PROPS_PACK}.Acto
 
 const packs = new WeakMap<Readonly<Record<string, Tile>>, DocumentPack>()
 
-/** The pack of an Actor for each thing of a catalog: its name, and its tile. */
+/** The pack of an Actor for each thing of a catalog, one that opens as it stands closed: its name, and its tile. */
 export function propsPack(tiles: Readonly<Record<string, Tile>>): DocumentPack {
   const kept = packs.get(tiles)
   if (kept) return kept
-  const documents = Object.entries(tiles).filter(([, tile]) => tile.places !== undefined).map(([id, tile]): WorldDocument => ({
+  const documents = Object.entries(tiles).filter(([, tile]) => tile.places !== undefined && !tile.openOf).map(([id, tile]): WorldDocument => ({
     _id: propActorId(id), name: tile.name, type: PROP_TYPE, img: null, system: {}, flags: { playtable: { tile: id } },
   }))
   const pack: DocumentPack = { id: PROPS_PACK, label: 'Props', type: 'Actor', documents }
@@ -43,14 +44,14 @@ export function propsPack(tiles: Readonly<Record<string, Tile>>): DocumentPack {
   return pack
 }
 
-/** What a prop Actor says each thing placed from it does, as checked as a file's things are; none where it says nothing fit. */
+/** What a prop Actor says each thing placed from it does, as checked as a file's things are; none where it says nothing fit, or nothing. */
 function propUses(actor: WorldDocument): { interactions?: Interaction[]; events?: GameEvent[] } {
   const flags = propFlags(actor)
   const interactions = interactionsShape.safeParse(flags.interactions)
   const events = eventsShape.safeParse(flags.events)
   return {
-    ...(interactions.success && interactions.data.length ? { interactions: interactions.data } : {}),
-    ...(events.success && events.data.length ? { events: events.data as GameEvent[] } : {}),
+    ...(interactions.success ? { interactions: interactions.data } : {}),
+    ...(events.success ? { events: events.data as GameEvent[] } : {}),
   }
 }
 
@@ -69,7 +70,8 @@ export function thingThrough(thing: Thing, actor: WorldDocument | null): Thing {
 /** A prop Actor's sheet: what it is drawn as, and what each placed from it does unless that one says otherwise. */
 export function propSheet(actor: WorldDocument, tiles: Readonly<Record<string, Tile>>): SheetView {
   const tile = propTile(actor)
-  const { interactions = [], events = [] } = propUses(actor)
+  const uses = { tile: tile ?? '', ...propUses(actor) }
+  const [interactions, events] = [interactionsOf(uses, tiles), eventsOf(uses, tiles)]
   return {
     title: actor.name, subtitle: 'Prop',
     sections: [
@@ -118,7 +120,7 @@ export function tokenOfThing(thing: Thing, actor: WorldDocument | null, name: st
   }
 }
 
-const same = (a: unknown, b: unknown): boolean => JSON.stringify(a ?? []) === JSON.stringify(b ?? [])
+const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b)
 
 /** A thing as its scene's file keeps it: without its Actor's name, and without interactions, events or a look alike its Actor's. */
 function thingForFile(thing: Thing, actor: WorldDocument | null): Thing {

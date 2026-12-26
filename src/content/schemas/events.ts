@@ -14,6 +14,7 @@ import { MAX_NAME, FARTHEST_NOTICED, MAX_WORDS, THING_ID_SHAPE, MOST_INTERACTION
 // What comes of an interaction is its thing's events' to say (owner, 2026-11-27): a check and words written with one before are let go.
 export const interaction = z.object({
   id: z.string().regex(THING_ID_SHAPE), name: z.string().trim().min(1).max(MAX_INTERACTION_NAME), kind: z.enum(INTERACTION_KINDS),
+  when: z.enum(['closed', 'open']).optional(),
 })
 
 export const trigger = z.discriminatedUnion('on', [

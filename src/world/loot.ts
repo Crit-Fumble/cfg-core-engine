@@ -5,9 +5,11 @@
  *
  * A character beside one is offered Take, each Item it holds an option, as the SRD's object interaction: the free one, and
  * in turns, once that is spent, the Utilize action. A container its events have locked (its self flag `locked`) offers
- * nothing until they unlock it. An Item put down on the ground goes as its last Item is taken. A container with a hoard
- * (its `hoard` of the world's Rollable Tables) is offered Open the same way, until it is first opened: the game rolls its
- * tables (`hoards`, which the game sets) and puts what they draw in it, and it offers Take from then on, until a reset.
+ * nothing until they unlock it, and one that comes with a way to open it (things.ts), as a chest does, nothing until it is
+ * opened. An Item put down on the ground goes as its last Item is taken. A container with a hoard (its `hoard` of the world's
+ * Rollable Tables) has it rolled as it is first opened: the game rolls its tables (`hoards`, which the game sets) and puts
+ * what they draw in it, and it offers Take from then on, until a reset. One with no way of its own to be opened, a barrel, is
+ * offered Open until then, or Look in where it stands open already.
  *
  * An Item is dropped on the map from the world's Items by one who directs the scene, anywhere, or from what a character
  * carries by its player, beside it, leaving its Inventory: on a character's or a creature's token, given to it, a creature
@@ -23,12 +25,13 @@ import type { ItemDropTarget } from '../types/protocol/protocol.ts'
 import type { Space } from '../types/footprint.ts'
 import { squaresApart } from '../utils/footprint.ts'
 import { cellOf, holdsItems, isOpen } from '../utils/map.ts'
+import { isShut, thingState } from '../utils/thing-uses.ts'
 import { directs } from '../utils/roles.ts'
 import type { Logged } from '../types/system/actions.ts'
 import type { GameSystem } from '../types/system/system.ts'
 import type { Present } from './encounters.ts'
 import type { Place, Player } from './places.ts'
-import type { Things } from './things.ts'
+import { freeOrUtilized, type Things } from './things.ts'
 import type { Fighter } from './verbs.ts'
 
 const TAKE = 'take:'
@@ -43,8 +46,6 @@ type LootHost = {
   things: Things
   /** Every character and creature on a map, where it stands. */
   present(place: Place): Present[]
-  /** Whether a thing's events have locked it (its self flag `locked`). */
-  locked(place: Place, thing: string): boolean
   /** Gives a fighter something to carry, or takes some away below 0, saying `said` in the game log (null: the system's words). Returns why not. */
   carry(fighter: Fighter, item: string, count: number, said: readonly Logged[] | null): string | null
   send(playerId: string, message: ServerMessage): void
@@ -89,25 +90,19 @@ export class Loot {
   }
 
   /**
-   * For each thing beside a space that holds Items and is not locked: Open, while its hoard waits to be rolled; else Take, each
-   * Item it holds an option.
+   * For each thing beside a space that holds Items, and is neither locked nor waiting to be opened its own way: Open, while its
+   * hoard waits to be rolled; else Take, each Item it holds an option.
    */
   verbs(place: Place, space: Space): Verb[] {
     const { actions } = this.#host.system
-    const [free, utilize] = [actions.interactionCost('interact'), actions.interactionCost('utilize')]
     return place.map.things.flatMap(each => {
       if (!each.id || !this.holds(place, each) || squaresApart(space, { at: cellOf(each), size: 1 }) > 1) return []
       const thing = each as Thing & { id: string }
-      if (this.#host.locked(place, thing.id)) return []
+      if (this.#host.things.locked(place, thing.id) || isShut(thing, place.map.tiles)) return []
       const name = this.#host.things.nameOf(place, thing)
-      const verb = (id: string, label: string, short: string, cost: string, options?: Verb['options']): Verb => ({
-        id, label, short, icon: 'card_lift', cost, target: 'none', repeats: false, source: name, ...(options ? { options } : {}),
-      })
-      const both = (prefix: string, utilizing: string, does: string, options?: Verb['options']): Verb[] => [
-        verb(`${prefix}${thing.id}`, `${does} (${name})`, does, free, options),
-        ...(utilize === free ? [] : [verb(`${utilizing}${thing.id}`, `${does} with the Utilize action (${name})`, `${does} (Utilize)`, utilize, options)]),
-      ]
-      if (this.#unopened(place, thing)) return both(OPEN, OPEN_UTILIZE, 'Open')
+      const both = (prefix: string, utilizing: string, does: string, options?: Verb['options']): Verb[] =>
+        freeOrUtilized(actions, `${prefix}${thing.id}`, `${utilizing}${thing.id}`, does, name, options)
+      if (this.#unopened(place, thing)) return both(OPEN, OPEN_UTILIZE, thingState(thing, place.map.tiles) === 'open' ? 'Look in' : 'Open')
       const held = this.#host.things.held(place, thing)
       if (!held.length) return []
       return both(TAKE, TAKE_UTILIZE, 'Take', held.map((item, index) => ({ id: String(index), label: itemLabel(item) })))
@@ -121,7 +116,8 @@ export class Loot {
   take(place: Place, verb: string, fighter: Fighter): boolean {
     const opening = verb.startsWith(OPEN) ? OPEN : verb.startsWith(OPEN_UTILIZE) ? OPEN_UTILIZE : null
     if (opening) {
-      this.#open(place, verb.slice(opening.length), fighter)
+      const thing = place.map.things.find(each => each.id === verb.slice(opening.length)) as (Thing & { id: string }) | undefined
+      if (thing && this.#unopened(place, thing)) this.#open(place, thing, fighter, thingState(thing, place.map.tiles) === 'open' ? 'looks in' : 'opens')
       return true
     }
     const prefix = verb.startsWith(TAKE) ? TAKE : verb.startsWith(TAKE_UTILIZE) ? TAKE_UTILIZE : null
@@ -168,6 +164,7 @@ export class Loot {
       const thing = place.map.things.find(each => each.id === to.thing) as (Thing & { id: string }) | undefined
       if (!thing || !this.holds(place, thing)) return refuse('That holds no Items.')
       if (!near({ at: cellOf(thing), size: 1 })) return refuse(`The ${this.#host.things.nameOf(place, thing).toLowerCase()} is not beside you.`)
+      if (!directing && isShut(thing, place.map.tiles)) return refuse(`The ${this.#host.things.nameOf(place, thing).toLowerCase()} is closed.`)
       const held = this.#host.things.held(place, thing)
       if (held.length >= MOST_HELD) return refuse('It holds as many Items as it may.')
       if (!give(`puts ${words} in the ${this.#host.things.nameOf(place, thing).toLowerCase()}.`)) return
@@ -183,16 +180,28 @@ export class Loot {
     this.#host.offer(place)
   }
 
-  /** Opens a thing whose hoard waits: its tables rolled, what they draw put in it with what it holds, and the game log told what is in it. */
-  #open(place: Place, thingId: string, fighter: Fighter): void {
-    const thing = place.map.things.find(each => each.id === thingId) as (Thing & { id: string }) | undefined
-    if (!thing?.hoard || !this.hoards || !this.#unopened(place, thing)) return
+  /**
+   * A fighter did something with a thing, which stood as `was` before: where that opened one that holds Items, its hoard is
+   * rolled, if it waits, and the game log told what is in it.
+   */
+  opened(place: Place, was: Thing & { id: string }, fighter: Fighter): void {
+    const now = place.map.things.find(each => each.id === was.id) as (Thing & { id: string }) | undefined
+    const { tiles } = place.map
+    if (!now || thingState(was, tiles) === 'open' || thingState(now, tiles) === 'closed') return
+    if (this.holds(place, now) && !this.#host.things.locked(place, now.id)) this.#open(place, now, fighter)
+  }
+
+  /** Opens a thing, or looks in one that stands open: its hoard, if it waits, rolled and put in it with what it holds, and the game log told what is in it. */
+  #open(place: Place, thing: Thing & { id: string }, fighter: Fighter, does: 'opens' | 'looks in' = 'opens'): void {
     const name = this.#host.things.nameOf(place, thing).toLowerCase()
-    const drawn = this.hoards(place, thing.hoard, fighter, name)
-    const held = drawn.reduce((all, item) => (all.length < MOST_HELD || all.some(each => sameName(each, item)) ? withItem(all, item) : all),
-      this.#host.things.held(place, thing))
-    this.#host.things.open(place, thing.id, held)
-    this.#host.log(fighter, { text: held.length ? `opens the ${name}: ${held.map(itemLabel).join(', ')}.` : `opens the ${name}: it is empty.` })
+    if (thing.hoard && this.hoards && this.#unopened(place, thing)) {
+      const drawn = this.hoards(place, thing.hoard, fighter, name)
+      this.#host.things.open(place, thing.id, drawn.reduce(
+        (all, item) => (all.length < MOST_HELD || all.some(each => sameName(each, item)) ? withItem(all, item) : all), this.#host.things.held(place, thing),
+      ))
+    }
+    const held = this.#host.things.held(place, thing)
+    this.#host.log(fighter, { text: `${does} the ${name}: ${held.length ? held.map(itemLabel).join(', ') : 'it is empty'}.` })
     this.#host.offer(place)
   }
 

@@ -1,29 +1,55 @@
 /**
  * Things on a map a character may do something with (types/map/map.ts `Interaction`), for the world. A
- * character beside a thing (within a square of its square) is offered each of its interactions as a
- * verb, `thing:<thing>:<interaction>`, at the cost its game system gives how it is done. Taken at a
- * round's end, the game log says so, and the thing's events say what comes of it (owner, 2026-11-27):
- * a check, words, the thing becoming another tile or being removed, for everyone on its map. Its
- * table keeps what became of it (kept.ts), and a map saved again keeps it too, by the things' ids: its tile, a thing play
- * put down where the map had none, and what a thing holds (owner, 2026-11-29; loot.ts).
+ * character beside a thing (within a square of its square) is offered each of its interactions that goes with how it
+ * stands, closed or open, as a verb, `thing:<thing>:<interaction>`, at the cost its game system gives how it is done, one
+ * done with the free object interaction with the Utilize action too, for once that is spent; none that opens it while its
+ * events have locked it (its self flag `locked`). Taken at a round's end, the game log says so, and the thing's events say
+ * what comes of it (owner, 2026-11-27): a check, words, the thing becoming another tile or being removed, for everyone on its
+ * map. Its table keeps what became of it (kept.ts), and a map saved again keeps it too, by the things' ids: its tile, a thing
+ * play put down where the map had none, and what a thing holds (owner, 2026-11-29; loot.ts).
  */
 import type { KeptThing, KeptThings } from '../types/kept.ts'
 import type { Verb } from '../types/actions.ts'
+import type { Vec } from '../types/grid.ts'
 import type { HeldItem, Interaction, InteractionKind, Thing } from '../types/map/map.ts'
 import type { ServerMessage, ThingChange } from '../types/protocol/server.ts'
 import type { GridRules } from '../types/system/info.ts'
 import type { Space } from '../types/footprint.ts'
 import { squaresApart } from '../utils/footprint.ts'
-import { cellOf, floorKey, terrainOf, thingName, thingsChanged } from '../utils/map.ts'
+import { cellOf, floorKey, isOpen, terrainOf, thingName, thingsChanged } from '../utils/map.ts'
+import { usesNow } from '../utils/thing-uses.ts'
 import type { GameSystem } from '../types/system/system.ts'
 import type { Loot } from './loot.ts'
 import type { Place } from './places.ts'
 
 const PREFIX = 'thing:'
+const UTILIZE_PREFIX = 'thing-utilize:'
 /** Board Game Icons for how each is done. */
 const ICON: Readonly<Record<InteractionKind, string>> = { utilize: 'hand_card', interact: 'card_lift', search: 'dice_question', study: 'cards_seek' }
 
-type ThingHost = { system: GameSystem; grid: GridRules; tellPlace(place: Place, message: ServerMessage): void }
+type ThingHost = {
+  system: GameSystem
+  grid: GridRules
+  tellPlace(place: Place, message: ServerMessage): void
+  /** Whether a thing's events have locked it (its self flag `locked`). */
+  locked(place: Place, thing: string): boolean
+}
+
+/**
+ * A verb done with the free object interaction, by its id and its name, and again with the Utilize action, by `utilizing`, for
+ * once that is spent, where the game system tells the two apart. `source` is the thing it is done with.
+ */
+export function freeOrUtilized(
+  { interactionCost }: Pick<GameSystem['actions'], 'interactionCost'>, id: string, utilizing: string, does: string, source: string, options?: Verb['options'],
+): Verb[] {
+  const [free, utilize] = [interactionCost('interact'), interactionCost('utilize')]
+  const verb = (each: Pick<Verb, 'id' | 'label' | 'cost'> & { short: string }): Verb =>
+    ({ ...each, icon: ICON.interact, target: 'none', repeats: false, source, ...(options ? { options } : {}) })
+  return [
+    verb({ id, label: `${does} (${source})`, short: does, cost: free }),
+    ...(utilize === free ? [] : [verb({ id: utilizing, label: `${does} with the Utilize action (${source})`, short: `${does} (Utilize)`, cost: utilize })]),
+  ]
+}
 
 export class Things {
   readonly #host: ThingHost
@@ -40,23 +66,46 @@ export class Things {
   verbs(place: Place, space: Space): Verb[] {
     const { actions } = this.#host.system
     const uses = place.map.things.flatMap(thing => {
-      if (!thing.id || !thing.interactions?.length || squaresApart(space, { at: cellOf(thing), size: 1 }) > 1) return []
-      const name = this.nameOf(place, thing)
-      return thing.interactions.map((interaction): Verb => ({
-        id: `${PREFIX}${thing.id}:${interaction.id}`, label: `${interaction.name} (${name})`, short: interaction.name, icon: ICON[interaction.kind],
-        cost: actions.interactionCost(interaction.kind), target: 'none', repeats: false, source: name,
-      }))
+      if (!thing.id || squaresApart(space, { at: cellOf(thing), size: 1 }) > 1) return []
+      const source = this.nameOf(place, thing)
+      return this.#usesNow(place, thing).flatMap(({ id, name, kind }): Verb[] => {
+        const does = `${thing.id}:${id}`
+        if (kind === 'interact') return freeOrUtilized(actions, `${PREFIX}${does}`, `${UTILIZE_PREFIX}${does}`, name, source)
+        return [{
+          id: `${PREFIX}${does}`, label: `${name} (${source})`, short: name, icon: ICON[kind], cost: actions.interactionCost(kind), target: 'none',
+          repeats: false, source,
+        }]
+      })
     })
     return [...uses, ...(this.loot?.verbs(place, space) ?? [])]
   }
 
-  /** The thing and its interaction a verb names, on a map, if it is one. */
+  /** What may be done with a thing as it stands: nothing that opens it while it is locked. */
+  #usesNow(place: Place, thing: Thing): Interaction[] {
+    const uses = usesNow(thing, place.map.tiles)
+    return thing.id && this.#host.locked(place, thing.id) ? uses.filter(each => each.when !== 'closed') : uses
+  }
+
+  /** The thing and its interaction a verb names, on a map, if it is one that may be done with it now. */
   find(place: Place, verb: string): { thing: Thing & { id: string }; interaction: Interaction } | null {
-    if (!verb.startsWith(PREFIX)) return null
-    const [thingId, interactionId] = verb.slice(PREFIX.length).split(':')
+    const prefix = [PREFIX, UTILIZE_PREFIX].find(each => verb.startsWith(each))
+    if (!prefix) return null
+    const [thingId, interactionId] = verb.slice(prefix.length).split(':')
     const thing = place.map.things.find(each => each.id === thingId)
-    const interaction = thing?.interactions?.find(each => each.id === interactionId)
+    const interaction = thing && this.#usesNow(place, thing).find(each => each.id === interactionId)
     return thing && interaction ? { thing: thing as Thing & { id: string }, interaction } : null
+  }
+
+  /** The square a thing would fill by becoming another tile, as a door does as it is closed; null where it fills none open now. */
+  filling(place: Place, id: string, tile: string): Vec | null {
+    const thing = place.map.things.find(each => each.id === id)
+    const at = thing && cellOf(thing)
+    return at && isOpen(place.map, at) && !isOpen(thingsChanged(place.map, [{ id, tile }]), at) ? at : null
+  }
+
+  /** Whether a thing's events have locked it. */
+  locked(place: Place, id: string): boolean {
+    return this.#host.locked(place, id)
   }
 
   /** A thing's name, as its tile's. */

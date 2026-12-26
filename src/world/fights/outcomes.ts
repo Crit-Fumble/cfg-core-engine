@@ -92,7 +92,8 @@ export class Outcomes {
 
   /**
    * A fighter does something with a thing beside it: the game log says so, and the thing's events for it say what comes of it
-   * (owner, 2026-11-27: events do the work); with none, it waits for a Game Master, as an improvised action does.
+   * (owner, 2026-11-27: events do the work); with none, it waits for a Game Master, as an improvised action does. Opened by
+   * them, what it holds is shown (loot.ts).
    */
   useThing(fighter: Fighter, verb: string): void {
     const where = this.#host.roster.where(fighter)
@@ -102,7 +103,7 @@ export class Outcomes {
     const { thing, interaction } = found
     const tries = `tries to ${interaction.name.toLowerCase()} the ${this.#host.things.nameOf(where.place, thing).toLowerCase()}`
     this.#host.log(fighter, { text: `${tries}.` })
-    if (this.#host.used(where.place, thing.id, interaction.id, fighter)) return
+    if (this.#host.used(where.place, thing.id, interaction.id, fighter)) return this.#host.things.loot?.opened(where.place, thing, fighter)
     this.#host.forGm(fighter.id, `${this.#host.roster.nameOf(fighter)} ${tries}: what comes of it is yours to say.`)
   }
 }

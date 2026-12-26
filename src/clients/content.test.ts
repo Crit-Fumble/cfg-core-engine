@@ -600,3 +600,28 @@ test('a prop is drawn as its Actor\'s picture or model, as Foundry\'s prototype 
   const wrong = { ...GOOD_SCENE, things: [{ ...placed[0]!, src: 'https://elsewhere.example/x.png' }] }
   assert.throws(() => saveScene(loadContent(dir, rules), 'yards', wrong), /picture or 3D model/)
 })
+
+test('a catalog\'s open door is the door it opens from but for what it says itself, and a scene with one carries both', () => {
+  const uses = {
+    interactions: [{ id: 'open', name: 'Open', kind: 'interact', when: 'closed' }],
+    events: [{
+      id: 'open', name: 'Open', pages: [{ conditions: [], trigger: { on: 'used', interaction: 'open' }, commands: [{ do: 'become', tile: 'door-open' }] }],
+    }],
+  }
+  const door = { name: 'Wooden door', places: 4, art: { pack: 'some-kit', model: 'gate', feet: 5 }, ...uses }
+  const open = { openOf: 'door', places: 0, art: { moved: { part: 'door', turn: -90 } } }
+  const files = (tiles: object) => folder({
+    'tiles.json': { ...TILES, ...tiles }, 'worlds/yards/world.json': WORLD,
+    'worlds/yards/scenes/yard.json': { ...GOOD_SCENE, things: [{ id: 'way-in', tile: 'door', x: 5.5, y: 5.5 }] },
+  })
+  const content = loadContent(files({ 'door-open': open, door }), RULES)
+  assert.deepEqual(content.tiles['door-open'], { ...door, openOf: 'door', places: 0, art: { ...door.art, ...open.art } })
+  const yard = content.scenes.get(sceneKey('yards', 'yard'))!
+  assert.ok(yard.tiles.door && yard.tiles['door-open'], 'the scene is drawn with the door either way')
+  assert.equal(yard.tiles.crate, undefined, 'and with no thing it does not use')
+  const refused = (tiles: object, why: RegExp): void => assert.throws(() => loadContent(files(tiles), RULES), why)
+  refused({ door, 'door-open': { openOf: 'dor', name: 'Door', places: 0 } }, /door-open.*"dor" open, which is no closed thing/)
+  refused({ door, 'door-open': open, ajar: { ...door, openOf: 'door-open' } }, /ajar.*which is no closed thing/)
+  refused({ door }, /door.*becomes "door-open", which is no thing/)
+  refused({ door: { ...door, places: undefined }, 'door-open': open }, /door.*is no thing/)
+})

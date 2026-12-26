@@ -2,6 +2,7 @@
  * What happens on a world's maps with no player doing it, made for the world (world.ts) from its wiring (wiring.ts): its
  * creatures, its regions and scenes, what events do, and game time passing.
  */
+import { covers } from '../../utils/footprint.ts'
 import { directs } from '../../utils/roles.ts'
 import { Areas } from '../areas.ts'
 import { Clocks } from '../clocks.ts'
@@ -82,7 +83,17 @@ export function eventsFor(wiring: Wiring): Events {
     condition: (each, status, on) => wiring.befall(world.fights.fighterOf(each), system.actions.setStatus(each.state, status, on)),
     effect: (place, effect, at) => world.messages.tellPlace(place, { t: 'effect', effect, ...at }),
     sound: (place, sound, at) => world.messages.tellPlace(place, { t: 'sound', sound, ...at }),
-    become: (holder, tile) => world.fights.things.change(holder.place, holder.id.slice(holder.id.lastIndexOf('/') + 1), tile),
+    become: (holder, tile) => {
+      const { place } = holder
+      const { things } = world.fights
+      const id = holder.id.slice(holder.id.lastIndexOf('/') + 1)
+      const filled = tile === null ? null : things.filling(place, id, tile)
+      if (filled && world.fights.present(place).some(each => covers(each, filled))) {
+        return world.messages.tellPlace(place, { t: 'log', id: holder.id, name: `${holder.name}:`, text: 'Something is in the way.' })
+      }
+      things.change(place, id, tile)
+      for (const each of world.fights.present(place)) world.fights.verbs.send(each.fighter)
+    },
   }, kept.events)
 }
 
