@@ -12,8 +12,9 @@
  * number; `cs` and `cf` count the faces that match as 1 each, the rest as 0 (Foundry's success and
  * failure counts). A comparison is `=`, `<`, `<=`, `>` or `>=`.
  *
- * A formula is refused, never rolled in part, past its limits: so long a text, so many dice in a
- * term or rolled in all (rerolls and explosions counted), so many faces, so many terms, so deep.
+ * A formula is refused, never rolled in part, past its limits: so long a text (before and after its
+ * data is put in), so many dice in a term or rolled in all (rerolls and explosions counted), so many
+ * faces, so many terms, so deep.
  */
 import type { RollData } from '../types/formula.ts'
 import type { Rng } from '../types/dice.ts'
@@ -42,15 +43,25 @@ const COMPARISONS: ReadonlySet<string> = new Set(['=', '<', '<=', '>', '>='])
 
 class FormulaError extends Error {}
 
-/** Replaces each `@path` with its value from the roll data: a number, or a formula in parentheses. */
+function refuseTooLong(text: string): void {
+  if (text.length > FORMULA_LIMITS.length) throw new FormulaError(`A formula is at most ${FORMULA_LIMITS.length} characters.`)
+}
+
+/**
+ * Replaces each `@path` with its value from the roll data: a number, or a formula in parentheses. Each formula put in is held to
+ * the length of a whole one, before and after its own are, so formulas that name each other cannot multiply past it.
+ */
 function withData(text: string, data: RollData, depth = 0): string {
-  return text.replace(/@([a-z_][\w.]*)/gi, (_whole, path: string) => {
+  refuseTooLong(text)
+  const filled = text.replace(/@([a-z_][\w.]*)/gi, (_whole, path: string) => {
     let value: RollData[string] = data
     for (const key of path.split('.')) value = typeof value === 'object' && value !== null ? value[key] : undefined
     if (typeof value === 'number') return String(value)
     if (typeof value === 'string' && depth < FORMULA_LIMITS.depth) return `(${withData(value, data, depth + 1)})`
     throw new FormulaError(`There is nothing for @${path}.`)
   })
+  refuseTooLong(filled)
+  return filled
 }
 
 /** Reads a formula into terms, or throws a FormulaError saying why not. */
@@ -237,7 +248,6 @@ function evaluate(node: Node, rolling: Rolling): number {
  */
 export function rollFormula(text: string, rng: Rng, options: { data?: RollData; critical?: boolean } = {}): Rolled | { error: string } {
   try {
-    if (text.length > FORMULA_LIMITS.length) throw new FormulaError(`A formula is at most ${FORMULA_LIMITS.length} characters.`)
     const formula = withData(text, options.data ?? {}).trim()
     const rolling: Rolling = { rng, faces: [], rolled: 0, critical: options.critical ?? false }
     const total = evaluate(parse(formula), rolling)

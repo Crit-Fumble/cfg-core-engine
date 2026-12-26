@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { FORMULA_LIMITS, formulaError, rollFormula, type Rolled } from './formula.ts'
 import { scriptedRng } from './dice.ts'
+import type { RollData } from '../types/formula.ts'
 
 const roll = (text: string, faces: number[], options = {}): Rolled => {
   const rng = scriptedRng(faces)
@@ -57,6 +58,20 @@ test('@ reads numbers and formulas from the roll data, and a Critical Hit double
   assert.deepEqual(roll('1d6 + @bonus', [2, 3], { data }), { total: 5, faces: [2, 3], formula: '1d6 + (1d4)' })
   assert.deepEqual(roll('1d6+3', [2, 5], { critical: true }), { total: 10, faces: [2, 5], formula: '2d6+3' })
   assert.deepEqual(roll('d8 + 2d6', [1, 2, 3, 4, 5, 6], { critical: true }).formula, '2d8 + 4d6')
+})
+
+test('a formula too long once its @ values are put in is refused, however they grow', () => {
+  const long = '1'.repeat(FORMULA_LIMITS.length)
+  const error = (text: string, data: RollData): string | undefined => {
+    const rolled = rollFormula(text, scriptedRng([]), { data })
+    return 'error' in rolled ? rolled.error : undefined
+  }
+  assert.equal(error('@bonus', { bonus: long.slice(2) }), undefined, 'as long as a formula may be, its parentheses counted')
+  assert.match(error('@bonus', { bonus: long.slice(1) }) ?? '', /at most 200 characters/)
+  assert.match(error('@bonus + @bonus', { bonus: long.slice(100) }) ?? '', /at most 200 characters/)
+  const twenty = (path: string): string => Array.from({ length: 20 }, () => path).join('+')
+  const growing = { a: twenty('@b'), b: twenty('@c'), c: twenty('@d'), d: 1 }
+  assert.match(error('@a', growing) ?? '', /at most 200 characters/, 'formulas that name each other are refused before they multiply')
 })
 
 test('a formula that does not read, or passes its limits, is refused whole and rolls nothing', () => {
