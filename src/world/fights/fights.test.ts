@@ -35,6 +35,27 @@ test('a Game Master drives a creature to hit a character: on its turn the hit is
   assert.deepEqual(ofType(ada.inbox, 'bars').at(-1)?.bars, hitPoints(10 - 2 * HIT), 'and again on its next turn')
 })
 
+test('one who directs the scene is told in a fight what the verbs of the creature they drive would come to on its target, and why, as things change', () => {
+  const { join } = hallWithCreatures()
+  const [ada, bo, gm] = [join('ada'), join('bo'), join('gm', GM)]
+  const aim = (inbox = gm.inbox) => ofType(inbox, 'verbs').at(-1)?.aim
+  gm.say({ t: 'place', id: ada.id, x: 6, y: 1 })
+  gm.say({ t: 'control', id: WOLF })
+  gm.say({ t: 'target', id: ada.id })
+  assert.equal(aim(), undefined, 'out of a fight, a hostile verb starts one, and rolls nothing')
+  gm.say({ t: 'select', cost: 'go', verb: 'hit' })
+  const beside = { label: 'Harder', tone: 'amber', why: 'ada\'s character is beside it' }
+  assert.deepEqual(aim(), { id: ada.id, name: 'ada\'s character', away: '5 ft', foreseen: [{ verb: 'hit', with: 'Hands', notes: [beside] }] })
+  // What changes on its target, or round it, is told at once.
+  gm.say({ t: 'status', id: ada.id, status: 'dazed', on: true })
+  assert.deepEqual(aim()?.foreseen[0]?.notes, [{ label: 'Easier', tone: 'green', why: 'ada\'s character is dazed' }, beside])
+  gm.say({ t: 'place', id: ada.id, x: 3, y: 1 })
+  assert.deepEqual([aim()?.away, aim()?.foreseen], ['20 ft', []], 'out of its reach, nothing')
+  // A player is not told: what would change a roll may be more than their character knows.
+  ada.say({ t: 'target', id: WOLF })
+  assert.deepEqual([ofType(ada.inbox, 'verbs').at(-1)?.targets, aim(ada.inbox), aim(bo.inbox)], [[WOLF], undefined, undefined])
+})
+
 test('a player targets one, or with add, as Foundry\'s Shift-click, several, the first its target; add again takes one away', () => {
   const { join } = hallWithCreatures()
   const ada = join('ada')

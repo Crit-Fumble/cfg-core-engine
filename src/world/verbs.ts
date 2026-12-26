@@ -17,7 +17,7 @@ import type { Cover } from '../types/cover.ts'
 import type { Space } from '../types/footprint.ts'
 import type { Rng } from '../types/dice.ts'
 import { centerOf, shapeOf, squaresApart } from '../utils/footprint.ts'
-import type { Verb } from '../types/actions.ts'
+import type { AimView, Verb } from '../types/actions.ts'
 import type { Side } from '../types/encounter.ts'
 import type { Vec } from '../types/grid.ts'
 import type { ServerMessage } from '../types/protocol/server.ts'
@@ -38,13 +38,16 @@ export type Fighter = {
 /** A fighter's targets, its first and then the others. */
 const targetsOf = (fighter: Fighter): string[] => (fighter.target === null ? [] : [fighter.target, ...(fighter.others ?? [])])
 
+/** The squares an aim takes up. */
+export const spaceOf = (aim: Aim): Space => shapeOf({ ...aim, size: aim.size ?? 1 })
+/** An aim so many squares away, as the game system is given what a verb is taken on. */
+export const aimedAt = ({ at: _at, size: _size, width: _width, height: _height, ...seen }: Aim, squares: number | null) =>
+  ({ ...seen, ...(squares === null ? {} : { squares }) })
+
 /**
  * A creature or a character a verb may be taken on: its id, its name, where it stands, its state if
  * the system keeps one, the verbs it has selected, and whether it is hidden.
  */
-/** The squares an aim takes up. */
-const spaceOf = (aim: Aim): Space => shapeOf({ ...aim, size: aim.size ?? 1 })
-
 export type Aim = {
   id: string; name: string; at: Vec; state: unknown; selected: readonly string[]; hidden: boolean; side: Side; allyBeside?: boolean
   /** How many squares across its space is, from `at`, and squeezed, the squares it takes up (utils/footprint.ts); one when not given. */
@@ -67,6 +70,8 @@ type VerbHost = {
   log(fighter: Fighter, line: Logged): void
   /** The point an area verb of a fighter's is aimed at, its player's newest template there (templates.ts), or null for none. */
   pointOf(fighter: Fighter): Vec | null
+  /** What a fighter's verbs would come to on its target, for a driver who is told (fights/foresight.ts); null for one who is not. */
+  foreseen(fighter: Fighter, verbs: readonly Verb[]): AimView | null
   /** What a fighter's target is now, or another of its targets by its id, on its map, or null for none there. */
   aimOf(fighter: Fighter, id?: string): Aim | null
   /** The round changed how a fighter moves: its player is told. */
@@ -170,10 +175,13 @@ export class Verbs {
     const driver = this.#host.driverOf(fighter)
     if (!driver) return
     const { actions } = this.#host.system
+    const verbs = this.#offered(fighter)
+    const aim = this.#host.foreseen(fighter, verbs)
     const message: ServerMessage = {
-      t: 'verbs', verbs: this.#offered(fighter), selected: { ...fighter.selected }, targets: targetsOf(fighter),
+      t: 'verbs', verbs, selected: { ...fighter.selected }, targets: targetsOf(fighter),
       effects: actions.effects(fighter.state),
       status: actions.status(fighter.state),
+      ...(aim ? { aim } : {}),
     }
     const sent = JSON.stringify(message)
     if (sent === fighter.verbsSent) return
@@ -231,10 +239,7 @@ export class Verbs {
       const inReach = away !== null && (verb.reach === undefined || away <= verb.reach)
       if (aim && (!inReach || (aim.state !== null && actions.status(aim.state) === 'dead'))) return 'waits'
       if (!aim && verb.target === 'other') return 'waits'
-      if (aim) {
-        const { at: _at, size: _size, width: _width, height: _height, ...seen } = aim
-        target = { ...seen, ...(away === null ? {} : { squares: away }) }
-      }
+      if (aim) target = aimedAt(aim, away)
     }
     // An area of effect: those on the squares the game system lays for it, from the one taking it toward its target's space.
     const aimed = verb.area && !point && (verb.area.from === 'self' || target) ? this.#host.aimOf(fighter) : null
@@ -268,9 +273,7 @@ export class Verbs {
       const aim = this.#host.aimOf(fighter, id)
       if (!aim || !mine || (aim.state !== null && actions.status(aim.state) === 'dead')) return []
       const away = squaresApart(mine, spaceOf(aim))
-      if (verb.reach !== undefined && away > verb.reach) return []
-      const { at: _at, size: _size, width: _width, height: _height, ...seen } = aim
-      return [{ ...seen, squares: away }]
+      return verb.reach !== undefined && away > verb.reach ? [] : [aimedAt(aim, away)]
     }).slice(0, (verb.targets ?? 1) - 1)
   }
 }

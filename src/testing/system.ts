@@ -192,6 +192,13 @@ export function testSystem(): GameSystem<TestState> {
         state.waved.push(target!.name)
         return { logged: [{ text: `waves at ${target!.name}.` }] }
       },
+      // A Hit is taken with its bare hands, and one dazed is easier to hit.
+      foresee: (_state, verb, target, situation) => (verb !== 'hit' || !target.state ? null : {
+        verb, with: 'Hands', notes: [
+          ...(target.state.dazed ? [{ label: 'Easier', tone: 'green' as const, why: `${target.name} is dazed` }] : []),
+          ...(situation.closeFoeName ? [{ label: 'Harder', tone: 'amber' as const, why: `${situation.closeFoeName} is beside it` }] : []),
+        ],
+      }),
       startTurn(state) {
         state.reacted = false
         return state.counts ? [{ text: 'starts a turn.' }] : []

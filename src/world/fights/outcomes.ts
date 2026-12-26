@@ -50,6 +50,7 @@ export class Outcomes {
     const me = present.find(each => each.fighter.id === fighter.id)
     const sight = (from: Present, to: Present): number => (where ? this.#host.sees(where.place, seer(from), seer(to)) : 0)
     const seesMe = (other: Present): boolean => Boolean(me && other.up && foes(me.side, other.side) && sight(other, me) > 0)
+    const closeFoe = me && present.find(other => other.able && squaresApart(other, me) <= 1 && seesMe(other))
     return {
       id: fighter.id, selected: this.#host.selectedOf(fighter), hidden: this.#host.hidden.has(fighter.id),
       seen: present.some(seesMe),
@@ -57,7 +58,7 @@ export class Outcomes {
         id: other.fighter.id, name: other.name, dc: this.#host.hidden.dc(other.fighter.id)!, dimly: sight(me, other) < 2,
       })) : [],
       side: me?.side ?? 'neutral',
-      closeFoe: Boolean(me && present.some(other => other.able && squaresApart(other, me) <= 1 && seesMe(other))),
+      closeFoe: Boolean(closeFoe), ...(closeFoe ? { closeFoeName: closeFoe.name } : {}),
       moved: this.#host.turns().isTurnOf(fighter) ? this.#host.turns().movement.moved(fighter) : null, time: where ? this.#host.time(where.place.map.world) : 0,
     }
   }

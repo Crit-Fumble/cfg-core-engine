@@ -10,7 +10,11 @@
 export type Tone = 'red' | 'amber' | 'violet' | 'green' | 'blue' | 'slate'
 
 /** A kind of action a game system's rounds are counted in: 5e's Action, Bonus Action and Reaction. */
-export type Cost = { id: string; label: string; tone: Tone }
+export type Cost = {
+  id: string; label: string; tone: Tone
+  /** Whether a turn has one of it to spend, as what is left of a turn says (5e: the Action and the Bonus Action). */
+  budget?: true
+}
 
 /**
  * A verb a creature may take now, as its game system says: its id, its label, the cost it takes,
@@ -50,6 +54,15 @@ export type Verb = {
   source?: string
   unavailable?: string
 }
+
+/**
+ * What taking a verb on one's target would come to, before any roll: what it is taken with (5e: a weapon, by name), and each
+ * thing a rule gives its roll ("Disadvantage"), with why, in words.
+ */
+export type Foreseen = { verb: string; with: string; notes: { label: string; tone: Tone; why: string }[] }
+
+/** A fighter's target as one who directs the scene is told it: how far off it is ("5 ft"), and what each verb that reaches it would come to. */
+export type AimView = { id: string; name: string; away: string; foreseen: Foreseen[] }
 
 /** How a creature or a character stands in a fight: up, down at 0 Hit Points, or dead. */
 export type FighterStatus = 'up' | 'down' | 'dead'

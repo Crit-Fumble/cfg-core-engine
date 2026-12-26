@@ -7,7 +7,7 @@ import type { MeasuredTemplate } from '../templates.ts'
 import type { CallView, HolderEvents, VisualEffect } from '../events.ts'
 import type { ChosenAction, JumpReach, MovementAction } from '../movement.ts'
 import type { TravelView } from '../travel.ts'
-import type { EffectView, FighterStatus, Verb } from '../actions.ts'
+import type { AimView, EffectView, FighterStatus, Verb } from '../actions.ts'
 import type { Look, SheetView, TokenBar } from '../creation.ts'
 import type { EncounterView, MusterView } from '../encounter.ts'
 import type { GearView } from '../gear.ts'
@@ -146,10 +146,13 @@ export type ServerMessage =
   }
   /**
    * What the player's character may do now, the verb selected for each cost by the cost's id, their targets (the first,
-   * then the others added, as Foundry's), what lasts on the character, and whether it is up, down or dead. Sent again when
-   * any of it changes.
+   * then the others added, as Foundry's), what lasts on the character, and whether it is up, down or dead; and in a fight, to one
+   * who directs the scene, what its verbs would come to on its target. Sent again when any of it changes.
    */
-  | { t: 'verbs'; verbs: Verb[]; selected: Record<string, string>; targets: string[]; effects: EffectView[]; status: FighterStatus }
+  | {
+    t: 'verbs'; verbs: Verb[]; selected: Record<string, string>; targets: string[]; effects: EffectView[]; status: FighterStatus
+    aim?: AimView
+  }
   /** The creatures following the player's character, wherever they are, each time that changes. */
   | { t: 'followers'; followers: FollowerView[] }
   /**

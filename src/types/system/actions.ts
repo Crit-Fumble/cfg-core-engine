@@ -4,7 +4,7 @@ import type { Space } from '../footprint.ts'
 import type { Rng } from '../dice.ts'
 import type { RollData } from '../formula.ts'
 import type { Vec } from '../grid.ts'
-import type { Cost, EffectView, FighterStatus, StatusView, Verb } from '../actions.ts'
+import type { Cost, EffectView, FighterStatus, Foreseen, StatusView, Verb } from '../actions.ts'
 import type { TokenBar } from '../creation.ts'
 import type { Side } from '../encounter.ts'
 import type { GearView } from '../gear.ts'
@@ -45,6 +45,8 @@ export type Situation = {
   /** `hiding`: each with whether it is seen only dimly, in Dim Light (Lightly Obscured). */
   id: string; selected: readonly string[]; hidden: boolean; seen: boolean; hiding: readonly { id: string; name: string; dc: number; dimly?: boolean }[]
   side: Side; closeFoe: boolean; moved: number | null
+  /** The name of that foe up beside it. */
+  closeFoeName?: string
   /** Those in a verb's area of effect (Verb.area), each as a verb's target is, on the squares the system laid for it. */
   inArea?: readonly Aimed<unknown>[]
   /** A verb for several (Verb.targets): its taker's other targets in reach, each as its target is. */
@@ -87,6 +89,11 @@ export interface ActionRules<State> {
   take(
     state: State, verb: string, target: Aimed<State> | null, rng: Rng, situation?: Situation,
   ): { logged: Logged[]; outcomes?: Outcome[] } | { refused: string }
+  /**
+   * What taking a verb on a target it reaches would come to, before any roll and changing nothing, for one who directs the
+   * scene to read; null for a verb that rolls nothing against it.
+   */
+  foresee(state: State, verb: string, target: Aimed<State>, situation: Situation): Foreseen | null
   /**
    * The character's turn starts: at the start of each of its turns in an encounter, and out of one at
    * each round's end, as its place in the order comes and before what it selected is taken. What lasts

@@ -72,7 +72,8 @@ export class Steps {
     const other = this.#host.player(id)
     const body = other?.place === place ? other.body : null
     const stands = body ? { ...body.at, facing: body.facing } : this.#host.creatures.at(id)
-    if (!stands || this.shift(place, id, to, false)) return
+    if (!stands) return
+    if (this.shift(place, id, to, false)) return this.#host.fights.foresight.again()
     this.#host.send(player.id, { t: 'notice', text: 'Nothing can stand there.' })
     this.#host.send(player.id, { t: 'actor.move', id, ...stands, ms: 0 })
   }

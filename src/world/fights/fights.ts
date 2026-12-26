@@ -41,6 +41,7 @@ import { Roster } from '../roster.ts'
 import { Things } from '../things.ts'
 import { Verbs, type Fighter } from '../verbs.ts'
 import { Combat } from './combat.ts'
+import { Foresight } from './foresight.ts'
 import { Outcomes } from './outcomes.ts'
 import { Tokens } from './tokens.ts'
 
@@ -106,6 +107,8 @@ export class Fights {
   readonly #hostility: Hostility
   readonly #tokens: Tokens
   readonly #outcomes: Outcomes
+  /** What verbs would come to, for those who direct the scene. */
+  readonly foresight: Foresight
 
   constructor(host: FightHost) {
     this.#host = host
@@ -130,6 +133,10 @@ export class Fights {
       present: place => this.present(place), selectedOf: fighter => this.verbs.selectedOf(fighter),
       log: (fighter, line) => this.log(fighter, line), settle: () => this.settle(),
     })
+    this.foresight = new Foresight({
+      system: host.system, roster: this.#roster, player: id => host.player(id), holds: fighter => this.combat.turns.holds(fighter),
+      situationOf: fighter => this.#outcomes.situationOf(fighter), sendVerbs: fighter => this.verbs.send(fighter),
+    })
     this.encounters = new Encounters({
       system: host.system, rng: host.rng, now: host.now,
       present: place => this.present(place),
@@ -153,6 +160,7 @@ export class Fights {
       },
       log: (fighter, line) => this.log(fighter, line),
       aimOf: (fighter, id) => this.#roster.aimOf(fighter, id),
+      foreseen: (fighter, verbs) => this.foresight.of(fighter, verbs),
       sendPace: fighter => this.#sendPace(fighter),
       struck: fighter => this.#hostility.struck(fighter),
       situationOf: fighter => this.#outcomes.situationOf(fighter),
@@ -294,6 +302,7 @@ export class Fights {
       if (other === mover || squaresApart(other, mover) <= 1) continue
       for (const line of this.#host.system.actions.apart(other.fighter.state, id)) this.log(other.fighter, line)
     }
+    this.foresight.again()
     this.combat.reactions.stepped(moving, place, from)
   }
 
@@ -358,6 +367,7 @@ export class Fights {
       }
       this.#tokens.sendChanged(fighter, where?.place ?? null)
     }
+    this.foresight.again()
   }
 
   present(place: Place): Present[] {
